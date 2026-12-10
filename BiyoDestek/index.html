@@ -1,0 +1,1363 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BiyoDestek - Biyolojik Risk & Klinik Karar Destek Platformu</title>
+
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css" />
+    <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.Default.css" />
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="ust-bar">
+        <div class="logo-kapsayici">
+            <img src="logo.png" alt="BiyoDestek Logo" class="logo-resim" />
+            <div class="header-slogan-alani">
+                <span class="slogan-metin">BiyoDestek <span class="ayrac">|</span> Biyolojik Risk &amp; Klinik Karar Destek Platformu</span>
+            </div>
+        </div>
+
+        <div class="kullanici-paneli">
+            <div class="profil-karti">
+                <span class="profil-avatar">👤</span>
+                <span class="profil-isim">yiğit özel</span>
+            </div>
+            <button id="btnTema" class="ayar-btn" title="Karanlık / Aydınlık Mod">
+                <span class="tema-ikon">🌙</span>
+            </button>
+            <button id="btnCikis" class="cikis-btn" title="Oturumu Kapat">
+                Çıkış
+            </button>
+        </div>
+    </header>
+    <!-- SEKME MENÜSÜ -->
+    <nav class="ana-sekmeler">
+        <button type="button" class="sekme-btn aktif" data-hedef="sekmeTeshis">🩺 AI Teşhis & Triyaj</button>
+        <button type="button" class="sekme-btn" data-hedef="sekmeRadar">📡 Sürü Radarı</button>
+        <button type="button" class="sekme-btn" data-hedef="sekmePadok">🗺️ Padok Haritası</button>
+        <button type="button" class="sekme-btn" data-hedef="sekmeBesin">🍏 Besin Kontrolü</button>
+        <button type="button" class="sekme-btn" data-hedef="sekmeRasyon">⚖️ Rasyon Motoru</button>
+        <button type="button" class="sekme-btn" data-hedef="sekmeBarinak">🏗️ Barınak Simülatörü</button>
+        <button type="button" class="sekme-btn" data-hedef="sekmeArinma">🛑 İlaç Arınma</button>
+        <button type="button" class="sekme-btn" data-hedef="sekmeKarneler">📋 Klinik Karneler</button>
+        <button type="button" class="sekme-btn" data-hedef="sekmeVital">📊 Normal Sağlık Değerleri</button>
+        <button type="button" class="sekme-btn" data-hedef="sekmeZoonoz">⚠️ İnsana Bulaşan Hastalıklar</button>
+        <button type="button" class="sekme-btn" data-hedef="sekmeRasyonOpt">🌽 Akıllı Rasyon Motoru</button>
+        <button type="button" class="sekme-btn" data-hedef="sekmeSalginSim">🦠 Sürü Salgın Simülatörü</button>
+        <button type="button" class="sekme-btn" data-hedef="cografiGis">🌍 Coğrafi Hastalık Haritası (GIS)</button>
+        <button type="button" class="sekme-btn" data-hedef="sekmeYerliIrklar" style="display:inline-flex; align-items:center; gap:6px; white-space:nowrap;">
+            <svg width="16" height="11" viewBox="0 0 30 20" style="border-radius:2px; flex-shrink:0;">
+                <rect width="30" height="20" fill="#E30A17" />
+                <circle cx="11.5" cy="10" r="5" fill="#fff" />
+                <circle cx="12.8" cy="10" r="4" fill="#E30A17" />
+                <polygon points="16.2,10 18.8,10.8 17.2,8.6 17.2,11.4 18.8,9.2" fill="#fff" />
+            </svg>
+
+            Yerli Irklar
+        </button>
+    </nav>
+
+    <main class="icerik-alani">
+
+        <!-- 1. AI TEŞHİS & TRİYAJ -->
+        <section id="sekmeTeshis" class="sekme-icerik aktif">
+            <div class="panel-kutu">
+                <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:14px;">
+                    <h2 style="font-size:1.15rem; margin:0;">🩺 50 Semptomlu Klinik Diferansiyel Tanı & Patoloji</h2>
+                    <div style="display:flex; align-items:center; gap:8px;">
+                        <label style="font-size:0.85rem; font-weight:700;">Tür:</label>
+                        <select id="muayeneTurSecim" style="padding:6px 12px; border-radius:6px; border:1px solid var(--border-color);">
+                            <option value="koyun">Koyun & Keçi (Küçükbaş)</option>
+                            <option value="sigir">Sığır / İnek (Büyükbaş)</option>
+                            <option value="kopek">Köpek</option>
+                            <option value="kedi">Kedi</option>
+                        </select>
+                    </div>
+                </div>
+
+                <p style="font-size:0.85rem; color:var(--text-muted); margin-bottom:10px;">
+                    Anatomik bölge seçin veya aşağıdaki 50 klinik semptomdan tespit ettiklerinizi işaretleyin:
+                </p>
+
+                <div id="bolgeButonlariGrid" class="bolge-grid"></div>
+
+                <div style="display:flex; justify-content:space-between; align-items:center; margin:14px 0 8px 0;">
+                    <input type="text" id="semptomArama" placeholder="Semptom listesinde ara..." style="flex:1; max-width:320px; padding:8px 12px; border-radius:6px; border:1px solid var(--border-color);">
+                    <span id="seciliSemptomSayac" style="font-weight:700; font-size:0.85rem; color:var(--primary);">0 Seçili</span>
+                </div>
+
+                <div id="semptomCheckboxListesi" class="semptom-grid"></div>
+
+                <div style="margin-top:16px; display:flex; gap:10px;">
+                    <button type="button" id="btnAiTeshisCalistir" class="btn-birincil" style="flex:1; padding:12px; font-weight:700;">🧬 Diferansiyel Teşhisi Başlat</button>
+                    <button type="button" id="btnMuayeneYazdir" class="filtre-btn gizli" style="padding:12px 20px;">🖨️ Raporu Yazdır</button>
+                </div>
+
+                <div id="aiTeshisSonucAlani" class="teshis-sonuc-alani gizli"></div>
+            </div>
+            <!-- İNTERAKTİF KLİNİK & ACİL VAKA DEDEKTİFİ -->
+            <div class="panel-kutu dedektif-kapsayici" style="margin-top: 20px;">
+                <div class="dedektif-ust">
+                    <div>
+                        <h3 style="margin:0; font-size:1.1rem;">🕵️‍♂️ İnteraktif Klinik & Acil Vaka Dedektifi</h3>
+                        <small style="color:var(--text-muted);">Adım adım soruları yanıtlayarak aciliyet durumunu ve ilk saha müdahalesini tespit edin</small>
+                    </div>
+                    <button type="button" id="btnDedektifSifirla" class="filtre-btn" style="font-size:0.82rem;">🔄 Baştan Başla</button>
+                </div>
+
+                <div id="dedektifIlerleme" class="dedektif-ilerleme">Adım 1 / 3 — Ana Klinik Tablo</div>
+                <div id="dedektifSoruAlani" class="dedektif-soru-alani"></div>
+                <div id="dedektifSonucAlani" class="dedektif-sonuc-alani gizli"></div>
+            </div>
+        </section>
+        <!-- 2. SÜRÜ ERKEN UYARI RADARI -->
+        <section id="sekmeRadar" class="sekme-icerik">
+            <div class="panel-kutu">
+
+                <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #e2e8f0; padding-bottom: 14px; margin-bottom: 20px;">
+                    <div>
+                        <h2 style="margin: 0; font-size: 1.25rem; color: #0f172a; display: flex; align-items: center; gap: 8px;">
+                            <span>📡</span> Sürü Erken Uyarı Radarı
+                        </h2>
+                        <p style="margin: 4px 0 0 0; color: #64748b; font-size: 0.85rem;">
+                            Kaggle Random Forest modeli ile subklinik mastitis ve mikro-sapma analizi
+                        </p>
+                    </div>
+                    <span style="background: #eff6ff; color: #2563eb; font-size: 0.75rem; font-weight: 700; padding: 4px 10px; border-radius: 9999px;">AI Motoru Aktif</span>
+                </div>
+
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; margin-bottom: 20px;">
+                    <div>
+                        <label style="display: block; font-size: 0.8rem; font-weight: 600; margin-bottom: 6px;">Süt İletkenliği (mS/cm):</label>
+                        <input type="number" id="radar_ec" step="0.1" value="5.9" style="width: 100%; padding: 8px 10px; border: 1px solid #cbd5e1; border-radius: 6px; box-sizing: border-box;">
+                    </div>
+                    <div>
+                        <label style="display: block; font-size: 0.8rem; font-weight: 600; margin-bottom: 6px;">Vücut Sıcaklığı (°C):</label>
+                        <input type="number" id="radar_temp" step="0.1" value="38.8" style="width: 100%; padding: 8px 10px; border: 1px solid #cbd5e1; border-radius: 6px; box-sizing: border-box;">
+                    </div>
+                    <div>
+                        <label style="display: block; font-size: 0.8rem; font-weight: 600; margin-bottom: 6px;">Somatik Hücre (SCC):</label>
+                        <input type="number" id="radar_scc" step="1000" value="250000" style="width: 100%; padding: 8px 10px; border: 1px solid #cbd5e1; border-radius: 6px; box-sizing: border-box;">
+                    </div>
+                    <div>
+                        <label style="display: block; font-size: 0.8rem; font-weight: 600; margin-bottom: 6px;">Solunum Hızı (bpm):</label>
+                        <input type="number" id="radar_resp" value="27" style="width: 100%; padding: 8px 10px; border: 1px solid #cbd5e1; border-radius: 6px; box-sizing: border-box;">
+                    </div>
+                    <div>
+                        <label style="display: block; font-size: 0.8rem; font-weight: 600; margin-bottom: 6px;">Süt pH Değeri:</label>
+                        <input type="number" id="radar_ph" step="0.05" value="6.75" style="width: 100%; padding: 8px 10px; border: 1px solid #cbd5e1; border-radius: 6px; box-sizing: border-box;">
+                    </div>
+                    <div>
+                        <label style="display: block; font-size: 0.8rem; font-weight: 600; margin-bottom: 6px;">Verim Değişimi (%):</label>
+                        <input type="number" id="radar_yield_drop" step="0.5" value="-2.0" style="width: 100%; padding: 8px 10px; border: 1px solid #cbd5e1; border-radius: 6px; box-sizing: border-box;">
+                    </div>
+                    <div>
+                        <label style="display: block; font-size: 0.8rem; font-weight: 600; margin-bottom: 6px;">Rumen Motilitesi (Geviş):</label>
+                        <select id="radar_rumen" style="width: 100%; padding: 8px 10px; border: 1px solid #cbd5e1; border-radius: 6px; box-sizing: border-box; background: #fff;">
+                            <option value="1">Normal (Düzenli geviş)</option>
+                            <option value="0">Azalmış / Durgun</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label style="display: block; font-size: 0.8rem; font-weight: 600; margin-bottom: 6px;">Lokomosyon & Aktivite:</label>
+                        <select id="radar_activity" style="width: 100%; padding: 8px 10px; border: 1px solid #cbd5e1; border-radius: 6px; box-sizing: border-box; background: #fff;">
+                            <option value="1">Normal Hareketlilik</option>
+                            <option value="0">Düşük / Depresif</option>
+                        </select>
+                    </div>
+                </div>
+
+                <button type="button" onclick="runRadarAnalysis()" style="width: 100%; background: #2563eb; color: #fff; padding: 12px; border: none; border-radius: 6px; font-weight: 700; font-size: 0.95rem; cursor: pointer;">
+                    Sürü Radarı Analizini Çalıştır
+                </button>
+
+                <div id="radar_result" style="display: none; margin-top: 20px; padding: 18px; border-radius: 8px; background: #f8fafc; border: 1px solid #e2e8f0;">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+                        <span style="font-size: 0.8rem; font-weight: 700; color: #64748b; text-transform: uppercase;">Tahmini Klinik Evre</span>
+                        <span id="res_badge" style="padding: 4px 12px; border-radius: 9999px; font-size: 0.75rem; font-weight: 700; color: white;"></span>
+                    </div>
+                    <h3 id="res_title" style="margin: 0 0 6px 0; font-size: 1.15rem;"></h3>
+                    <p id="res_desc" style="margin: 0 0 14px 0; font-size: 0.85rem; color: #475569; line-height: 1.5;"></p>
+                    <div style="display: flex; justify-content: space-between; font-size: 0.85rem; font-weight: 600; margin-bottom: 6px;">
+                        <span>Anomali Risk İndeksi:</span>
+                        <span><strong id="res_score">0</strong> / 100</span>
+                    </div>
+                    <div style="width: 100%; height: 8px; background: #e2e8f0; border-radius: 9999px; overflow: hidden;">
+                        <div id="res_progress" style="width: 0%; height: 100%; transition: width 0.4s ease, background-color 0.4s ease;"></div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- 2. PADOK HARİTASI -->
+        <section id="sekmePadok" class="sekme-icerik">
+            <div class="panel-kutu">
+                <h2 style="font-size:1.15rem; margin-top:0;">🗺️ Dinamik Çiftlik & Klinik Padok Yönetimi</h2>
+                <div style="display:flex; gap:10px; flex-wrap:wrap; margin-bottom:16px; align-items:center;">
+                    <input type="text" id="padokHayvanAd" placeholder="Küpe No / Hayvan Adı..." style="flex:1; min-width:180px; padding:8px 12px; border-radius:6px; border:1px solid var(--border-color);">
+                    <select id="padokHayvanTur" style="padding:8px 12px; border-radius:6px; border:1px solid var(--border-color);">
+                        <option value="Sığır">Sığır</option>
+                        <option value="Koyun">Koyun</option>
+                        <option value="Kuzu">Kuzu / Buzağı</option>
+                        <option value="Pet">Kedi / Köpek</option>
+                    </select>
+                    <select id="padokBaslangic" style="padding:8px 12px; border-radius:6px; border:1px solid var(--border-color);">
+                        <option value="dogumhane">Doğumhane</option>
+                        <option value="sagmal">Sağmal Padok</option>
+                        <option value="besi">Besi Padok</option>
+                        <option value="revir">Karantina / Revir</option>
+                    </select>
+                    <button type="button" id="btnPadokEkle" class="btn-birincil" style="padding:8px 16px; font-weight:700;">+ Hayvan Ekle</button>
+                </div>
+
+                <div class="padok-izgara">
+                    <div class="padok-kutu" data-padok="dogumhane">
+                        <div class="padok-ust">
+                            <span>🍼 Doğumhane</span>
+                            <strong id="sayac-dogumhane" class="padok-sayac">0 Baş</strong>
+                        </div>
+                        <div id="padok-dogumhane" class="padok-liste"></div>
+                    </div>
+
+                    <div class="padok-kutu" data-padok="sagmal">
+                        <div class="padok-ust">
+                            <span>🥛 Sağmal Padok</span>
+                            <strong id="sayac-sagmal" class="padok-sayac">0 Baş</strong>
+                        </div>
+                        <div id="padok-sagmal" class="padok-liste"></div>
+                    </div>
+
+                    <div class="padok-kutu" data-padok="besi">
+                        <div class="padok-ust">
+                            <span>🌾 Besi Padok</span>
+                            <strong id="sayac-besi" class="padok-sayac">0 Baş</strong>
+                        </div>
+                        <div id="padok-besi" class="padok-liste"></div>
+                    </div>
+
+                    <div class="padok-kutu" data-padok="revir">
+                        <div class="padok-ust">
+                            <span>🏥 Revir / Karantina</span>
+                            <strong id="sayac-revir" class="padok-sayac">0 Baş</strong>
+                        </div>
+                        <div id="padok-revir" class="padok-liste"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. BESİN KONTROLÜ (1000 MADDELİK KATALOG) -->
+        <section id="sekmeBesin" class="sekme-icerik">
+            <div class="panel-kutu">
+                <h2 style="font-size:1.15rem; margin-top:0;">🍏 1.000 Maddelik Tarımsal Yem, Toksin & Bitki Kütüphanesi</h2>
+
+                <div class="filtre-bar">
+                    <button type="button" class="filtre-btn aktif" data-tur="hepsi">Tümü</button>
+                    <button type="button" class="filtre-btn" data-tur="kopek">🐶 Köpek</button>
+                    <button type="button" class="filtre-btn" data-tur="kedi">🐱 Kedi</button>
+                    <button type="button" class="filtre-btn" data-tur="kucukbas">🐑 Küçükbaş</button>
+                    <button type="button" class="filtre-btn" data-tur="ciftlik">🐮 Büyükbaş</button>
+                </div>
+
+                <div style="margin:14px 0;">
+                    <input type="text" id="aramaGirdisi" placeholder="Besin, yem maddesi, zehirli ot veya toksin ara (örn: elma, baldıran, çikolata, arpa)..." style="width:100%; padding:12px 14px; font-size:1rem; border-radius:8px; border:2px solid var(--border-color); box-sizing:border-box;">
+                </div>
+
+                <div id="sonucIzgarasi"></div>
+            </div>
+        </section>
+
+        <!-- 4. RASYON MOTORU -->
+        <section id="sekmeRasyon" class="sekme-icerik">
+            <div class="panel-kutu">
+                <h2 style="font-size:1.15rem; margin-top:0;">⚖️ Klinik Rasyon & Kaba Yem İhtiyaç Hesaplayıcı</h2>
+                <div style="display:flex; gap:12px; flex-wrap:wrap; margin-bottom:14px;">
+                    <div style="flex:1; min-width:200px;">
+                        <label style="font-weight:700; font-size:0.85rem;">Tür Grubu:</label>
+                        <select id="hesapTur" style="width:100%; padding:10px; border-radius:6px; border:1px solid var(--border-color); margin-top:4px;">
+                            <option value="kucukbas">Koyun / Keçi (Küçükbaş)</option>
+                            <option value="inek">Sığır / Sağmal (Büyükbaş)</option>
+                            <option value="pet">Pet (Kedi / Köpek)</option>
+                        </select>
+                    </div>
+                    <div style="flex:1; min-width:200px;">
+                        <label style="font-weight:700; font-size:0.85rem;">Canlı Ağırlık (kg):</label>
+                        <input type="number" id="hesapKilo" placeholder="Örn: 65 (Koyun) veya 550 (Sığır)" style="width:100%; padding:10px; border-radius:6px; border:1px solid var(--border-color); margin-top:4px;">
+                    </div>
+                </div>
+                <button type="button" id="btnHesapla" class="btn-birincil" style="padding:10px 20px; font-weight:700;">Rasyonu Hesapla</button>
+                <div id="hesapSonuc" class="sonuc-kutusu gizli" style="margin-top:14px;"></div>
+            </div>
+        </section>
+
+        <!-- 5. BARINAK SİMÜLATÖRÜ -->
+        <section id="sekmeBarinak" class="sekme-icerik">
+            <div class="panel-kutu">
+                <h2 style="font-size:1.15rem; margin-top:0;">🏗️ Hayvancılık Barınak Kapasite & Havalandırma Simülatörü</h2>
+                <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap:12px; margin-bottom:14px;">
+                    <div>
+                        <label style="font-weight:700; font-size:0.85rem;">Barınak Eni (metre):</label>
+                        <input type="number" id="barinakEn" placeholder="Örn: 15" style="width:100%; padding:10px; border-radius:6px; border:1px solid var(--border-color); margin-top:4px;">
+                    </div>
+                    <div>
+                        <label style="font-weight:700; font-size:0.85rem;">Barınak Boyu (metre):</label>
+                        <input type="number" id="barinakBoy" placeholder="Örn: 40" style="width:100%; padding:10px; border-radius:6px; border:1px solid var(--border-color); margin-top:4px;">
+                    </div>
+                    <div>
+                        <label style="font-weight:700; font-size:0.85rem;">Yetiştirme Kategorisi:</label>
+                        <select id="barinakTur" style="width:100%; padding:10px; border-radius:6px; border:1px solid var(--border-color); margin-top:4px;">
+                            <option value="sagmalInek">Sağmal Sığır (Serbest Duraklı)</option>
+                            <option value="besiDanasi">Besi Danası / Tosun</option>
+                            <option value="koyunYetiskin">Anaç Koyun / Keçi</option>
+                            <option value="kuzuBesi">Besi Kuzusu / Toklu</option>
+                        </select>
+                    </div>
+                </div>
+                <button type="button" id="btnBarinakHesapla" class="btn-birincil" style="padding:10px 20px; font-weight:700;">Barınağı Simüle Et</button>
+                <div id="barinakSonuc" class="gizli"></div>
+            </div>
+        </section>
+
+        <!-- 6. İLAÇ ARINMA SÜRESİ -->
+        <section id="sekmeArinma" class="sekme-icerik">
+            <div class="panel-kutu">
+                <h2 style="font-size:1.15rem; margin-top:0;">🛑 Veteriner İlaç Yasal Arınma Süresi (Stop Süresi)</h2>
+                <div style="display:flex; gap:12px; flex-wrap:wrap; margin-bottom:14px;">
+                    <div style="flex:1; min-width:220px;">
+                        <label style="font-weight:700; font-size:0.85rem;">Uygulanan Etken Madde:</label>
+                        <select id="ilacSecim" style="width:100%; padding:10px; border-radius:6px; border:1px solid var(--border-color); margin-top:4px;">
+                            <option value="oksitetrasiklin">Oksitetrasiklin LA (Geniş Spektrum Antibiyotik)</option>
+                            <option value="penisilin">Penisilin + Streptomisin Kombinasyonu</option>
+                            <option value="seftiofur">Seftiofur HCL (Sütte Sıfır Gün Stop)</option>
+                            <option value="flunoksin">Fluniksin Meglumin (NSAID / Yangı Giderici)</option>
+                            <option value="ivermektin">İvermektin Enjeksiyonluk (Antiparaziter)</option>
+                        </select>
+                    </div>
+                    <div style="flex:1; min-width:220px;">
+                        <label style="font-weight:700; font-size:0.85rem;">Uygulama Tarihi ve Saati:</label>
+                        <input type="datetime-local" id="ilacTarih" style="width:100%; padding:10px; border-radius:6px; border:1px solid var(--border-color); margin-top:4px;">
+                    </div>
+                </div>
+                <button type="button" id="btnArinmaHesapla" class="btn-birincil" style="padding:10px 20px; font-weight:700;">Yasal Süreyi Hesapla</button>
+                <div id="arinmaSonuc" class="gizli" style="margin-top:14px;"></div>
+            </div>
+        </section>
+        <!-- 8. NORMAL SAĞLIK DEĞERLERİ KILAVUZU -->
+        <section id="sekmeVital" class="sekme-icerik">
+            <div class="panel-kutu">
+                <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:16px;">
+                    <div>
+                        <h2 style="font-size:1.15rem; margin:0;">📊 Hayvanların Normal Sağlık Değerleri</h2>
+                        <small style="color:var(--text-muted);">Türe göre sağlıklı ateş, nabız, nefes sayısı ve kritik tehlike eşikleri</small>
+                    </div>
+                    <div id="vitalTurButonlari" class="filtre-bar" style="margin:0;">
+                        <button type="button" class="filtre-btn aktif" data-tur="sigir">🐮 İnek / Sığır</button>
+                        <button type="button" class="filtre-btn" data-tur="buzagi">🍼 Buzağı</button>
+                        <button type="button" class="filtre-btn" data-tur="koyun">🐑 Koyun & Keçi</button>
+                        <button type="button" class="filtre-btn" data-tur="kopek">🐶 Köpek</button>
+                        <button type="button" class="filtre-btn" data-tur="kedi">🐱 Kedi</button>
+                        <button type="button" class="filtre-btn" data-tur="at">🐴 At</button>
+                        <button type="button" class="filtre-btn" data-tur="kuzu">🐐 Kuzu & Oğlak</button>
+                        <button type="button" class="filtre-btn" data-tur="tavsan">🐰 Tavşan</button>
+                        <button type="button" class="filtre-btn" data-tur="tavuk">🐔 Tavuk / Kanatlı</button>
+                        <button type="button" class="filtre-btn" data-tur="kus">🦜 Kafes Kuşu</button>
+                    </div>
+                </div>
+
+                <div id="vitalKartlarGrid" class="vital-izgara"></div>
+            </div>
+        </section>
+
+        <!-- 9. İNSANA BULAŞAN HASTALIKLAR (ZOONOZ) -->
+        <section id="sekmeZoonoz" class="sekme-icerik">
+            <div class="panel-kutu">
+                <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:16px;">
+                    <div>
+                        <h2 style="font-size:1.15rem; margin:0;">⚠️ Hayvandan İnsana Bulaşan Hastalıklar Rehberi</h2>
+                        <small style="color:var(--text-muted);">Nasıl bulaşır, insanda ne yapar, korunma yolları ve bildirim zorunluluğu</small>
+                    </div>
+                    <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center;">
+                        <input type="text" id="zoonozArama" placeholder="Hastalık adı veya bulaşma yolu yazın..." style="padding:8px 12px; border-radius:6px; border:1px solid var(--border-color); min-width:240px;">
+                        <select id="zoonozTipFiltre" style="padding:8px 12px; border-radius:6px; border:1px solid var(--border-color);">
+                            <option value="hepsi">Tüm Hastalıklar</option>
+                            <option value="bakteri">Bakteri Kaynaklı</option>
+                            <option value="viral">Virüs Kaynaklı</option>
+                            <option value="paraziter">Parazit & Mantar</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div id="zoonozKartlarGrid" class="zoonoz-izgara"></div>
+            </div>
+        </section>
+
+        <!-- 7. DETAYLI DOĞUM VE SAĞLIK KARNELERİ -->
+        <section id="sekmeKarneler" class="sekme-icerik">
+            <div class="panel-kutu">
+                <h2 style="font-size:1.15rem; margin-top:0;">📋 Saha Doğum & Sağlık Takip Karneleri</h2>
+
+                <!-- DOĞUM KARNESİ -->
+                <div class="akordeon-kutu acik">
+                    <div class="akordeon-baslik">🍼 Detaylı Doğum Karnesi & Yenidoğan Kaydı</div>
+                    <div class="akordeon-icerik">
+                        <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap:10px; margin-bottom:12px;">
+                            <div>
+                                <label style="font-size:0.8rem; font-weight:700;">Yavru Küpe / Ad:</label>
+                                <input type="text" id="dogumAd" placeholder="Örn: TR-09-00124" style="width:100%; padding:8px; border-radius:6px; border:1px solid var(--border-color);">
+                            </div>
+                            <div>
+                                <label style="font-size:0.8rem; font-weight:700;">Irk / Tür:</label>
+                                <input type="text" id="dogumTur" placeholder="Örn: Holstein / Merinos" style="width:100%; padding:8px; border-radius:6px; border:1px solid var(--border-color);">
+                            </div>
+                            <div>
+                                <label style="font-size:0.8rem; font-weight:700;">Cinsiyet:</label>
+                                <select id="dogumCinsiyet" style="width:100%; padding:8px; border-radius:6px; border:1px solid var(--border-color);">
+                                    <option value="Dişi">Dişi</option>
+                                    <option value="Erkek">Erkek</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label style="font-size:0.8rem; font-weight:700;">Doğum Ağırlığı (kg):</label>
+                                <input type="number" id="dogumAgirlik" step="0.1" placeholder="Örn: 38.5" style="width:100%; padding:8px; border-radius:6px; border:1px solid var(--border-color);">
+                            </div>
+                            <div>
+                                <label style="font-size:0.8rem; font-weight:700;">Anne Küpe No:</label>
+                                <input type="text" id="dogumAnne" placeholder="Örn: TR-09-8812" style="width:100%; padding:8px; border-radius:6px; border:1px solid var(--border-color);">
+                            </div>
+                            <div>
+                                <label style="font-size:0.8rem; font-weight:700;">Baba / Sperma No:</label>
+                                <input type="text" id="dogumBaba" placeholder="Örn: US003144" style="width:100%; padding:8px; border-radius:6px; border:1px solid var(--border-color);">
+                            </div>
+                            <div>
+                                <label style="font-size:0.8rem; font-weight:700;">Doğum Seyri:</label>
+                                <select id="dogumTipi" style="width:100%; padding:8px; border-radius:6px; border:1px solid var(--border-color);">
+                                    <option value="Normal / Müdahalesiz">Normal / Müdahalesiz</option>
+                                    <option value="Hafif Çekme Yardımı">Hafif Çekme Yardımı</option>
+                                    <option value="Zor Doğum (Distosi)">Zor Doğum (Distosi)</option>
+                                    <option value="Sezaryen">Sezaryen Operasyonu</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label style="font-size:0.8rem; font-weight:700;">Kolostrum (Ağız Sütü):</label>
+                                <select id="dogumKolostrum" style="width:100%; padding:8px; border-radius:6px; border:1px solid var(--border-color);">
+                                    <option value="İlk 2 saatte içti">İlk 2 saatte içti (Kaliteli)</option>
+                                    <option value="2-6 saat gecikmeli">2-6 saat gecikmeli</option>
+                                    <option value="Sonda ile verildi">Sonda ile zorunlu verildi</option>
+                                </select>
+                            </div>
+                        </div>
+                        <button type="button" id="btnDogumKaydet" class="btn-birincil" style="padding:10px 20px; font-weight:700;">💾 Doğum Karnesini Kaydet</button>
+                        <div id="dogumListesi" style="margin-top:14px; display:flex; flex-direction:column; gap:8px;"></div>
+                    </div>
+                </div>
+
+                <!-- SAĞLIK KARNESİ -->
+                <div class="akordeon-kutu acik" style="margin-top:16px;">
+                    <div class="akordeon-baslik">💉 Detaylı Klinik Sağlık & Tedavi Takip Karnesi</div>
+                    <div class="akordeon-icerik">
+                        <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap:10px; margin-bottom:12px;">
+                            <div>
+                                <label style="font-size:0.8rem; font-weight:700;">Hasta / Küpe No:</label>
+                                <input type="text" id="karneAd" placeholder="Örn: 0422 / Şila" style="width:100%; padding:8px; border-radius:6px; border:1px solid var(--border-color);">
+                            </div>
+                            <div>
+                                <label style="font-size:0.8rem; font-weight:700;">İşlem Türü:</label>
+                                <select id="karneKategori" style="width:100%; padding:8px; border-radius:6px; border:1px solid var(--border-color);">
+                                    <option value="Koruyucu Aşı">Koruyucu Aşı</option>
+                                    <option value="İç / Dış Paraziter">İç / Dış Paraziter İlaçlama</option>
+                                    <option value="Antibiyotik Tedavisi">Antibiyotik Tedavisi</option>
+                                    <option value="Serum & Destek Tedavi">Serum & Destek Tedavi</option>
+                                    <option value="Cerrahi / Tırnak Bakımı">Cerrahi / Tırnak Bakımı</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label style="font-size:0.8rem; font-weight:700;">Uygulanan İlaç / Prosedür:</label>
+                                <input type="text" id="karneIslem" placeholder="Örn: Enterotoksemi Aşısı 2ml SC" style="width:100%; padding:8px; border-radius:6px; border:1px solid var(--border-color);">
+                            </div>
+                            <div>
+                                <label style="font-size:0.8rem; font-weight:700;">Uygulama Tarihi:</label>
+                                <input type="date" id="karneTarih" style="width:100%; padding:8px; border-radius:6px; border:1px solid var(--border-color);">
+                            </div>
+                            <div>
+                                <label style="font-size:0.8rem; font-weight:700;">Sonraki Doz / Kontrol:</label>
+                                <input type="date" id="karneGelecekTarih" style="width:100%; padding:8px; border-radius:6px; border:1px solid var(--border-color);">
+                            </div>
+                            <div>
+                                <label style="font-size:0.8rem; font-weight:700;">Uygulayıcı Hekim:</label>
+                                <input type="text" id="karneHekim" placeholder="Örn: Vet. Hekim Yiğit Özel" style="width:100%; padding:8px; border-radius:6px; border:1px solid var(--border-color);">
+                            </div>
+                        </div>
+                        <div style="margin-bottom:12px;">
+                            <label style="font-size:0.8rem; font-weight:700;">Klinik Notlar:</label>
+                            <input type="text" id="karneNot" placeholder="Örn: Ateş 39.2°C ölçüldü, iştah iyi, 3 gün sonra kontrol." style="width:100%; padding:8px; border-radius:6px; border:1px solid var(--border-color);">
+                        </div>
+                        <button type="button" id="btnKarneKaydet" class="btn-birincil" style="padding:10px 20px; font-weight:700;">💾 Sağlık Protokolünü Kaydet</button>
+                        <div id="karneListesi" style="margin-top:14px; display:flex; flex-direction:column; gap:8px;"></div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- AKILLI RASYON & MALİYET OPTİMİZASYON MOTORU -->
+        <section id="sekmeRasyonOpt" class="sekme-icerik">
+            <div class="panel-kutu rasyon-ana-kapsayici">
+                <div class="rasyon-baslik-alani">
+                    <div>
+                        <h2 style="margin:0; font-size:1.25rem;">🌽 Akıllı Rasyon & Maliyet Optimizasyon Motoru (LP)</h2>
+                        <small style="color:var(--text-muted);">NRC/INRA standartlarında gereksinimleri hesaplar; Simpleks optimizasyonu ile en düşük maliyetli yem karmasını bulur.</small>
+                    </div>
+                    <button type="button" id="btnRasyonHesapla" class="rasyon-hesapla-btn">⚡ En Düşük Maliyetli Rasyonu Çöz</button>
+                </div>
+
+                <div class="rasyon-grid-duzeni">
+                    <!-- Sol Panel: Hayvan, Irk ve Ortam Parametreleri -->
+                    <div class="rasyon-kart">
+                        <h3 class="rasyon-kart-baslik">🐄 Hayvan, Irk ve Ortam Parametreleri</h3>
+
+                        <div class="rasyon-form-grup">
+                            <label>Sığır Irkı</label>
+                            <select id="rasyonIrkSecim">
+                                <option value="holstein" selected>Holstein (Siyah-Alaca) — Yüksek Verim</option>
+                                <option value="jersey">Jersey — Yüksek Yağ & Protein</option>
+                                <option value="simental">Simental (Fleckvieh) — Kombine</option>
+                                <option value="montofon">Montofon (Brown Swiss) — Peynirci</option>
+                                <option value="yerli">Yerli / Melez Irklar</option>
+                                <option value="angus_besi">Angus / Şarole — Yoğun Besi</option>
+                            </select>
+                        </div>
+
+                        <div class="rasyon-form-grup">
+                            <label>Fizyolojik Evre</label>
+                            <select id="rasyonEvreSecim">
+                                <option value="erken_lak">Erken Laktasyon (1–60. Gün - Zirve / Negatif Enerji)</option>
+                                <option value="orta_lak" selected>Orta Laktasyon (61–180. Gün)</option>
+                                <option value="gec_lak">Geç Laktasyon (181–305. Gün)</option>
+                                <option value="kuru_erken">Kuru Dönem (Erken - Doğuma >21 Gün)</option>
+                                <option value="close_up">Close-up / Geçiş Dönemi (Doğuma Son 21 Gün)</option>
+                                <option value="besi_bitirme">Besi Bitirme Dönemi</option>
+                            </select>
+                        </div>
+
+                        <div class="rasyon-grid-ikili">
+                            <div class="rasyon-form-grup">
+                                <label>Canlı Ağırlık (kg)</label>
+                                <input type="number" id="rasyonCanliAgirlik" value="650" min="300" max="1100" step="10">
+                            </div>
+                            <div class="rasyon-form-grup" id="grupSutVerim">
+                                <label>Hedef Süt (L/gün)</label>
+                                <input type="number" id="rasyonSutVerimi" value="32" min="0" max="65" step="1">
+                            </div>
+                        </div>
+
+                        <div class="rasyon-grid-ikili">
+                            <div class="rasyon-form-grup" id="grupSutYag">
+                                <label>Süt Yağı (%)</label>
+                                <input type="number" id="rasyonSutYagi" value="3.7" min="2.5" max="6.0" step="0.1">
+                            </div>
+                            <div class="rasyon-form-grup" id="grupSutProtein">
+                                <label>Süt Proteini (%)</label>
+                                <input type="number" id="rasyonSutProtein" value="3.2" min="2.5" max="4.5" step="0.1">
+                            </div>
+                        </div>
+
+                        <div class="rasyon-form-grup">
+                            <label>Ortam Sıcaklığı & Nem (Sıcaklık Stresi)</label>
+                            <select id="rasyonSicaklikStresi">
+                                <option value="normal" selected>Normal / Konfor Bölgesi (10–22 °C)</option>
+                                <option value="orta_stres">Hafif-Orta Stres (23–28 °C, THI 72–79)</option>
+                                <option value="agir_stres">Ağır Sıcaklık Stresi (>29 °C, THI > 80)</option>
+                            </select>
+                        </div>
+
+                        <div class="rasyon-ihtiyac-ozet">
+                            <h4>🎯 Dinamik NRC / Irk İhtiyaçları</h4>
+                            <div class="ihtiyac-satir"><span>Tahmini KM Kapasitesi:</span> <strong id="hedefKM">~22.4 kg</strong></div>
+                            <div class="ihtiyac-satir"><span>Net Enerji (NEL / ME):</span> <strong id="hedefNEL">~38.5 Mcal</strong></div>
+                            <div class="ihtiyac-satir"><span>Ham Protein (HP):</span> <strong id="hedefHP">~3520 g</strong></div>
+                            <div class="ihtiyac-satir"><span>Min. NDF / peNDF Lif:</span> <strong id="hedefNDF">%29 / %21</strong></div>
+                            <div class="ihtiyac-satir"><span>Maks. Nişasta Eşiği:</span> <strong id="hedefStarch">≤ %27</strong></div>
+                        </div>
+                    </div>
+
+                    <!-- Sağ Panel: Yem Kütüphanesi & Fiyat Girişi -->
+                    <div class="rasyon-kart">
+                        <h3 class="rasyon-kart-baslik">🌾 Eldeki Yem Stokları ve Birim Fiyatlar (TL / kg)</h3>
+                        <div class="rasyon-tablo-kapsayici">
+                            <table class="rasyon-tablo">
+                                <thead>
+                                    <tr>
+                                        <th>Yem Adı</th>
+                                        <th>KM (%)</th>
+                                        <th>HP (%)</th>
+                                        <th>NEL (Mcal)</th>
+                                        <th>Fiyat (TL/kg)</th>
+                                        <th>Maks Sınır (kg)</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="rasyonYemListesiGövde">
+                                    <!-- JS dinamik dolduracak -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sonuç Bölümü -->
+                <div id="rasyonSonucAlani" class="rasyon-sonuc-paneli gizli">
+                    <h3 style="margin-top:0; color:#0f172a;">📊 Optimize Edilmiş Günlük Rasyon Reçetesi</h3>
+                    <div class="rasyon-ozet-metrikler">
+                        <div class="metrik-kutu">
+                            <span class="metrik-etiket">Günlük Toplam Maliyet</span>
+                            <span class="metrik-deger" id="sonucToplamMaliyet">0.00 TL</span>
+                        </div>
+                        <div class="metrik-kutu">
+                            <span class="metrik-etiket">1 Litre Süt Yem Maliyeti</span>
+                            <span class="metrik-deger" id="sonucLitreMaliyet">0.00 TL</span>
+                        </div>
+                        <div class="metrik-kutu">
+                            <span class="metrik-etiket">Toplam Tüketim (Doğal Halde)</span>
+                            <span class="metrik-deger" id="sonucToplamTuketim">0.0 kg</span>
+                        </div>
+                        <div class="metrik-kutu">
+                            <span class="metrik-etiket">Toplam KM Tüketimi</span>
+                            <span class="metrik-deger" id="sonucToplamKM">0.0 kg</span>
+                        </div>
+                    </div>
+
+                    <div class="rasyon-recete-dagilim">
+                        <div class="recete-tablo-alani">
+                            <table class="rasyon-tablo">
+                                <thead>
+                                    <tr>
+                                        <th>Yem Bileşeni</th>
+                                        <th>Günlük Miktar (kg)</th>
+                                        <th>Kuru Madde Payı (kg)</th>
+                                        <th>Günlük Tutar (TL)</th>
+                                        <th>Rasyon Payı (%)</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="sonucReceteGovde"></tbody>
+                            </table>
+                        </div>
+                        <div class="recete-besin-barsi" id="besinKarsilamaBarlari">
+                            <!-- Besin ve Güvenlik Barları JS ile buraya gelecek -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SÜRÜ SALGIN & İNTERAKTİF BULAŞ SİMÜLATÖRÜ (HİBRİT SEIR-D) -->
+        <section id="sekmeSalginSim" class="sekme-icerik">
+            <div class="panel-kutu salgin-ana-kapsayici">
+                <div class="salgin-ust-bar">
+                    <div>
+                        <h2 style="margin:0; font-size:1.25rem;">🦠 Sürü Salgın & Bulaş Simülatörü</h2>
+                        <small style="color:var(--text-muted);">Çevresel biyogüvenlik modellemesi ve interaktif müdahale paneli (SEIR-D Modeli)</small>
+                    </div>
+                    <div style="display:flex; gap:10px; align-items:center;">
+
+                        <div style="display:flex; align-items:center; gap:6px; font-size:0.85rem; color:#475569; background:#f1f5f9; padding:4px 8px; border-radius:6px;">
+                            <span>⏳ Gün Hızı:</span>
+                            <input type="range" id="salginHizAyar" min="40" max="180" value="100" step="10" style="width:80px; cursor:pointer;" title="Sola: Hızlı, Sağa: Yavaş">
+                        </div>
+                        <button type="button" id="btnSalginBaslat" class="salgin-aksiyon-btn btn-baslat">▶️ Simülasyonu Başlat</button>
+                        <button type="button" id="btnSalginSifirla" class="filtre-btn">🔄 Sıfırla</button>
+                        <button type="button" id="sirGisAktarBtn" class="gis-yeni-vaka-btn" style="width:auto; padding:6px 12px; font-size:0.85rem;">🌍 Haritaya İşle</button>
+                    </div>
+                </div>
+
+                <div class="salgin-izgara-duzeni">
+                    <!-- Sol Panel: Ortam & Biyogüvenlik Girdileri -->
+                    <div class="salgin-ayar-paneli">
+                        <h3 class="salgin-panel-baslik">⚙️ Salgın & Barınak Şartları</h3>
+
+                        <div class="salgin-form-grup">
+                            <label>Salgın Hastalık Seçimi</label>
+                            <select id="salginPatojenSecim">
+                                <option value="sap" selected>1. Şap Hastalığı</option>
+                                <option value="brdc">2. Çiftlik Öksürüğü (Solunum Yolu)</option>
+                                <option value="kis_dizanteri">3. Kış İshali</option>
+                                <option value="mastitis">4. Meme İltihabı</option>
+                                <option value="moraxella">5. Göz Akması (Göz Perdesi)</option>
+                                <option value="lsd">6. Çiçek Hastalığı (Yumrulu Deri)</option>
+                                <option value="ibr">7. Bulaşıcı Burun Akıntısı (Kızıl Burun)</option>
+                                <option value="bvd">8. Bulaşıcı Sürü İshali</option>
+                                <option value="paratuberkuloz">9. Zayıflama Hastalığı</option>
+                                <option value="ebl">10. Sığır Löykozu (Kan Hastalığı)</option>
+                            </select>
+                        </div>
+
+                        <div class="salgin-form-grup">
+                            <label>Barınak / Padok Tipi</label>
+                            <select id="salginBarinakTipi">
+                                <option value="acik">Açık Serbest Duraklı (Doğal Hava Akımı)</option>
+                                <option value="yari_acik" selected>Yarı Açık Sundurmalı Sistem</option>
+                                <option value="kapali">Kapalı Bağlamalı Ahır (Yüksek Bulaş Riski)</option>
+                            </select>
+                        </div>
+
+                        <div class="salgin-form-grup">
+                            <label>Havalandırma & Fan Sistemi</label>
+                            <select id="salginHavalandirma">
+                                <option value="iyi">İyi (Yüksek Hava Akımı)</option>
+                                <option value="orta" selected>Standart / Normal Fan Akımı</option>
+                                <option value="yetersiz">Yetersiz / Durgun ve Nemli Hava</option>
+                            </select>
+                        </div>
+
+                        <div class="salgin-form-grup">
+                            <label>Altlık & Zemin Temizliği</label>
+                            <select id="salginZeminHijyen">
+                                <option value="kuru_kirecli">Kuru Sap + Kireçlenmiş Zemin (Koruyucu)</option>
+                                <option value="standart" selected>Standart Altlık (Günlük Temizlik)</option>
+                                <option value="camurlu_nemli">Nemli / Çamurlu Zemin (Bulaş Riski)</option>
+                            </select>
+                        </div>
+
+                        <div class="mudahale-kutu">
+                            <h4 style="margin:0 0 8px 0; font-size:0.9rem; color:#0284c7;">🖱️ Padok Etkileşim Araçları</h4>
+                            <p style="font-size:0.8rem; color:#475569; margin:0 0 8px 0;">
+                                Canlı haritadaki hayvanlara tıklayarak doğrudan müdahale edebilirsiniz:
+                            </p>
+                            <div style="font-size:0.82rem; line-height:1.5; color:#334155;">
+                                🔹 <strong>Sol Tık:</strong> Sağlıklı hayvana bulaştır (Hastalığı başlat)<br>
+                                🔸 <strong>Sağ Tık:</strong> Hayvanı derhal revire/karantinaya çek
+                            </div>
+                        </div>
+
+                        <!-- Durum Sayaçları -->
+                        <div class="salgin-sayac-grid">
+
+                            <div class="sayac-kutu sayac-d">
+                                <span>Telef</span>
+                                <strong id="sayiD">0</strong>
+                            </div>
+                            <div class="sayac-kutu sayac-s">
+                                <span>Sağlıklı (S)</span>
+                                <strong id="sayiS">0</strong>
+                            </div>
+                            <div class="sayac-kutu sayac-e">
+                                <span>Kuluçka (E)</span>
+                                <strong id="sayiE">0</strong>
+                            </div>
+                            <div class="sayac-kutu sayac-i">
+                                <span>Hasta (I)</span>
+                                <strong id="sayiI">0</strong>
+                            </div>
+                            <div class="sayac-kutu sayac-r">
+                                <span>İyileşen (R)</span>
+                                <strong id="sayiR">0</strong>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Sağ Panel: Canlı Padok Haritası & Salgın Eğrisi -->
+                    <div class="salgin-gorsel-paneli">
+                        <div class="canvas-ust-bilgi">
+                            <span id="salginGunGosterge">📅 Gün: 0</span>
+                            <span id="salginDurumEtiket" class="durum-etiket durum-hazir">Padok Hazır</span>
+                        </div>
+
+                        <div style="position:relative;">
+                            <canvas id="padokCanvas" width="650" height="340" class="padok-canvas"></canvas>
+                            <div class="canvas-ipucu-kutusu">Noktalara sol tıkla (hasta et) veya sağ tıkla (karantinaya al)</div>
+                        </div>
+
+                        <div class="padok-lejant">
+                            <span><i class="nokta nokta-s"></i> Sağlıklı</span>
+                            <span><i class="nokta nokta-e"></i> Kuluçka Dönemi</span>
+                            <span><i class="nokta nokta-i"></i> Aktif Hasta</span>
+                            <span><i class="nokta nokta-r"></i> İyileşmiş / Bağışık</span>
+                            <span><i class="nokta nokta-k"></i> İzole Revir</span>
+                        </div>
+
+                        <div class="egri-kapsayici">
+                            <h4 style="margin:0 0 6px 0; font-size:0.85rem; color:#475569;">📈 Salgın Yayılım Eğrisi (Vaka Sayısı / Gün)</h4>
+                            <canvas id="egriCanvas" width="650" height="100" class="egri-canvas"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+    <!-- 8. COĞRAFİ HASTALIK HARİTASI (GIS) -->
+    <section id="cografiGis" class="sekme-icerik">
+        <div class="gis-komuta-merkezi">
+            <!-- SOL KONTROL PANELİ -->
+            <aside class="gis-sidebar">
+                <div class="gis-baslik-kutu">
+                    <h3>🌍 Bölgesel Hastalık Takibi</h3>
+                    <p>81 İl & 973 İlçe Epidemiyoloji Haritası</p>
+                </div>
+
+                <!-- Canlı Saha Vakası Ekleme Butonu -->
+                <button type="button" id="gisYeniVakaAcBtn" class="gis-yeni-vaka-btn">
+                    ➕ Yeni Saha Vakası Bildir
+                </button>
+
+                <!-- Bildiren Hekim / Uzman veya Vaka Kodu Arama -->
+                <div class="gis-grup">
+                    <label for="gisArama">Bildiren Kişi / Vaka Kodu Ara</label>
+                    <input type="text" id="gisArama" placeholder="Örn: " />
+                </div>
+
+                <!-- 81 İl & 973 İlçe Seçicileri -->
+                <div class="gis-ikili-satir">
+                    <div class="gis-grup">
+                        <label for="gisIlSec">İl (81 İl)</label>
+                        <select id="gisIlSec">
+                            <option value="TUMU">Tüm Türkiye</option>
+                        </select>
+                    </div>
+                    <div class="gis-grup">
+                        <label for="gisIlceSec">İlçe (973 İlçe)</label>
+                        <select id="gisIlceSec" disabled>
+                            <option value="TUMU">Önce İl Seçin</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Hayvan Türü & Hastalık Seçimi -->
+                <div class="gis-grup">
+                    <label for="gisTurSec">Hayvan Türü</label>
+                    <select id="gisTurSec">
+                        <option value="TUMU">Tüm Türler (Büyükbaş, Küçükbaş, Kanatlı)</option>
+                        <option value="buyukbas">🐄 Büyükbaş (Sığır / Manda)</option>
+                        <option value="kucukbas">🐑 Küçükbaş (Koyun / Keçi)</option>
+                        <option value="kanatli">🐔 Kümes Hayvanları (Kanatlı)</option>
+                    </select>
+                </div>
+
+                <div class="gis-grup">
+                    <label for="gisHastalikSec">Hastalık Etkeni</label>
+                    <select id="gisHastalikSec">
+                        <option value="TUMU">Tüm Hastalıklar</option>
+                    </select>
+                </div>
+
+                <!-- Harita Katmanları -->
+                <div class="gis-grup">
+                    <label>Harita Görünüm Katmanları</label>
+                    <div class="gis-katman-listesi">
+                        <label class="gis-switch"><input type="checkbox" id="katmanIlSinir" checked /> 🗺️ İl Bazlı Dağılım Renklendirmesi</label>
+                        <label class="gis-switch"><input type="checkbox" id="katmanPin" checked /> 📍 İlçe Vaka Noktaları</label>
+                        <label class="gis-switch"><input type="checkbox" id="katmanIsi" checked /> 🔥 Salgın Yoğunluk (Isı) Haritası</label>
+                        <label class="gis-switch"><input type="checkbox" id="katmanKarantina" checked /> 🛡️ Koruma & Gözetim Karantina Çemberi</label>
+                    </div>
+                </div>
+
+                <!-- Renklendirme Ölçütü Seçimi -->
+                <div class="gis-grup">
+                    <label for="gisOlcutSec">İl Renklendirme Ölçütü</label>
+                    <select id="gisOlcutSec">
+                        <option value="mutlak">Toplam Etkilenen Hayvan (Baş)</option>
+                        <option value="insidans">Popülasyon İnsidansı (‰ 1.000 Başta)</option>
+                    </select>
+                </div>
+
+                <!-- Anlaşılır Saha Özet Kartları -->
+                <div class="gis-metrik-izgara" style="grid-template-columns: repeat(3, 1fr);">
+                    <div class="gis-metrik-kart">
+                        <span class="metrik-etiket">Odak</span>
+                        <strong class="metrik-deger" id="gisSayacOdak">0</strong>
+                    </div>
+                    <div class="gis-metrik-kart kritik">
+                        <span class="metrik-etiket">Etkilenen</span>
+                        <strong class="metrik-deger" id="gisSayacRisk">0</strong>
+                    </div>
+                    <div class="gis-metrik-kart">
+                        <span class="metrik-etiket">İnsidans (‰)</span>
+                        <strong class="metrik-deger" id="gisSayacInsidans">0.00</strong>
+                    </div>
+                </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                <!-- İhbarı Zorunlu Hastalık Alarm Kutusu -->
+                <div id="gisAlarmKutusu" class="gis-alarm-kutu gizli">
+                    ⚠️ <strong>İhbarı Zorunlu Hastalık Uyarısı:</strong> Seçili bölgede karantina tedbiri gerektiren salgın odağı bulunmaktadır.
+                </div>
+
+                <button type="button" id="gisRaporIndir" class="gis-rapor-btn">📥 Bölgesel Saha Raporu İndir (CSV)</button>
+            </aside>
+
+            <!-- SAĞ HARİTA VE MEVSİMSEL ZAMAN ÇUBUĞU -->
+            <div class="gis-harita-alani">
+                <div id="biyoGisHarita"></div>
+
+                <!-- Mevsimsel Hastalık Eğilimleri Çubuğu -->
+                <div class="gis-zaman-bari">
+                    <button type="button" id="gisOynatBtn" class="gis-play-btn" title="Mevsimsel Yayılımı Oynat">▶</button>
+                    <div class="gis-slider-kapsayici">
+                        <div class="gis-slider-ust">
+                            <span>Mevsimsel Hastalık Eğilimi</span>
+                            <strong id="gisSeciliAyMetin">Tüm Yıl (Ocak - Aralık)</strong>
+                        </div>
+                        <input type="range" id="gisAySlider" min="0" max="12" value="0" />
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- YENİ SAHA VAKASI BİLDİRME PENCERESİ (MODAL) -->
+        <div id="gisVakaModal" class="gis-modal-arka gizli">
+            <div class="gis-modal-kutu">
+                <div class="gis-modal-ust">
+                    <h4>➕ Yeni Saha Vakası Kaydet</h4>
+                    <button type="button" id="gisModalKapat" class="gis-modal-kapat">✕</button>
+                </div>
+                <form id="gisVakaForm" class="gis-modal-form">
+                    <div class="gis-grup">
+                        <label for="yeniVakaBildiren">Bildiren Hekim / Uzman Adı</label>
+                        <input type="text" id="yeniVakaBildiren" required placeholder="Örn: Dr. Yiğit Özel" />
+                    </div>
+                    <div class="gis-ikili-satir">
+                        <div class="gis-grup">
+                            <label for="yeniVakaIl">İl (81 İl)</label>
+                            <select id="yeniVakaIl" required></select>
+                        </div>
+                        <div class="gis-grup">
+                            <label for="yeniVakaIlce">İlçe</label>
+                            <select id="yeniVakaIlce" required></select>
+                        </div>
+                    </div>
+                    <div class="gis-ikili-satir">
+                        <div class="gis-grup">
+                            <label for="yeniVakaTur">Hayvan Türü</label>
+                            <select id="yeniVakaTur" required>
+                                <option value="buyukbas">Büyükbaş</option>
+                                <option value="kucukbas">Küçükbaş</option>
+                                <option value="kanatli">Kümes Hayvanları</option>
+                            </select>
+                        </div>
+                        <div class="gis-grup">
+                            <label for="yeniVakaHastalik">Hastalık</label>
+                            <select id="yeniVakaHastalik" required></select>
+                        </div>
+                    </div>
+                    <div class="gis-ikili-satir">
+                        <div class="gis-grup">
+                            <label for="yeniVakaSayi">Etkilenen Hayvan Sayısı</label>
+                            <input type="number" id="yeniVakaSayi" min="1" max="50000" value="45" required />
+                        </div>
+                        <div class="gis-grup">
+                            <label for="yeniVakaAy">Tespit Ayı</label>
+                            <select id="yeniVakaAy" required>
+                                <option value="1">Ocak</option>
+                                <option value="2">Şubat</option>
+                                <option value="3">Mart</option>
+                                <option value="4">Nisan</option>
+                                <option value="5">Mayıs</option>
+                                <option value="6">Haziran</option>
+                                <option value="7">Temmuz</option>
+                                <option value="8">Ağustos</option>
+                                <option value="9">Eylül</option>
+                                <option value="10">Ekim</option>
+                                <option value="11">Kasım</option>
+                                <option value="12" selected>Aralık</option>
+                            </select>
+                        </div>
+                    </div>
+                    <button type="submit" class="gis-rapor-btn">Haritaya İşle ve Kaydet</button>
+                </form>
+            </div>
+        </div>
+    </section>
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="https://unpkg.com/leaflet.heat@0.2.0/dist/leaflet-heat.js"></script>
+    <script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@turf/turf@6/turf.min.js"></script>
+    <script src="turkiye_gis_verisi.js"></script>
+    <script src="script.js"></script>
+
+    <div id="yerli-irklar" class="tab-content" style="display: none;">
+        <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px; margin-bottom:16px;">
+            <div>
+                <h2 style="margin:0; display:flex; align-items:center; gap:8px;">
+                    <svg width="24" height="16" viewBox="0 0 30 20" style="border-radius:3px;">
+                        <rect width="30" height="20" fill="#E30A17" />
+                        <circle cx="11.5" cy="10" r="5" fill="#fff" />
+                        <circle cx="12.8" cy="10" r="4" fill="#E30A17" />
+                        <polygon points="16.2,10 18.8,10.8 17.2,8.6 17.2,11.4 18.8,9.2" fill="#fff" />
+                    </svg>
+                    
+    <section id="sekmeYerliIrklar" class="sekme-icerik" style="display: none;">
+        <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px; margin-bottom:16px;">
+            <div>
+                <h2 style="margin:0; display:flex; align-items:center; gap:8px;">
+                    <svg width="24" height="16" viewBox="0 0 30 20" style="border-radius:3px;">
+                        <rect width="30" height="20" fill="#E30A17" />
+                        <circle cx="11.5" cy="10" r="5" fill="#fff" />
+                        <circle cx="12.8" cy="10" r="4" fill="#E30A17" />
+                        <polygon points="16.2,10 18.8,10.8 17.2,8.6 17.2,11.4 18.8,9.2" fill="#fff" />
+                    </svg>
+                    Türkiye'nin Yerli Hayvan Irkları Ansiklopedisi
+                </h2>
+                <p style="margin:4px 0 0; opacity:0.8; font-size:0.9rem;">Biyolojik değerler, morfolojik yapı, verim özellikleri, tarihsel arka plan ve veteriner saha sağlık notları</p>
+            </div>
+            <input type="text" placeholder="🔍 Irk, şehir, verim veya hastalık ara (Malaklı, Kars, Kelebek, Tiftik)..." oninput="const q=this.value.toLocaleLowerCase('tr-TR'); document.querySelectorAll('#yerliIrkKartGrid .yerli-kart').forEach(k=>{k.style.display=k.textContent.toLocaleLowerCase('tr-TR').includes(q)?'flex':'none';});" style="padding:9px 13px; border:1px solid #cbd5e1; border-radius:8px; min-width:280px;" />
+        </div>
+
+        <div style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:18px;">
+            <button type="button" onclick="document.querySelectorAll('#yerliIrkKartGrid .yerli-kart').forEach(k=>k.style.display='flex');" style="padding:6px 14px; border-radius:8px; border:1px solid #0284c7; background:#0284c7; color:#fff; font-weight:700; cursor:pointer;">Tümü (16)</button>
+            <button type="button" onclick="document.querySelectorAll('#yerliIrkKartGrid .yerli-kart').forEach(k=>k.style.display=k.dataset.kat==='Buyukbas'?'flex':'none');" style="padding:6px 14px; border-radius:8px; border:1px solid #cbd5e1; background:#fff; color:#334155; font-weight:700; cursor:pointer;">🐄 Büyükbaş</button>
+            <button type="button" onclick="document.querySelectorAll('#yerliIrkKartGrid .yerli-kart').forEach(k=>k.style.display=k.dataset.kat==='Kucukbas'?'flex':'none');" style="padding:6px 14px; border-radius:8px; border:1px solid #cbd5e1; background:#fff; color:#334155; font-weight:700; cursor:pointer;">🐑 Küçükbaş</button>
+            <button type="button" onclick="document.querySelectorAll('#yerliIrkKartGrid .yerli-kart').forEach(k=>k.style.display=k.dataset.kat==='Kopek'?'flex':'none');" style="padding:6px 14px; border-radius:8px; border:1px solid #cbd5e1; background:#fff; color:#334155; font-weight:700; cursor:pointer;">🐕 Köpek</button>
+            <button type="button" onclick="document.querySelectorAll('#yerliIrkKartGrid .yerli-kart').forEach(k=>k.style.display=k.dataset.kat==='Kedi'?'flex':'none');" style="padding:6px 14px; border-radius:8px; border:1px solid #cbd5e1; background:#fff; color:#334155; font-weight:700; cursor:pointer;">🐈 Kedi</button>
+            <button type="button" onclick="document.querySelectorAll('#yerliIrkKartGrid .yerli-kart').forEach(k=>k.style.display=k.dataset.kat==='Kanatli'?'flex':'none');" style="padding:6px 14px; border-radius:8px; border:1px solid #cbd5e1; background:#fff; color:#334155; font-weight:700; cursor:pointer;">🐓 Kanatlı</button>
+        </div>
+
+        <div id="yerliIrkKartGrid" style="display:grid; grid-template-columns:repeat(auto-fill, minmax(340px, 1fr)); gap:18px;">
+
+            <!-- 1. AKSARAY MALAKLISI -->
+            <div class="yerli-kart" data-kat="Kopek" style="background:#ffffff; color:#0f172a; border:1px solid #e2e8f0; border-top:4px solid #dc2626; border-radius:12px; padding:16px; box-shadow:0 3px 10px rgba(15,23,42,0.05); display:flex; flex-direction:column; gap:10px;">
+                <div style="display:flex; align-items:flex-start; justify-content:space-between; gap:8px;">
+                    <div>
+                        <div style="font-size:1.08rem; font-weight:800;">🐕 Aksaray Malaklısı</div>
+                        <div style="font-size:0.78rem; font-weight:700; color:#0284c7;">Köpek • Dev Sürü Koruma & Bekçi</div>
+                    </div>
+                    <span style="font-size:0.72rem; font-weight:700; padding:3px 9px; border-radius:999px; background:#fef2f2; color:#b91c1c; border:1px solid #fecaca;">📍 Aksaray / İç Anadolu</span>
+                </div>
+                <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:6px; background:#f8fafc; padding:8px; border-radius:8px; font-size:0.76rem; text-align:center;">
+                    <div><div style="color:#64748b;">⚖️ Ağırlık</div><strong>65 – 90 kg</strong></div>
+                    <div><div style="color:#64748b;">⏳ Ömür</div><strong>10 – 12 yıl</strong></div>
+                    <div><div style="color:#64748b;">🤰 Gebelik</div><strong>~60 – 63 gün</strong></div>
+                </div>
+                <div style="font-size:0.82rem; line-height:1.45; color:#1e293b;"><strong>📏 Morfoloji:</strong> Erkeklerde omuz yüksekliği genellikle 75–85 cm civarındadır. İsmini sarkık üst dudaklarından ("malak") alır. İri kemikli kafa yapısı, kısa-sık boz tüyleri, siyah yüz maskesi ve kalın kuyruğu ile Türkiye'nin en iri cüsseli yerli çoban köpeğidir.</div>
+                <div style="font-size:0.82rem; line-height:1.45; color:#1e293b;"><strong>⚡ Görev & Karakter:</strong> Büyük sürülerin ve geniş arazilerin korunmasında üstün caydırıcılığa sahiptir. Sahibine karşı ağırbaşlı, sakin ve sadıktır; bölge ihlalinde yüksek güç ve kararlılık gösterir.</div>
+                <div style="font-size:0.8rem; line-height:1.4; color:#334155; background:#f1f5f9; padding:8px 10px; border-radius:8px;"><strong>🏛️ Köken & Genetik:</strong> Evliya Çelebi'nin Seyahatname'sinde "Anadolu Aslanı" olarak bahsettiği tarihi bekçi köpeklerinin soyundan geldiği kabul edilir; Aksaray yöresinde tescilli yerli gen kaynağıdır.</div>
+                <div style="font-size:0.81rem; line-height:1.45; color:#166534; background:#f0fdf4; padding:8px 10px; border-radius:8px; border-left:3.5px solid #16a34a;"><strong>🩺 Saha Sağlık Notu:</strong> Hızlı büyüyen dev bir ırk olduğu için ilk 12 ayda kalsiyum/fosfor oranı dengeli beslenmeli, aşırı kilo alımı ve kalça-dirsek displazisi riskine karşı eklem sağlığı yakından izlenmelidir.</div>
+            </div>
+
+            <!-- 2. SİVAS KANGALI -->
+            <div class="yerli-kart" data-kat="Kopek" style="background:#ffffff; color:#0f172a; border:1px solid #e2e8f0; border-top:4px solid #dc2626; border-radius:12px; padding:16px; box-shadow:0 3px 10px rgba(15,23,42,0.05); display:flex; flex-direction:column; gap:10px;">
+                <div style="display:flex; align-items:flex-start; justify-content:space-between; gap:8px;">
+                    <div>
+                        <div style="font-size:1.08rem; font-weight:800;">🐕‍🦺 Sivas Kangal Çoban Köpeği</div>
+                        <div style="font-size:0.78rem; font-weight:700; color:#0284c7;">Köpek • Sürü Koruma</div>
+                    </div>
+                    <span style="font-size:0.72rem; font-weight:700; padding:3px 9px; border-radius:999px; background:#fef2f2; color:#b91c1c; border:1px solid #fecaca;">📍 Sivas / İç Anadolu</span>
+                </div>
+                <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:6px; background:#f8fafc; padding:8px; border-radius:8px; font-size:0.76rem; text-align:center;">
+                    <div><div style="color:#64748b;">⚖️ Ağırlık</div><strong>45 – 65 kg</strong></div>
+                    <div><div style="color:#64748b;">⏳ Ömür</div><strong>12 – 15 yıl</strong></div>
+                    <div><div style="color:#64748b;">🤰 Gebelik</div><strong>~60 – 63 gün</strong></div>
+                </div>
+                <div style="font-size:0.82rem; line-height:1.45; color:#1e293b;"><strong>📏 Morfoloji:</strong> Omuz yüksekliği 70–82 cm arasındadır. Boz ile kirli sarı tonlarında çift katmanlı yoğun postu, belirgin siyah yüz maskesi, sarkık üçgen kulakları ve uyarıldığında sırtına doğru kıvrılan kuyruğu ayırt edici özelliğidir.</div>
+                <div style="font-size:0.82rem; line-height:1.45; color:#1e293b;"><strong>⚡ Görev & Karakter:</strong> Kurt ve yırtıcılara karşı sürü koruma içgüdüsü dünyaca tescillidir. Yüksek hız ve çevikliğe sahip olup -30 °C'ye varan sert step kışlarında açık arazide görev yapabilir.</div>
+                <div style="font-size:0.8rem; line-height:1.4; color:#334155; background:#f1f5f9; padding:8px 10px; border-radius:8px;"><strong>🏛️ Köken & Genetik:</strong> Orta Asya'dan Anadolu'ya göçlerle gelen antik çoban köpeklerinin saflığını en iyi korumuş temsilcisidir.</div>
+                <div style="font-size:0.81rem; line-height:1.45; color:#166534; background:#f0fdf4; padding:8px 10px; border-radius:8px; border-left:3.5px solid #16a34a;"><strong>🩺 Saha Sağlık Notu:</strong> Genetik olarak oldukça sağlam ve hastalıklara dirençli bir ırktır. Dar kapalı alanlarda hareketsiz bırakılması davranışsal strese ve kas-eklem zayıflığına yol açabilir.</div>
+            </div>
+
+            <!-- 3. KARS ÇOBAN KÖPEĞİ -->
+            <div class="yerli-kart" data-kat="Kopek" style="background:#ffffff; color:#0f172a; border:1px solid #e2e8f0; border-top:4px solid #dc2626; border-radius:12px; padding:16px; box-shadow:0 3px 10px rgba(15,23,42,0.05); display:flex; flex-direction:column; gap:10px;">
+                <div style="display:flex; align-items:flex-start; justify-content:space-between; gap:8px;">
+                    <div>
+                        <div style="font-size:1.08rem; font-weight:800;">🐺 Kars Çoban Köpeği</div>
+                        <div style="font-size:0.78rem; font-weight:700; color:#0284c7;">Köpek • Dağ & Yayla Koruma</div>
+                    </div>
+                    <span style="font-size:0.72rem; font-weight:700; padding:3px 9px; border-radius:999px; background:#fef2f2; color:#b91c1c; border:1px solid #fecaca;">📍 Kars, Ardahan / Doğu Anadolu</span>
+                </div>
+                <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:6px; background:#f8fafc; padding:8px; border-radius:8px; font-size:0.76rem; text-align:center;">
+                    <div><div style="color:#64748b;">⚖️ Ağırlık</div><strong>45 – 70 kg</strong></div>
+                    <div><div style="color:#64748b;">⏳ Ömür</div><strong>11 – 14 yıl</strong></div>
+                    <div><div style="color:#64748b;">🤰 Gebelik</div><strong>~60 – 63 gün</strong></div>
+                </div>
+                <div style="font-size:0.82rem; line-height:1.45; color:#1e293b;"><strong>📏 Morfoloji:</strong> Uzun ve sık tüylü postu (özellikle boyun çevresinde aslan yelesini andıran kabarık tüyleri), koyu gri, siyah veya kırçıllı renkleriyle dikkat çeker. Omuz yüksekliği 70–80 cm civarındadır.</div>
+                <div style="font-size:0.82rem; line-height:1.45; color:#1e293b;"><strong>⚡ Görev & Karakter:</strong> Doğu Anadolu'nun yüksek rakımlı yaylalarında sert tipi ve dondurucu soğuk altında büyükbaş ve küçükbaş sürülerini korur; cesur ve bağımsız karar verebilen yapıdadır.</div>
+                <div style="font-size:0.8rem; line-height:1.4; color:#334155; background:#f1f5f9; padding:8px 10px; border-radius:8px;"><strong>🏛️ Köken & Genetik:</strong> Doğu Anadolu ve Kafkas geçit bölgesinin zorlu dağ ikliminde doğal seçilimle şekillenmiş tescilli yerli koruma ırkıdır.</div>
+                <div style="font-size:0.81rem; line-height:1.45; color:#166534; background:#f0fdf4; padding:8px 10px; border-radius:8px; border-left:3.5px solid #16a34a;"><strong>🩺 Saha Sağlık Notu:</strong> Yoğun kürk yapısı nedeniyle ilkbahar-yaz geçişlerinde dış parazit (kene, pire) ve sıcak stresine karşı tüy bakımı ve gölgelik alan sağlanmalıdır.</div>
+            </div>
+
+            <!-- 4. TARSUS ÇATALBURUN -->
+            <div class="yerli-kart" data-kat="Kopek" style="background:#ffffff; color:#0f172a; border:1px solid #e2e8f0; border-top:4px solid #dc2626; border-radius:12px; padding:16px; box-shadow:0 3px 10px rgba(15,23,42,0.05); display:flex; flex-direction:column; gap:10px;">
+                <div style="display:flex; align-items:flex-start; justify-content:space-between; gap:8px;">
+                    <div>
+                        <div style="font-size:1.08rem; font-weight:800;">🐶 Tarsus Çatalburun</div>
+                        <div style="font-size:0.78rem; font-weight:700; color:#0284c7;">Köpek • Av & İz Sürme</div>
+                    </div>
+                    <span style="font-size:0.72rem; font-weight:700; padding:3px 9px; border-radius:999px; background:#fef2f2; color:#b91c1c; border:1px solid #fecaca;">📍 Mersin (Tarsus) / Akdeniz</span>
+                </div>
+                <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:6px; background:#f8fafc; padding:8px; border-radius:8px; font-size:0.76rem; text-align:center;">
+                    <div><div style="color:#64748b;">⚖️ Ağırlık</div><strong>20 – 28 kg</strong></div>
+                    <div><div style="color:#64748b;">⏳ Ömür</div><strong>12 – 14 yıl</strong></div>
+                    <div><div style="color:#64748b;">🤰 Gebelik</div><strong>~60 – 63 gün</strong></div>
+                </div>
+                <div style="font-size:0.82rem; line-height:1.45; color:#1e293b;"><strong>📏 Morfoloji:</strong> Dünyada çok nadir görülen dikey yarıklı (çift/çatal) burun yapısıyla tanınır. Orta boylu, atletik, kaslı, kısa tüylü ve genellikle kahverengi-beyaz benekli bir görünüme sahiptir.</div>
+                <div style="font-size:0.82rem; line-height:1.45; color:#1e293b;"><strong>⚡ Görev & Karakter:</strong> Olağanüstü koku alma duyusu sayesinde keklik ve bıldırcın avcılığında, günümüzde ise narkotik ve arama-kurtarma köpeği olarak üstün başarı gösterir.</div>
+                <div style="font-size:0.8rem; line-height:1.4; color:#334155; background:#f1f5f9; padding:8px 10px; border-radius:8px;"><strong>🏛️ Köken & Genetik:</strong> Mersin'in Tarsus ilçesinde yüzyıllardır izole biçimde yetiştirilen, Türkiye'nin en sıra dışı genetik mirasa sahip av köpeği ırkıdır.</div>
+                <div style="font-size:0.81rem; line-height:1.45; color:#166534; background:#f0fdf4; padding:8px 10px; border-radius:8px; border-left:3.5px solid #16a34a;"><strong>🩺 Saha Sağlık Notu:</strong> Burun yapısındaki anatomik yarık nedeniyle tozlu ve çalılı arazilerde üst solunum yolu ve burun mukozası tahrişlerine karşı düzenli kontrol edilmelidir.</div>
+            </div>
+
+            <!-- 5. VAN KEDİSİ -->
+            <div class="yerli-kart" data-kat="Kedi" style="background:#ffffff; color:#0f172a; border:1px solid #e2e8f0; border-top:4px solid #dc2626; border-radius:12px; padding:16px; box-shadow:0 3px 10px rgba(15,23,42,0.05); display:flex; flex-direction:column; gap:10px;">
+                <div style="display:flex; align-items:flex-start; justify-content:space-between; gap:8px;">
+                    <div>
+                        <div style="font-size:1.08rem; font-weight:800;">🐈 Van Kedisi</div>
+                        <div style="font-size:0.78rem; font-weight:700; color:#0284c7;">Kedi • Yerli Gen Kaynağı</div>
+                    </div>
+                    <span style="font-size:0.72rem; font-weight:700; padding:3px 9px; border-radius:999px; background:#fef2f2; color:#b91c1c; border:1px solid #fecaca;">📍 Van Gölü Havzası</span>
+                </div>
+                <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:6px; background:#f8fafc; padding:8px; border-radius:8px; font-size:0.76rem; text-align:center;">
+                    <div><div style="color:#64748b;">⚖️ Ağırlık</div><strong>3.5 – 6 kg</strong></div>
+                    <div><div style="color:#64748b;">⏳ Ömür</div><strong>13 – 17 yıl</strong></div>
+                    <div><div style="color:#64748b;">🤰 Gebelik</div><strong>~63 – 67 gün</strong></div>
+                </div>
+                <div style="font-size:0.82rem; line-height:1.45; color:#1e293b;"><strong>📏 Morfoloji:</strong> İpeksi beyaz kürkü, tilki kuyruğunu andıran kabarık uzun kuyruğu ve göz renkleriyle (her iki göz mavi, her iki göz kehribar veya biri mavi biri kehribar "tek göz") dünyaca tanınır.</div>
+                <div style="font-size:0.82rem; line-height:1.45; color:#1e293b;"><strong>⚡ Görev & Karakter:</strong> Suyu ve yüzmeyi seven nadir kedi ırklarındandır. Oldukça zeki, hareketli, oyuncu ve sahibine bağlı bir ev arkadaşıdır.</div>
+                <div style="font-size:0.8rem; line-height:1.4; color:#334155; background:#f1f5f9; padding:8px 10px; border-radius:8px;"><strong>🏛️ Köken & Genetik:</strong> Van Gölü çevresinde doğal olarak gelişmiş, koruma altında tutulan ve yurt dışına çıkışı özel izne tabi milli değerlerimizdendir.</div>
+                <div style="font-size:0.81rem; line-height:1.45; color:#166534; background:#f0fdf4; padding:8px 10px; border-radius:8px; border-left:3.5px solid #16a34a;"><strong>🩺 Saha Sağlık Notu:</strong> Beyaz kürk ve mavi göz genetiğine bağlı olarak tek veya çift taraflı konjenital işitme hassasiyeti görülebilir; yavrulukta işitme muayenesi önerilir.</div>
+            </div>
+
+            <!-- 6. ANKARA KEDİSİ -->
+            <div class="yerli-kart" data-kat="Kedi" style="background:#ffffff; color:#0f172a; border:1px solid #e2e8f0; border-top:4px solid #dc2626; border-radius:12px; padding:16px; box-shadow:0 3px 10px rgba(15,23,42,0.05); display:flex; flex-direction:column; gap:10px;">
+                <div style="display:flex; align-items:flex-start; justify-content:space-between; gap:8px;">
+                    <div>
+                        <div style="font-size:1.08rem; font-weight:800;">🐈‍⬛ Ankara Kedisi (Turkish Angora)</div>
+                        <div style="font-size:0.78rem; font-weight:700; color:#0284c7;">Kedi • Uzun Tüylü Yerli Irk</div>
+                    </div>
+                    <span style="font-size:0.72rem; font-weight:700; padding:3px 9px; border-radius:999px; background:#fef2f2; color:#b91c1c; border:1px solid #fecaca;">📍 Ankara / İç Anadolu</span>
+                </div>
+                <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:6px; background:#f8fafc; padding:8px; border-radius:8px; font-size:0.76rem; text-align:center;">
+                    <div><div style="color:#64748b;">⚖️ Ağırlık</div><strong>3 – 5 kg</strong></div>
+                    <div><div style="color:#64748b;">⏳ Ömür</div><strong>14 – 18 yıl</strong></div>
+                    <div><div style="color:#64748b;">🤰 Gebelik</div><strong>~63 – 67 gün</strong></div>
+                </div>
+                <div style="font-size:0.82rem; line-height:1.45; color:#1e293b;"><strong>📏 Morfoloji:</strong> Zarif, ince kemikli vücut yapısına, badem şeklindeki hafif çekik gözlere, büyük sivri kulaklara ve alt kürkü (astarı) olmayan tek katmanlı, ipeksi uzun tüylere sahiptir.</div>
+                <div style="font-size:0.82rem; line-height:1.45; color:#1e293b;"><strong>⚡ Görev & Karakter:</strong> Tarih boyunca saraylarda en gözde salon kedisi olarak beslenmiştir; çevik, meraklı, enerjik ve yüksek yerlere tırmanmayı seven bir karakteri vardır.</div>
+                <div style="font-size:0.8rem; line-height:1.4; color:#334155; background:#f1f5f9; padding:8px 10px; border-radius:8px;"><strong>🏛️ Köken & Genetik:</strong> Dünyadaki uzun tüylü evcil kedi ırklarının çoğunun atası kabul edilen köklü bir Anadolu ırkıdır.</div>
+                <div style="font-size:0.81rem; line-height:1.45; color:#166534; background:#f0fdf4; padding:8px 10px; border-radius:8px; border-left:3.5px solid #16a34a;"><strong>🩺 Saha Sağlık Notu:</strong> Uzun tüylerin yutulmasına bağlı tüy yumağı (trikobezoar) tıkanıklıklarını önlemek için düzenli tarama ve malt macunu kullanımı önemlidir.</div>
+            </div>
+
+            <!-- 7. ZAVOT SIĞIRI -->
+            <div class="yerli-kart" data-kat="Buyukbas" style="background:#ffffff; color:#0f172a; border:1px solid #e2e8f0; border-top:4px solid #dc2626; border-radius:12px; padding:16px; box-shadow:0 3px 10px rgba(15,23,42,0.05); display:flex; flex-direction:column; gap:10px;">
+                <div style="display:flex; align-items:flex-start; justify-content:space-between; gap:8px;">
+                    <div>
+                        <div style="font-size:1.08rem; font-weight:800;">🐄 Zavot Sığırı</div>
+                        <div style="font-size:0.78rem; font-weight:700; color:#0284c7;">Sığır • Kombine (Süt & Et)</div>
+                    </div>
+                    <span style="font-size:0.72rem; font-weight:700; padding:3px 9px; border-radius:999px; background:#fef2f2; color:#b91c1c; border:1px solid #fecaca;">📍 Kars, Ardahan / Doğu Anadolu</span>
+                </div>
+                <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:6px; background:#f8fafc; padding:8px; border-radius:8px; font-size:0.76rem; text-align:center;">
+                    <div><div style="color:#64748b;">⚖️ Ağırlık</div><strong>380 – 520 kg</strong></div>
+                    <div><div style="color:#64748b;">⏳ Ömür</div><strong>12 – 15 yıl</strong></div>
+                    <div><div style="color:#64748b;">🤰 Gebelik</div><strong>~280 – 285 gün</strong></div>
+                </div>
+                <div style="font-size:0.82rem; line-height:1.45; color:#1e293b;"><strong>📏 Morfoloji:</strong> Beyaz veya açık krem rengi postu, siyah burun ucu (merme), siyah göz çevresi ve koyu renkli tırnaklarıyla ayırt edilir. Orta cüsseli ve sağlam bacak yapısına sahiptir.</div>
+                <div style="font-size:0.82rem; line-height:1.45; color:#1e293b;"><strong>⚡ Verim & Saha Görevi:</strong> Doğu Anadolu'nun sert kış şartlarında hem süt hem et verimiyle öne çıkar; laktasyon döneminde ortalama 2.500–3.500 kg süt verir.</div>
+                <div style="font-size:0.8rem; line-height:1.4; color:#334155; background:#f1f5f9; padding:8px 10px; border-radius:8px;"><strong>🏛️ Köken & Genetik:</strong> 19. yüzyıl sonlarında Kars bölgesinde yerli ırklar ile Simmental ve İsviçre Esmeri kanlarının kaynaşmasıyla oluşmuş ve soğuk iklime tam uyum sağlamıştır.</div>
+                <div style="font-size:0.81rem; line-height:1.45; color:#166534; background:#f0fdf4; padding:8px 10px; border-radius:8px; border-left:3.5px solid #16a34a;"><strong>🩺 Saha Sağlık Notu:</strong> Kış aylarında uzun süre kapalı ahırlarda kaldığı için D vitamini, mineral takviyesi ve düzenli tırnak bakımı ihmal edilmemelidir.</div>
+            </div>
+
+            <!-- 8. YERLİ KARA SIĞIRI -->
+            <div class="yerli-kart" data-kat="Buyukbas" style="background:#ffffff; color:#0f172a; border:1px solid #e2e8f0; border-top:4px solid #dc2626; border-radius:12px; padding:16px; box-shadow:0 3px 10px rgba(15,23,42,0.05); display:flex; flex-direction:column; gap:10px;">
+                <div style="display:flex; align-items:flex-start; justify-content:space-between; gap:8px;">
+                    <div>
+                        <div style="font-size:1.08rem; font-weight:800;">🐂 Yerli Kara Sığırı</div>
+                        <div style="font-size:0.78rem; font-weight:700; color:#0284c7;">Sığır • Gen Kaynağı & Dayanıklı</div>
+                    </div>
+                    <span style="font-size:0.72rem; font-weight:700; padding:3px 9px; border-radius:999px; background:#fef2f2; color:#b91c1c; border:1px solid #fecaca;">📍 İç Anadolu</span>
+                </div>
+                <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:6px; background:#f8fafc; padding:8px; border-radius:8px; font-size:0.76rem; text-align:center;">
+                    <div><div style="color:#64748b;">⚖️ Ağırlık</div><strong>220 – 320 kg</strong></div>
+                    <div><div style="color:#64748b;">⏳ Ömür</div><strong>14 – 18 yıl</strong></div>
+                    <div><div style="color:#64748b;">🤰 Gebelik</div><strong>~280 – 283 gün</strong></div>
+                </div>
+                <div style="font-size:0.82rem; line-height:1.45; color:#1e293b;"><strong>📏 Morfoloji:</strong> Tamamen parlak veya mat siyah renkli, küçük yapılı (cidago yüksekliği ~105–115 cm), ince kemikli ve kısa boynuzlu yerli sığır ırkıdır.</div>
+                <div style="font-size:0.82rem; line-height:1.45; color:#1e293b;"><strong>⚡ Verim & Saha Görevi:</strong> En fakir meralarda dahi yaşayıp üreyebilir. Süt verimi düşük (~900–1.200 kg) olmasına karşın süt yağı oranı (%4–5) oldukça zengindir.</div>
+                <div style="font-size:0.8rem; line-height:1.4; color:#334155; background:#f1f5f9; padding:8px 10px; border-radius:8px;"><strong>🏛️ Köken & Genetik:</strong> Anadolu'nun binlerce yıllık en eski yerli sığır ırkıdır; tarımsal biyolojik çeşitlilik kapsamında devlet koruması altındadır.</div>
+                <div style="font-size:0.81rem; line-height:1.45; color:#166534; background:#f0fdf4; padding:8px 10px; border-radius:8px; border-left:3.5px solid #16a34a;"><strong>🩺 Saha Sağlık Notu:</strong> Kene ile bulaşan kan parazitlerine (Theileriosis ve Babesiosis) ve açlığa karşı kültür ırklarına kıyasla olağanüstü doğal dirence sahiptir.</div>
+            </div>
+
+            <!-- 9. BOZ IRK (PLEVNE) -->
+            <div class="yerli-kart" data-kat="Buyukbas" style="background:#ffffff; color:#0f172a; border:1px solid #e2e8f0; border-top:4px solid #dc2626; border-radius:12px; padding:16px; box-shadow:0 3px 10px rgba(15,23,42,0.05); display:flex; flex-direction:column; gap:10px;">
+                <div style="display:flex; align-items:flex-start; justify-content:space-between; gap:8px;">
+                    <div>
+                        <div style="font-size:1.08rem; font-weight:800;">🐃 Boz Irk (Plevne Sığırı)</div>
+                        <div style="font-size:0.78rem; font-weight:700; color:#0284c7;">Sığır • Mera & İş Dayanıklılığı</div>
+                    </div>
+                    <span style="font-size:0.72rem; font-weight:700; padding:3px 9px; border-radius:999px; background:#fef2f2; color:#b91c1c; border:1px solid #fecaca;">📍 Trakya ve Marmara</span>
+                </div>
+                <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:6px; background:#f8fafc; padding:8px; border-radius:8px; font-size:0.76rem; text-align:center;">
+                    <div><div style="color:#64748b;">⚖️ Ağırlık</div><strong>380 – 550 kg</strong></div>
+                    <div><div style="color:#64748b;">⏳ Ömür</div><strong>14 – 17 yıl</strong></div>
+                    <div><div style="color:#64748b;">🤰 Gebelik</div><strong>~282 – 285 gün</strong></div>
+                </div>
+                <div style="font-size:0.82rem; line-height:1.45; color:#1e293b;"><strong>📏 Morfoloji:</strong> Gümüşi griden koyu kül rengine kadar değişen post rengine, hilal şeklinde yukarı uzanan güçlü boynuzlara ve kaslı boyun yapısına sahiptir. Buzağıları kızıl-sarı doğup sonradan bozlaşır.</div>
+                <div style="font-size:0.82rem; line-height:1.45; color:#1e293b;"><strong>⚡ Verim & Saha Görevi:</strong> Geçmişte tarımda iş gücünde kullanılmış, günümüzde ise engebeli ve çalılık meralarda düşük maliyetli et üretimi için değerlendirilmektedir.</div>
+                <div style="font-size:0.8rem; line-height:1.4; color:#334155; background:#f1f5f9; padding:8px 10px; border-radius:8px;"><strong>🏛️ Köken & Genetik:</strong> Balkanlar ve Trakya coğrafyasının tarihi Step Sığırı grubuna ait en dayanıklı yerli gen kaynaklarından biridir.</div>
+                <div style="font-size:0.81rem; line-height:1.45; color:#166534; background:#f0fdf4; padding:8px 10px; border-radius:8px; border-left:3.5px solid #16a34a;"><strong>🩺 Saha Sağlık Notu:</strong> Annelik içgüdüsü çok kuvvetlidir; merada doğum yapan ineklere yaklaşırken hayvanın korumacı davranışına dikkat edilmelidir.</div>
+            </div>
+
+            <!-- 10. DOĞU ANADOLU KIRMIZISI -->
+            <div class="yerli-kart" data-kat="Buyukbas" style="background:#ffffff; color:#0f172a; border:1px solid #e2e8f0; border-top:4px solid #dc2626; border-radius:12px; padding:16px; box-shadow:0 3px 10px rgba(15,23,42,0.05); display:flex; flex-direction:column; gap:10px;">
+                <div style="display:flex; align-items:flex-start; justify-content:space-between; gap:8px;">
+                    <div>
+                        <div style="font-size:1.08rem; font-weight:800;">🐄 Doğu Anadolu Kırmızısı (DAK)</div>
+                        <div style="font-size:0.78rem; font-weight:700; color:#0284c7;">Sığır • Kombine & Dağ Merası</div>
+                    </div>
+                    <span style="font-size:0.72rem; font-weight:700; padding:3px 9px; border-radius:999px; background:#fef2f2; color:#b91c1c; border:1px solid #fecaca;">📍 Erzurum, Kars / Doğu Anadolu</span>
+                </div>
+                <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:6px; background:#f8fafc; padding:8px; border-radius:8px; font-size:0.76rem; text-align:center;">
+                    <div><div style="color:#64748b;">⚖️ Ağırlık</div><strong>300 – 420 kg</strong></div>
+                    <div><div style="color:#64748b;">⏳ Ömür</div><strong>13 – 16 yıl</strong></div>
+                    <div><div style="color:#64748b;">🤰 Gebelik</div><strong>~280 – 284 gün</strong></div>
+                </div>
+                <div style="font-size:0.82rem; line-height:1.45; color:#1e293b;"><strong>📏 Morfoloji:</strong> Açık sarıdan koyu kestane kırmızısına kadar değişen post rengine, sağlam tırnaklara ve dik yamaçlara tırmanmaya elverişli kompakt vücut yapısına sahiptir.</div>
+                <div style="font-size:0.82rem; line-height:1.45; color:#1e293b;"><strong>⚡ Verim & Saha Görevi:</strong> 2.000 metre üzerindeki dik ve taşlık yaylalarda rahatlıkla otlayabilir; yılda ortalama 1.500–2.200 kg yağlı süt verir.</div>
+                <div style="font-size:0.8rem; line-height:1.4; color:#334155; background:#f1f5f9; padding:8px 10px; border-radius:8px;"><strong>🏛️ Köken & Genetik:</strong> Doğu Anadolu'nun sert topoğrafyasına uyum sağlamış en yaygın yerli sığır ırkımızdır.</div>
+                <div style="font-size:0.81rem; line-height:1.45; color:#166534; background:#f0fdf4; padding:8px 10px; border-radius:8px; border-left:3.5px solid #16a34a;"><strong>🩺 Saha Sağlık Notu:</strong> Yüksek rakımlı meralarda otladığı için ilkbahar çıkışında klostridiyal hastalıklara (yanıkara/enterotoksemi) karşı aşılama kritik önem taşır.</div>
+            </div>
+
+            <!-- 11. ANKARA KEÇİSİ -->
+            <div class="yerli-kart" data-kat="Kucukbas" style="background:#ffffff; color:#0f172a; border:1px solid #e2e8f0; border-top:4px solid #dc2626; border-radius:12px; padding:16px; box-shadow:0 3px 10px rgba(15,23,42,0.05); display:flex; flex-direction:column; gap:10px;">
+                <div style="display:flex; align-items:flex-start; justify-content:space-between; gap:8px;">
+                    <div>
+                        <div style="font-size:1.08rem; font-weight:800;">🐐 Ankara (Tiftik) Keçisi</div>
+                        <div style="font-size:0.78rem; font-weight:700; color:#0284c7;">Keçi • Lif / Tiftik Üretimi</div>
+                    </div>
+                    <span style="font-size:0.72rem; font-weight:700; padding:3px 9px; border-radius:999px; background:#fef2f2; color:#b91c1c; border:1px solid #fecaca;">📍 Ankara / İç Anadolu</span>
+                </div>
+                <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:6px; background:#f8fafc; padding:8px; border-radius:8px; font-size:0.76rem; text-align:center;">
+                    <div><div style="color:#64748b;">⚖️ Ağırlık</div><strong>32 – 50 kg</strong></div>
+                    <div><div style="color:#64748b;">⏳ Ömür</div><strong>10 – 13 yıl</strong></div>
+                    <div><div style="color:#64748b;">🤰 Gebelik</div><strong>~148 – 152 gün</strong></div>
+                </div>
+                <div style="font-size:0.82rem; line-height:1.45; color:#1e293b;"><strong>📏 Morfoloji:</strong> Vücudu baştan aşağı parlak, beyaz, uzun ve bukleli tiftik ("mohair") lifleriyle örtülüdür. Erkeklerde geriye kıvrık güçlü boynuzlar bulunur.</div>
+                <div style="font-size:0.82rem; line-height:1.45; color:#1e293b;"><strong>⚡ Verim & Saha Görevi:</strong> Dünyanın en kaliteli doğal tekstil liflerinden olan tiftiğin kaynağıdır. Yılda hayvan başına ortalama 2.5–4 kg kaliteli tiftik elde edilir.</div>
+                <div style="font-size:0.8rem; line-height:1.4; color:#334155; background:#f1f5f9; padding:8px 10px; border-radius:8px;"><strong>🏛️ Köken & Genetik:</strong> 13. yüzyılda Türklerle Anadolu'ya gelen ve Ankara iklimiyle özdeşleşerek dünyaya "Angora" adıyla yayılan tescilli yerli ırktır.</div>
+                <div style="font-size:0.81rem; line-height:1.45; color:#166534; background:#f0fdf4; padding:8px 10px; border-radius:8px; border-left:3.5px solid #16a34a;"><strong>🩺 Saha Sağlık Notu:</strong> Kırkım sonrasında soğuk ve yağışa karşı çok hassastır; dış parazit (bit, uyuz, kene) mücadelesi tiftik kalitesini korumak için düzenli yapılmalıdır.</div>
+            </div>
+
+            <!-- 12. KİLİS KEÇİSİ -->
+            <div class="yerli-kart" data-kat="Kucukbas" style="background:#ffffff; color:#0f172a; border:1px solid #e2e8f0; border-top:4px solid #dc2626; border-radius:12px; padding:16px; box-shadow:0 3px 10px rgba(15,23,42,0.05); display:flex; flex-direction:column; gap:10px;">
+                <div style="display:flex; align-items:flex-start; justify-content:space-between; gap:8px;">
+                    <div>
+                        <div style="font-size:1.08rem; font-weight:800;">🐐 Kilis Keçisi</div>
+                        <div style="font-size:0.78rem; font-weight:700; color:#0284c7;">Keçi • Yüksek Süt Verimi</div>
+                    </div>
+                    <span style="font-size:0.72rem; font-weight:700; padding:3px 9px; border-radius:999px; background:#fef2f2; color:#b91c1c; border:1px solid #fecaca;">📍 Kilis, Gaziantep / Güneydoğu</span>
+                </div>
+                <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:6px; background:#f8fafc; padding:8px; border-radius:8px; font-size:0.76rem; text-align:center;">
+                    <div><div style="color:#64748b;">⚖️ Ağırlık</div><strong>40 – 60 kg</strong></div>
+                    <div><div style="color:#64748b;">⏳ Ömür</div><strong>10 – 13 yıl</strong></div>
+                    <div><div style="color:#64748b;">🤰 Gebelik</div><strong>~149 – 153 gün</strong></div>
+                </div>
+                <div style="font-size:0.82rem; line-height:1.45; color:#1e293b;"><strong>📏 Morfoloji:</strong> Çoğunlukla siyah renkli, uzun ve geniş sarkık kulaklı, yüksek bacaklı ve sıcak iklime son derece dayanıklı bir keçi ırkıdır.</div>
+                <div style="font-size:0.82rem; line-height:1.45; color:#1e293b;"><strong>⚡ Verim & Saha Görevi:</strong> Yerli keçi ırklarımız arasında süt verimi en yüksek olanıdır; laktasyonda ortalama 250–350 kg süt verir ve sütünden geleneksel peynir üretiminde yararlanılır.</div>
+                <div style="font-size:0.8rem; line-height:1.4; color:#334155; background:#f1f5f9; padding:8px 10px; border-radius:8px;"><strong>🏛️ Köken & Genetik:</strong> Halep keçisi ile yerli Kıl keçisinin Güneydoğu Anadolu'da kaynaşmasıyla oluşmuş yüksek verimli yerli ırktır.</div>
+                <div style="font-size:0.81rem; line-height:1.45; color:#166534; background:#f0fdf4; padding:8px 10px; border-radius:8px; border-left:3.5px solid #16a34a;"><strong>🩺 Saha Sağlık Notu:</strong> Süt verimi yüksek olduğu için laktasyon başında enerji açığı (gebelik toksemisi/ketozis) ve meme sağlığı (mastitis) yönünden izlenmelidir.</div>
+            </div>
+
+            <!-- 13. KARAYAKA KOYUNU -->
+            <div class="yerli-kart" data-kat="Kucukbas" style="background:#ffffff; color:#0f172a; border:1px solid #e2e8f0; border-top:4px solid #dc2626; border-radius:12px; padding:16px; box-shadow:0 3px 10px rgba(15,23,42,0.05); display:flex; flex-direction:column; gap:10px;">
+                <div style="display:flex; align-items:flex-start; justify-content:space-between; gap:8px;">
+                    <div>
+                        <div style="font-size:1.08rem; font-weight:800;">🐑 Karayaka Koyunu</div>
+                        <div style="font-size:0.78rem; font-weight:700; color:#0284c7;">Koyun • Et Kalitesi & Yapağı</div>
+                    </div>
+                    <span style="font-size:0.72rem; font-weight:700; padding:3px 9px; border-radius:999px; background:#fef2f2; color:#b91c1c; border:1px solid #fecaca;">📍 Samsun, Ordu, Tokat / Karadeniz</span>
+                </div>
+                <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:6px; background:#f8fafc; padding:8px; border-radius:8px; font-size:0.76rem; text-align:center;">
+                    <div><div style="color:#64748b;">⚖️ Ağırlık</div><strong>40 – 55 kg</strong></div>
+                    <div><div style="color:#64748b;">⏳ Ömür</div><strong>9 – 12 yıl</strong></div>
+                    <div><div style="color:#64748b;">🤰 Gebelik</div><strong>~147 – 151 gün</strong></div>
+                </div>
+                <div style="font-size:0.82rem; line-height:1.45; color:#1e293b;"><strong>📏 Morfoloji:</strong> Beyaz gövdeli, başı, kulakları ve bacakları siyah ("Karagöz") veya kahverengi ("Çakır") olan, uzun ince kuyruklu ve engebeli araziye uyumlu bir ırktır.</div>
+                <div style="font-size:0.82rem; line-height:1.45; color:#1e293b;"><strong>⚡ Verim & Saha Görevi:</strong> Et dokusu ve lezzeti bakımından Türkiye'nin en seçkin koyun ırklarındandır; kaba yapağısı yatak ve halı dokumacılığında değerlidir.</div>
+                <div style="font-size:0.8rem; line-height:1.4; color:#334155; background:#f1f5f9; padding:8px 10px; border-radius:8px;"><strong>🏛️ Köken & Genetik:</strong> Karadeniz kıyı şeridi ve Canik Dağları'nın nemli iklimine uyum sağlamış tek yerli koyun ırkımızdır.</div>
+                <div style="font-size:0.81rem; line-height:1.45; color:#166534; background:#f0fdf4; padding:8px 10px; border-radius:8px; border-left:3.5px solid #16a34a;"><strong>🩺 Saha Sağlık Notu:</strong> Nemli ve yağışlı meralarda otladığı için karaciğer kelebeği (Fasciola hepatica) ve tırnak çürüğüne (piyeten) karşı koruyucu program uygulanmalıdır.</div>
+            </div>
+
+            <!-- 14. AKKARAMAN KOYUNU -->
+            <div class="yerli-kart" data-kat="Kucukbas" style="background:#ffffff; color:#0f172a; border:1px solid #e2e8f0; border-top:4px solid #dc2626; border-radius:12px; padding:16px; box-shadow:0 3px 10px rgba(15,23,42,0.05); display:flex; flex-direction:column; gap:10px;">
+                <div style="display:flex; align-items:flex-start; justify-content:space-between; gap:8px;">
+                    <div>
+                        <div style="font-size:1.08rem; font-weight:800;">🐏 Akkaraman Koyunu</div>
+                        <div style="font-size:0.78rem; font-weight:700; color:#0284c7;">Koyun • Yağlı Kuyruklu Step</div>
+                    </div>
+                    <span style="font-size:0.72rem; font-weight:700; padding:3px 9px; border-radius:999px; background:#fef2f2; color:#b91c1c; border:1px solid #fecaca;">📍 İç Anadolu</span>
+                </div>
+                <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:6px; background:#f8fafc; padding:8px; border-radius:8px; font-size:0.76rem; text-align:center;">
+                    <div><div style="color:#64748b;">⚖️ Ağırlık</div><strong>45 – 65 kg</strong></div>
+                    <div><div style="color:#64748b;">⏳ Ömür</div><strong>10 – 12 yıl</strong></div>
+                    <div><div style="color:#64748b;">🤰 Gebelik</div><strong>~148 – 152 gün</strong></div>
+                </div>
+                <div style="font-size:0.82rem; line-height:1.45; color:#1e293b;"><strong>📏 Morfoloji:</strong> Beyaz gövdeli, burun ucu ve göz çevresi siyah benekli, "S" harfi şeklinde kıvrımlı büyük yağlı kuyruğa sahip dayanıklı bir step koyunudur.</div>
+                <div style="font-size:0.82rem; line-height:1.45; color:#1e293b;"><strong>⚡ Verim & Saha Görevi:</strong> Türkiye koyun varlığının en büyük bölümünü oluşturur. Kuyruğunda depoladığı yağ sayesinde kurak yaz ve sert kış şartlarında yaşama gücü yüksektir.</div>
+                <div style="font-size:0.8rem; line-height:1.4; color:#334155; background:#f1f5f9; padding:8px 10px; border-radius:8px;"><strong>🏛️ Köken & Genetik:</strong> Anadolu bozkır hayvancılığının temel taşı olan köklü yerli koyun ırkıdır.</div>
+                <div style="font-size:0.81rem; line-height:1.45; color:#166534; background:#f0fdf4; padding:8px 10px; border-radius:8px; border-left:3.5px solid #16a34a;"><strong>🩺 Saha Sağlık Notu:</strong> Koç katımı öncesinde kuyruk yağının tohumlamayı engellememesi için sürü yönetimi yapılmalı, enterotoksemi (çelerme) aşıları aksatılmamalıdır.</div>
+            </div>
+
+            <!-- 15. DENİZLİ HOROZU -->
+            <div class="yerli-kart" data-kat="Kanatli" style="background:#ffffff; color:#0f172a; border:1px solid #e2e8f0; border-top:4px solid #dc2626; border-radius:12px; padding:16px; box-shadow:0 3px 10px rgba(15,23,42,0.05); display:flex; flex-direction:column; gap:10px;">
+                <div style="display:flex; align-items:flex-start; justify-content:space-between; gap:8px;">
+                    <div>
+                        <div style="font-size:1.08rem; font-weight:800;">🐓 Denizli Horozu</div>
+                        <div style="font-size:0.78rem; font-weight:700; color:#0284c7;">Kanatlı • Uzun Ötücü Yerli Irk</div>
+                    </div>
+                    <span style="font-size:0.72rem; font-weight:700; padding:3px 9px; border-radius:999px; background:#fef2f2; color:#b91c1c; border:1px solid #fecaca;">📍 Denizli / Ege Bölgesi</span>
+                </div>
+                <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:6px; background:#f8fafc; padding:8px; border-radius:8px; font-size:0.76rem; text-align:center;">
+                    <div><div style="color:#64748b;">⚖️ Ağırlık</div><strong>3.0 – 3.8 kg</strong></div>
+                    <div><div style="color:#64748b;">⏳ Ömür</div><strong>7 – 10 yıl</strong></div>
+                    <div><div style="color:#64748b;">🥚 Kuluçka</div><strong>21 gün</strong></div>
+                </div>
+                <div style="font-size:0.82rem; line-height:1.45; color:#1e293b;"><strong>📏 Morfoloji:</strong> Siyah gözlü (sürmeli), koyu gri-arduvaz bacaklı, dik duruşlu ve uzun kuyrukludur. Renk ve ibik yapısına göre Pamukkır, Demirkır, Pekmez Kefi gibi tiplere ayrılır.</div>
+                <div style="font-size:0.82rem; line-height:1.45; color:#1e293b;"><strong>⚡ Verim & Saha Görevi:</strong> Kesintisiz, ahenkli ve bas tonlu ötüşüyle (20–25 saniyeye kadar sürebilen) dünyaca ünlü yerli kanatlı gen kaynağıdır.</div>
+                <div style="font-size:0.8rem; line-height:1.4; color:#334155; background:#f1f5f9; padding:8px 10px; border-radius:8px;"><strong>🏛️ Köken & Genetik:</strong> Osmanlı döneminden bu yana Denizli yöresinde özenle seçilerek yetiştirilen tescilli yerli kanatlı ırkımızdır.</div>
+                <div style="font-size:0.81rem; line-height:1.45; color:#166534; background:#f0fdf4; padding:8px 10px; border-radius:8px; border-left:3.5px solid #16a34a;"><strong>🩺 Saha Sağlık Notu:</strong> Üst solunum yolu enfeksiyonları (CRD, Newcastle, IB) ses tellerini ve ötüş süresini doğrudan bozduğu için kümes havalandırması ve aşı takvimi çok önemlidir.</div>
+            </div>
+
+            <!-- 16. GERZE (HACIKADI) TAVUĞU -->
+            <div class="yerli-kart" data-kat="Kanatli" style="background:#ffffff; color:#0f172a; border:1px solid #e2e8f0; border-top:4px solid #dc2626; border-radius:12px; padding:16px; box-shadow:0 3px 10px rgba(15,23,42,0.05); display:flex; flex-direction:column; gap:10px;">
+                <div style="display:flex; align-items:flex-start; justify-content:space-between; gap:8px;">
+                    <div>
+                        <div style="font-size:1.08rem; font-weight:800;">🐔 Gerze (Hacıkadı) Tavuğu</div>
+                        <div style="font-size:0.78rem; font-weight:700; color:#0284c7;">Kanatlı • Yerli Yumurta & Görünüm</div>
+                    </div>
+                    <span style="font-size:0.72rem; font-weight:700; padding:3px 9px; border-radius:999px; background:#fef2f2; color:#b91c1c; border:1px solid #fecaca;">📍 Sinop (Gerze) / Karadeniz</span>
+                </div>
+                <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:6px; background:#f8fafc; padding:8px; border-radius:8px; font-size:0.76rem; text-align:center;">
+                    <div><div style="color:#64748b;">⚖️ Ağırlık</div><strong>2.2 – 3.0 kg</strong></div>
+                    <div><div style="color:#64748b;">⏳ Ömür</div><strong>7 – 9 yıl</strong></div>
+                    <div><div style="color:#64748b;">🥚 Kuluçka</div><strong>21 gün</strong></div>
+                </div>
+                <div style="font-size:0.82rem; line-height:1.45; color:#1e293b;"><strong>📏 Morfoloji:</strong> Tamamen parlak siyah tüylü, beyaz kulak loplu, koyu gri bacaklı ve en ayırt edici özelliği olarak kafasında boynuzu andıran çatal (V şeklinde) ibiğe sahip bir ırktır.</div>
+                <div style="font-size:0.82rem; line-height:1.45; color:#1e293b;"><strong>⚡ Verim & Saha Görevi:</strong> Serbest gezen köy tavukçuluğuna çok uygundur; yılda ortalama 120–150 adet beyaz kabuklu yumurta verir ve soğuk Karadeniz iklimine dayanıklıdır.</div>
+                <div style="font-size:0.8rem; line-height:1.4; color:#334155; background:#f1f5f9; padding:8px 10px; border-radius:8px;"><strong>🏛️ Köken & Genetik:</strong> Sinop'un Gerze ilçesinde yüzyıllardır yetiştirilen, çatal ibik yapısıyla nadir görülen yerli kanatlı gen kaynaklarımızdandır.</div>
+                <div style="font-size:0.81rem; line-height:1.45; color:#166534; background:#f0fdf4; padding:8px 10px; border-radius:8px; border-left:3.5px solid #16a34a;"><strong>🩺 Saha Sağlık Notu:</strong> Serbest gezinen bir ırk olduğu için dış parazit (kırmızı tavuk biti) ve koksidiyoz kontrolü düzenli yapılmalıdır.</div>
+            </div>
+
+        </div>
+    </section>
+</body>
+</html>
+
