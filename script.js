@@ -4185,7 +4185,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 <form id="formKayitOl" style="display:none; flex-direction:column; gap:13px;">
                     <div>
                         <label style="display:block; font-size:0.82rem; font-weight:700; color:#334155; margin-bottom:5px;">Ad Soyad:</label>
-                        <input type="text" id="regAdSoyad" placeholder="Örn: Ahmet YILMAZ" style="width:100%; box-sizing:border-box; padding:10px 12px; border:1.5px solid #cbd5e1; border-radius:9px; font-size:0.9rem;" required />
+                        <input type="text" id="regAdSoyad" placeholder="Örn: Yiğit ÖZEL" style="width:100%; box-sizing:border-box; padding:10px 12px; border:1.5px solid #cbd5e1; border-radius:9px; font-size:0.9rem;" required />
                     </div>
                     <div>
                         <label style="display:block; font-size:0.82rem; font-weight:700; color:#334155; margin-bottom:5px;">Kullanıcı Adı:</label>
@@ -4551,7 +4551,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 <form id="formKayitOl" style="display:none; flex-direction:column; gap:13px;">
                     <div>
                         <label style="display:block; font-size:0.82rem; font-weight:700; color:#334155; margin-bottom:5px;">Ad Soyad:</label>
-                        <input type="text" id="regAdSoyad" placeholder="Örn: Ahmet YILMAZ" style="width:100%; box-sizing:border-box; padding:10px 12px; border:1.5px solid #cbd5e1; border-radius:9px; font-size:0.9rem;" required />
+                        <input type="text" id="regAdSoyad" placeholder="Örn: Yiğit ÖZEL" style="width:100%; box-sizing:border-box; padding:10px 12px; border:1.5px solid #cbd5e1; border-radius:9px; font-size:0.9rem;" required />
                     </div>
                     <div>
                         <label style="display:block; font-size:0.82rem; font-weight:700; color:#334155; margin-bottom:5px;">Kullanıcı Adı:</label>
@@ -4996,11 +4996,11 @@ document.addEventListener("DOMContentLoaded", () => {
                 <form id="formKayitOl" style="display:none; flex-direction:column; gap:13px;">
                     <div>
                         <label style="display:block; font-size:0.82rem; font-weight:700; color:#334155; margin-bottom:5px;">Ad Soyad:</label>
-                        <input type="text" id="regAdSoyad" placeholder="Örn: Ahmet YILMAZ" style="width:100%; box-sizing:border-box; padding:10px 12px; border:1.5px solid #cbd5e1; border-radius:9px; font-size:0.9rem;" required />
+                        <input type="text" id="regAdSoyad" placeholder="Örn: Yiğit ÖZEL" style="width:100%; box-sizing:border-box; padding:10px 12px; border:1.5px solid #cbd5e1; border-radius:9px; font-size:0.9rem;" required />
                     </div>
                     <div>
                         <label style="display:block; font-size:0.82rem; font-weight:700; color:#334155; margin-bottom:5px;">Kullanıcı Adı:</label>
-                        <input type="text" id="regKullaniciAdi" placeholder="Örn: ahmet.yilmaz" style="width:100%; box-sizing:border-box; padding:10px 12px; border:1.5px solid #cbd5e1; border-radius:9px; font-size:0.9rem;" required />
+                        <input type="text" id="regKullaniciAdi" placeholder="Örn: yigit.ozel" style="width:100%; box-sizing:border-box; padding:10px 12px; border:1.5px solid #cbd5e1; border-radius:9px; font-size:0.9rem;" required />
                     </div>
                     <div>
                         <label style="display:block; font-size:0.82rem; font-weight:700; color:#334155; margin-bottom:5px;">Unvan / Görev:</label>
@@ -5613,7 +5613,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 <form id="formKayitOl" style="display:none; flex-direction:column; gap:13px;">
                     <div>
                         <label style="display:block; font-size:0.82rem; font-weight:700; color:#334155; margin-bottom:5px;">Ad Soyad:</label>
-                        <input type="text" id="regAdSoyad" placeholder="Örn: Ahmet YILMAZ" style="width:100%; box-sizing:border-box; padding:10px 12px; border:1.5px solid #cbd5e1; border-radius:9px; font-size:0.9rem;" required />
+                        <input type="text" id="regAdSoyad" placeholder="Örn: Yiğit ÖZEL" style="width:100%; box-sizing:border-box; padding:10px 12px; border:1.5px solid #cbd5e1; border-radius:9px; font-size:0.9rem;" required />
                     </div>
                     <div>
                         <label style="display:block; font-size:0.82rem; font-weight:700; color:#334155; margin-bottom:5px;">Kullanıcı Adı:</label>
@@ -6407,11 +6407,11 @@ document.addEventListener("DOMContentLoaded", () => {
                 <form id="formKayitOl" style="display:none; flex-direction:column; gap:13px;">
                     <div>
                         <label style="display:block; font-size:0.82rem; font-weight:700; color:#334155; margin-bottom:5px;">Ad Soyad:</label>
-                        <input type="text" id="regAdSoyad" placeholder="Örn: Ahmet YILMAZ" style="width:100%; box-sizing:border-box; padding:10px 12px; border:1.5px solid #cbd5e1; border-radius:9px; font-size:0.9rem;" required />
+                        <input type="text" id="regAdSoyad" placeholder="Örn: Yiğit ÖZEL" style="width:100%; box-sizing:border-box; padding:10px 12px; border:1.5px solid #cbd5e1; border-radius:9px; font-size:0.9rem;" required />
                     </div>
                     <div>
                         <label style="display:block; font-size:0.82rem; font-weight:700; color:#334155; margin-bottom:5px;">Kullanıcı Adı:</label>
-                        <input type="text" id="regKullaniciAdi" placeholder="Örn: ahmet.yilmaz" style="width:100%; box-sizing:border-box; padding:10px 12px; border:1.5px solid #cbd5e1; border-radius:9px; font-size:0.9rem;" required />
+                        <input type="text" id="regKullaniciAdi" placeholder="Örn: yigit.ozel" style="width:100%; box-sizing:border-box; padding:10px 12px; border:1.5px solid #cbd5e1; border-radius:9px; font-size:0.9rem;" required />
                     </div>
                     <div>
                         <label style="display:block; font-size:0.82rem; font-weight:700; color:#334155; margin-bottom:5px;">Unvan / Görev:</label>
