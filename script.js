@@ -1,117 +1,16 @@
 // ==========================================
-// 1. KULLANICI HESAP & OTURUM YÖNETİMİ
+// 1. KULLANICI HESAP & OTURUM YÖNETİMİ (MERKEZİ SİSTEME DEVREDİLDİ)
 // ==========================================
 let aktifKullanici = localStorage.getItem("vetAktifOturum") || null;
-
-const authEkrani = document.getElementById("authEkrani");
-const anaUygulama = document.getElementById("anaUygulama");
-const tabGiris = document.getElementById("tabGiris");
-const tabKayit = document.getElementById("tabKayit");
-const btnAuthAksiyon = document.getElementById("btnAuthAksiyon");
-const kullaniciAdiGirdi = document.getElementById("kullaniciAdi");
-const kullaniciSifreGirdi = document.getElementById("kullaniciSifre");
-const authHata = document.getElementById("authHata");
-const aktifKullaniciEtiket = document.getElementById("aktifKullaniciEtiket");
-const btnCikisYap = document.getElementById("btnCikisYap");
-
-let authModu = "giris";
-
-if (tabGiris && tabKayit && btnAuthAksiyon) {
-    tabGiris.addEventListener("click", () => {
-        authModu = "giris";
-        tabGiris.classList.add("aktif");
-        tabKayit.classList.remove("aktif");
-        btnAuthAksiyon.textContent = "Giriş Yap";
-        if (authHata) authHata.classList.add("gizli");
-    });
-
-    tabKayit.addEventListener("click", () => {
-        authModu = "kayit";
-        tabKayit.classList.add("aktif");
-        tabGiris.classList.remove("aktif");
-        btnAuthAksiyon.textContent = "Hesap Oluştur ve Başla";
-        if (authHata) authHata.classList.add("gizli");
-    });
-}
-
 function oturumKontrol() {
-    if (aktifKullanici) {
-        if (authEkrani) authEkrani.classList.add("gizli");
-        if (anaUygulama) anaUygulama.classList.remove("gizli");
-        if (aktifKullaniciEtiket) aktifKullaniciEtiket.textContent = `👤 ${aktifKullanici}`;
-
-        setTimeout(() => {
-            try { bolgeleriYukle(); } catch (e) { }
-            try { semptomListesiniGuncelle(); } catch (e) { }
-            try { padokHayvanlariniGetir(); } catch (e) { }
-            try { dogumKarneleriniGetir(); } catch (e) { }
-            try { karneGetir(); } catch (e) { }
-        }, 50);
-    } else {
-        if (authEkrani) authEkrani.classList.remove("gizli");
-        if (anaUygulama) anaUygulama.classList.add("gizli");
-        if (kullaniciAdiGirdi) kullaniciAdiGirdi.value = "";
-        if (kullaniciSifreGirdi) kullaniciSifreGirdi.value = "";
-    }
+    setTimeout(() => {
+        try { bolgeleriYukle(); } catch (e) { }
+        try { semptomListesiniGuncelle(); } catch (e) { }
+        try { padokHayvanlariniGetir(); } catch (e) { }
+        try { dogumKarneleriniGetir(); } catch (e) { }
+        try { karneGetir(); } catch (e) { }
+    }, 50);
 }
-
-if (btnAuthAksiyon) {
-    btnAuthAksiyon.addEventListener("click", (e) => {
-        e.preventDefault();
-        const ad = (kullaniciAdiGirdi ? kullaniciAdiGirdi.value : "").trim().toLocaleLowerCase('tr-TR');
-        const sifre = (kullaniciSifreGirdi ? kullaniciSifreGirdi.value : "").trim();
-
-        if (!ad || !sifre) {
-            if (authHata) {
-                authHata.textContent = "Lütfen kullanıcı adı ve şifre girin.";
-                authHata.classList.remove("gizli");
-            }
-            return;
-        }
-
-        let kullanicilar = {};
-        try {
-            kullanicilar = JSON.parse(localStorage.getItem("vetKullanicilar") || "{}");
-        } catch (e) {
-            kullanicilar = {};
-        }
-
-        if (authModu === "kayit") {
-            if (kullanicilar[ad]) {
-                if (authHata) {
-                    authHata.textContent = "Bu kullanıcı adı zaten kayıtlı. 'Giriş Yap' sekmesinden giriş yapın.";
-                    authHata.classList.remove("gizli");
-                }
-                return;
-            }
-            kullanicilar[ad] = { sifre: sifre };
-            localStorage.setItem("vetKullanicilar", JSON.stringify(kullanicilar));
-            aktifKullanici = ad;
-            localStorage.setItem("vetAktifOturum", ad);
-            oturumKontrol();
-        } else {
-            if (!kullanicilar[ad] || kullanicilar[ad].sifre !== sifre) {
-                if (authHata) {
-                    authHata.textContent = "Kullanıcı adı veya şifre hatalı! Henüz kayıt olmadıysanız 'Kayıt Ol' sekmesinden başlayın.";
-                    authHata.classList.remove("gizli");
-                }
-                return;
-            }
-            aktifKullanici = ad;
-            localStorage.setItem("vetAktifOturum", ad);
-            oturumKontrol();
-        }
-    });
-}
-
-if (btnCikisYap) {
-    btnCikisYap.addEventListener("click", () => {
-        aktifKullanici = null;
-        localStorage.removeItem("vetAktifOturum");
-        oturumKontrol();
-    });
-}
-
 // ==========================================
 // 2. TEMA VE SEKME GEÇİŞİ
 // ==========================================
@@ -1132,13 +1031,21 @@ if (btnArinmaHesapla) {
 }
 
 // ==========================================
-// 10. DETAYLI DOĞUM VE SAĞLIK KARNELERİ
+// 10. DETAYLI DOĞUM VE SAĞLIK KARNELERİ (MERKEZİ KULLANICI İZOLASYONLU)
 // ==========================================
+function guncelKlasorAdiGetir() {
+    const aktif = localStorage.getItem("vetAktifOturum") || aktifKullanici || "Yiğit ÖZEL";
+    return aktif.trim().replace(/\s+/g, " ").toLocaleLowerCase("tr-TR").replace(/\s+/g, "_");
+}
+
+function saltOkunurDenetimdeMi() {
+    return sessionStorage.getItem("biyoDestekZiyaretModu") === "true";
+}
 
 // Doğum Karnesi
 function dogumKarneleriniGetir() {
-    if (!aktifKullanici) return;
-    const anahtar = `vetDogum_${aktifKullanici}`;
+    const klasor = guncelKlasorAdiGetir();
+    const anahtar = `biyoDestekDogum_${klasor}`;
     const kayitlar = JSON.parse(localStorage.getItem(anahtar) || "[]");
     const liste = document.getElementById("dogumListesi");
     if (!liste) return;
@@ -1152,39 +1059,45 @@ function dogumKarneleriniGetir() {
     kayitlar.forEach((d, i) => {
         const kart = document.createElement("div");
         kart.style.cssText = `
-      background: var(--card-bg);
-      border: 1px solid var(--border-color);
-      border-left: 6px solid #10b981;
-      border-radius: 8px;
-      padding: 12px 14px;
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 10px;
-    `;
+            background: var(--card-bg, #ffffff);
+            border: 1px solid var(--border-color, #cbd5e1);
+            border-left: 6px solid #10b981;
+            border-radius: 8px;
+            padding: 12px 14px;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 10px;
+        `;
 
         kart.innerHTML = `
-      <div style="flex:1;">
-        <div style="display:flex; align-items:center; gap:8px; margin-bottom:4px;">
-          <strong style="font-size:1rem; color:var(--text-main);">${d.ad}</strong>
-          <span style="font-size:0.75rem; background:#d1fae5; color:#065f46; padding:2px 8px; border-radius:12px; font-weight:700;">${d.cinsiyet}</span>
-          <span style="font-size:0.78rem; color:var(--text-muted);">(${d.tur})</span>
-        </div>
-        <div style="font-size:0.83rem; color:var(--text-muted); line-height:1.5;">
-          ⚖️ Doğum Ağırlığı: <strong>${d.agirlik} kg</strong> | 🧬 Anne: <strong>${d.anne || '-'}</strong> | Baba: <strong>${d.baba || '-'}</strong><br>
-          🩺 Doğum Seyri: <strong>${d.tip}</strong> | 🍼 Kolostrum: <strong>${d.kolostrum}</strong>
-        </div>
-      </div>
-      <button onclick="dogumSil(${i})" style="background:#fee2e2; border:1px solid #fecaca; color:#991b1b; padding:4px 8px; border-radius:6px; cursor:pointer; font-size:0.8rem; font-weight:700;">✕ Sil</button>
-    `;
+            <div style="flex:1;">
+                <div style="display:flex; align-items:center; gap:8px; margin-bottom:4px; flex-wrap:wrap;">
+                    <strong style="font-size:1rem; color:var(--text-main, #0f172a);">🏷️ ${d.ad}</strong>
+                    <span style="font-size:0.75rem; background:#d1fae5; color:#065f46; padding:2px 8px; border-radius:12px; font-weight:700;">${d.cinsiyet}</span>
+                    <span style="font-size:0.78rem; color:var(--text-muted, #64748b);">(${d.tur})</span>
+                    ${d.tarih ? `<span style="font-size:0.75rem; color:#64748b;">📅 ${d.tarih}</span>` : ""}
+                </div>
+                <div style="font-size:0.83rem; color:var(--text-muted, #475569); line-height:1.5;">
+                    ⚖️ Doğum Ağırlığı: <strong>${d.agirlik} kg</strong> | 🧬 Anne: <strong>${d.anne || '-'}</strong> | Baba: <strong>${d.baba || '-'}</strong><br>
+                    🩺 Doğum Seyri: <strong>${d.tip}</strong> | 🍼 Kolostrum: <strong>${d.kolostrum}</strong>
+                </div>
+            </div>
+            <button type="button" onclick="dogumSil(${i})" style="background:#fee2e2; border:1px solid #fecaca; color:#991b1b; padding:5px 10px; border-radius:6px; cursor:pointer; font-size:0.8rem; font-weight:700;">✕ Sil</button>
+        `;
         liste.appendChild(kart);
     });
 }
 
 const btnDogumKaydet = document.getElementById("btnDogumKaydet");
 if (btnDogumKaydet) {
-    btnDogumKaydet.addEventListener("click", () => {
-        if (!aktifKullanici) return;
+    btnDogumKaydet.addEventListener("click", (e) => {
+        e.preventDefault();
+        if (saltOkunurDenetimdeMi()) {
+            alert("Salt-Okunur Ziyaret Modundayken yeni doğum karnesi ekleyemezsiniz.");
+            return;
+        }
+
         const ad = document.getElementById("dogumAd").value.trim();
         const tur = document.getElementById("dogumTur").value.trim();
         const agirlik = document.getElementById("dogumAgirlik").value;
@@ -1199,9 +1112,20 @@ if (btnDogumKaydet) {
             return;
         }
 
-        const anahtar = `vetDogum_${aktifKullanici}`;
+        const klasor = guncelKlasorAdiGetir();
+        const anahtar = `biyoDestekDogum_${klasor}`;
         const kayitlar = JSON.parse(localStorage.getItem(anahtar) || "[]");
-        kayitlar.unshift({ ad, tur, agirlik, cinsiyet, anne, baba, tip, kolostrum, tarih: new Date().toLocaleDateString("tr-TR") });
+        kayitlar.unshift({
+            ad,
+            tur,
+            agirlik,
+            cinsiyet,
+            anne: anne || "-",
+            baba: baba || "-",
+            tip,
+            kolostrum,
+            tarih: new Date().toLocaleDateString("tr-TR")
+        });
         localStorage.setItem(anahtar, JSON.stringify(kayitlar));
 
         document.getElementById("dogumAd").value = "";
@@ -1214,7 +1138,12 @@ if (btnDogumKaydet) {
 }
 
 window.dogumSil = function (i) {
-    const anahtar = `vetDogum_${aktifKullanici}`;
+    if (saltOkunurDenetimdeMi()) {
+        alert("Salt-Okunur Ziyaret Modundayken kayıt silemezsiniz.");
+        return;
+    }
+    const klasor = guncelKlasorAdiGetir();
+    const anahtar = `biyoDestekDogum_${klasor}`;
     const kayitlar = JSON.parse(localStorage.getItem(anahtar) || "[]");
     kayitlar.splice(i, 1);
     localStorage.setItem(anahtar, JSON.stringify(kayitlar));
@@ -1223,8 +1152,8 @@ window.dogumSil = function (i) {
 
 // Sağlık Karnesi
 function karneGetir() {
-    if (!aktifKullanici) return;
-    const anahtar = `vetKarne_${aktifKullanici}`;
+    const klasor = guncelKlasorAdiGetir();
+    const anahtar = `biyoDestekSaglik_${klasor}`;
     const kayitlar = JSON.parse(localStorage.getItem(anahtar) || "[]");
     const liste = document.getElementById("karneListesi");
     if (!liste) return;
@@ -1238,43 +1167,48 @@ function karneGetir() {
     kayitlar.forEach((k, i) => {
         const kart = document.createElement("div");
         kart.style.cssText = `
-      background: var(--card-bg);
-      border: 1px solid var(--border-color);
-      border-left: 6px solid var(--primary);
-      border-radius: 8px;
-      padding: 12px 14px;
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 10px;
-    `;
+            background: var(--card-bg, #ffffff);
+            border: 1px solid var(--border-color, #cbd5e1);
+            border-left: 6px solid var(--primary, #0284c7);
+            border-radius: 8px;
+            padding: 12px 14px;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 10px;
+        `;
 
         kart.innerHTML = `
-      <div style="flex:1;">
-        <div style="display:flex; align-items:center; gap:8px; margin-bottom:4px;">
-          <strong style="font-size:1rem; color:var(--text-main);">${k.ad}</strong>
-          <span style="font-size:0.75rem; background:#e0e7ff; color:#3730a3; padding:2px 8px; border-radius:12px; font-weight:700;">${k.kategori}</span>
-          <span style="font-size:0.8rem; color:var(--text-muted); font-weight:600;">📅 ${k.tarih}</span>
-        </div>
-        <div style="font-size:0.86rem; color:var(--text-main); font-weight:600; margin-bottom:2px;">
-          💊 Uygulama: ${k.islem}
-        </div>
-        <div style="font-size:0.8rem; color:var(--text-muted); line-height:1.4;">
-          ${k.gelecekTarih ? `⏱️ <strong>Sonraki Doz/Kontrol:</strong> ${k.gelecekTarih} | ` : ""}
-          👨‍⚕️ <strong>Hekim:</strong> ${k.hekim || 'Saha Personeli'}
-          ${k.not ? `<br>📝 <em>Not: ${k.not}</em>` : ""}
-        </div>
-      </div>
-      <button onclick="karneSil(${i})" style="background:#fee2e2; border:1px solid #fecaca; color:#991b1b; padding:4px 8px; border-radius:6px; cursor:pointer; font-size:0.8rem; font-weight:700;">✕ Sil</button>
-    `;
+            <div style="flex:1;">
+                <div style="display:flex; align-items:center; gap:8px; margin-bottom:4px; flex-wrap:wrap;">
+                    <strong style="font-size:1rem; color:var(--text-main, #0f172a);">💉 ${k.ad}</strong>
+                    <span style="font-size:0.75rem; background:#e0e7ff; color:#3730a3; padding:2px 8px; border-radius:12px; font-weight:700;">${k.kategori}</span>
+                    <span style="font-size:0.8rem; color:var(--text-muted, #64748b); font-weight:600;">📅 ${k.tarih}</span>
+                </div>
+                <div style="font-size:0.86rem; color:var(--text-main, #1e293b); font-weight:600; margin-bottom:2px;">
+                    💊 Uygulama: ${k.islem}
+                </div>
+                <div style="font-size:0.8rem; color:var(--text-muted, #475569); line-height:1.4;">
+                    ${k.gelecekTarih ? `⏱️ <strong>Sonraki Doz/Kontrol:</strong> ${k.gelecekTarih} | ` : ""}
+                    👨‍⚕️ <strong>Hekim:</strong> ${k.hekim || 'Saha Personeli'}
+                    ${k.not ? `<br>📝 <em>Not: ${k.not}</em>` : ""}
+                </div>
+            </div>
+            <button type="button" onclick="karneSil(${i})" style="background:#fee2e2; border:1px solid #fecaca; color:#991b1b; padding:5px 10px; border-radius:6px; cursor:pointer; font-size:0.8rem; font-weight:700;">✕ Sil</button>
+        `;
         liste.appendChild(kart);
     });
 }
 
 const btnKarneKaydet = document.getElementById("btnKarneKaydet");
 if (btnKarneKaydet) {
-    btnKarneKaydet.addEventListener("click", () => {
-        if (!aktifKullanici) return;
+    btnKarneKaydet.addEventListener("click", (e) => {
+        e.preventDefault();
+        if (saltOkunurDenetimdeMi()) {
+            alert("Salt-Okunur Ziyaret Modundayken yeni sağlık karnesi ekleyemezsiniz.");
+            return;
+        }
+
         const ad = document.getElementById("karneAd").value.trim();
         const kategori = document.getElementById("karneKategori").value;
         const islem = document.getElementById("karneIslem").value.trim();
@@ -1288,7 +1222,8 @@ if (btnKarneKaydet) {
             return;
         }
 
-        const anahtar = `vetKarne_${aktifKullanici}`;
+        const klasor = guncelKlasorAdiGetir();
+        const anahtar = `biyoDestekSaglik_${klasor}`;
         const kayitlar = JSON.parse(localStorage.getItem(anahtar) || "[]");
         kayitlar.unshift({ ad, kategori, islem, tarih, gelecekTarih, hekim, not });
         localStorage.setItem(anahtar, JSON.stringify(kayitlar));
@@ -1302,7 +1237,12 @@ if (btnKarneKaydet) {
 }
 
 window.karneSil = function (i) {
-    const anahtar = `vetKarne_${aktifKullanici}`;
+    if (saltOkunurDenetimdeMi()) {
+        alert("Salt-Okunur Ziyaret Modundayken kayıt silemezsiniz.");
+        return;
+    }
+    const klasor = guncelKlasorAdiGetir();
+    const anahtar = `biyoDestekSaglik_${klasor}`;
     const kayitlar = JSON.parse(localStorage.getItem(anahtar) || "[]");
     kayitlar.splice(i, 1);
     localStorage.setItem(anahtar, JSON.stringify(kayitlar));
@@ -1310,7 +1250,6 @@ window.karneSil = function (i) {
 };
 
 // Sayfa Başlatma
-oturumKontrol();
 // ==========================================
 // VETTAPAK PRO AI - SÜRÜ ERKEN UYARI RADARI MOTORU
 // (Kaggle Dairy_Health_55K Random Forest Modeli)
@@ -4369,6 +4308,7 @@ document.addEventListener("DOMContentLoaded", () => {
         }
     });
 
+
     formKayitOl.addEventListener("submit", (e) => {
         e.preventDefault();
         mesajTemizle();
@@ -5117,75 +5057,11 @@ document.addEventListener("DOMContentLoaded", () => {
 
     // 5. KULLANICIYA ÖZEL DOĞUM VE SAĞLIK KARNESİ VERİ YÖNETİMİ
     function kullaniciVerileriniYenile() {
-        const klasor = aktifKullaniciKlasoru();
-
-        // Doğum Karnesi Listesi
-        const dogumListesi = document.getElementById("dogumListesi");
-        if (dogumListesi) {
-            const dogumKayitlari = JSON.parse(localStorage.getItem(`biyoDestekDogum_${klasor}`) || "[]");
-            dogumListesi.innerHTML = "";
-            dogumKayitlari.forEach((kayit, index) => {
-                const kart = document.createElement("div");
-                kart.style.cssText = "display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; padding:12px 14px; background:#f8fafc; border:1px solid #cbd5e1; border-left:4px solid #0284c7; border-radius:8px; font-size:0.85rem;";
-                kart.innerHTML = `
-                    <div>
-                        <strong style="color:#0f172a; font-size:0.92rem;">🏷️ ${kayit.ad}</strong>
-                        <span style="color:#475569; margin-left:6px;">(${kayit.tur} • ${kayit.cinsiyet} • ${kayit.agirlik} kg)</span>
-                        <div style="color:#334155; margin-top:4px; font-size:0.8rem;">
-                            <b>Anne:</b> ${kayit.anne} | <b>Baba/Sperma:</b> ${kayit.baba} | <b>Doğum:</b> ${kayit.tip} | <b>Kolostrum:</b> ${kayit.kolostrum}
-                        </div>
-                        <small style="color:#64748b;">Kayıt Tarihi: ${kayit.tarih}</small>
-                    </div>
-                    <button type="button" style="padding:6px 12px; background:#fee2e2; color:#b91c1c; border:1px solid #fecaca; border-radius:6px; font-size:0.78rem; font-weight:600; cursor:pointer;">🗑️ Sil</button>
-                `;
-                kart.querySelector("button").addEventListener("click", () => {
-                    if (ziyaretModundaMi()) { saltOkunurUyariGoster(); return; }
-                    dogumKayitlari.splice(index, 1);
-                    localStorage.setItem(`biyoDestekDogum_${klasor}`, JSON.stringify(dogumKayitlari));
-                    kullaniciVerileriniYenile();
-                });
-                dogumListesi.appendChild(kart);
-            });
-        }
-
-        // Sağlık Karnesi Listesi
-        const saglikKapsayici = document.getElementById("karneAd")?.closest(".akordeon-icerik");
-        if (saglikKapsayici) {
-            let saglikListesi = document.getElementById("saglikKarnesiListesi");
-            if (!saglikListesi) {
-                saglikListesi = document.createElement("div");
-                saglikListesi.id = "saglikKarnesiListesi";
-                saglikListesi.style.cssText = "margin-top:14px; display:flex; flex-direction:column; gap:8px;";
-                saglikKapsayici.appendChild(saglikListesi);
-            }
-            const saglikKayitlari = JSON.parse(localStorage.getItem(`biyoDestekSaglik_${klasor}`) || "[]");
-            saglikListesi.innerHTML = "";
-            saglikKayitlari.forEach((kayit, index) => {
-                const kart = document.createElement("div");
-                kart.style.cssText = "display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; padding:12px 14px; background:#f8fafc; border:1px solid #cbd5e1; border-left:4px solid #10b981; border-radius:8px; font-size:0.85rem;";
-                kart.innerHTML = `
-                    <div>
-                        <strong style="color:#0f172a; font-size:0.92rem;">💉 ${kayit.hasta}</strong>
-                        <span style="background:#e0f2fe; color:#0369a1; padding:2px 8px; border-radius:12px; font-size:0.76rem; font-weight:600; margin-left:6px;">${kayit.islem}</span>
-                        <div style="color:#334155; margin-top:5px; font-size:0.81rem;">
-                            <b>İlaç / Prosedür:</b> ${kayit.ilac} | <b>Uygulama:</b> ${kayit.uygulamaTarih} | <b>Sonraki Doz:</b> ${kayit.sonrakiTarih}
-                        </div>
-                        <div style="color:#475569; margin-top:3px; font-size:0.8rem;">
-                            <b>Hekim / Uygulayıcı:</b> ${kayit.hekim} ${kayit.not ? `| <b>Not:</b> ${kayit.not}` : ""}
-                        </div>
-                    </div>
-                    <button type="button" style="padding:6px 12px; background:#fee2e2; color:#b91c1c; border:1px solid #fecaca; border-radius:6px; font-size:0.78rem; font-weight:600; cursor:pointer;">🗑️ Sil</button>
-                `;
-                kart.querySelector("button").addEventListener("click", () => {
-                    if (ziyaretModundaMi()) { saltOkunurUyariGoster(); return; }
-                    saglikKayitlari.splice(index, 1);
-                    localStorage.setItem(`biyoDestekSaglik_${klasor}`, JSON.stringify(saglikKayitlari));
-                    kullaniciVerileriniYenile();
-                });
-                saglikListesi.appendChild(kart);
-            });
-        }
+        dogumKarneleriniGetir();
+        karneGetir();
     }
+        
+    
 
     // Doğum Kaydet Butonu
     document.getElementById("btnDogumKaydet")?.addEventListener("click", () => {
@@ -5246,6 +5122,20 @@ document.addEventListener("DOMContentLoaded", () => {
     const hataBox = document.getElementById("authHataMesaji");
     const basariBox = document.getElementById("authBasariMesaji");
 
+    function normMetin(str) {
+        return (str || "").trim().replace(/\s+/g, " ").toLocaleLowerCase("tr-TR");
+    }
+
+    function tumKullanicilariOku() {
+        try {
+            const ham = localStorage.getItem(KULLANICILAR_KEY);
+            const liste = ham ? JSON.parse(ham) : [];
+            return Array.isArray(liste) ? liste : [];
+        } catch (e) {
+            return [];
+        }
+    }
+
     function mesajTemizle() {
         hataBox.style.display = "none";
         basariBox.style.display = "none";
@@ -5273,8 +5163,9 @@ document.addEventListener("DOMContentLoaded", () => {
     tabGirisBtn.addEventListener("click", () => sekmeSec("giris"));
     tabKayitBtn.addEventListener("click", () => sekmeSec("kayit"));
 
-    function oturumuBaslat(adSoyad, saltOkunurZiyaret = false) {
+    function oturumuBaslat(adSoyad, saltOkunurZiyaret = false, logYaz = true) {
         const formatli = adSoyadFormatla(adSoyad);
+        aktifKullanici = formatli;
         localStorage.setItem(AKTIF_OTURUM_KEY, formatli);
 
         if (saltOkunurZiyaret) {
@@ -5284,6 +5175,9 @@ document.addEventListener("DOMContentLoaded", () => {
         } else {
             sessionStorage.removeItem(ZIYARET_MODU_KEY);
             denetimSeridi.style.display = "none";
+            if (logYaz) {
+                try { denetimKaydiEkle(formatli, "Oturum Açma", "Sisteme giriş yapıldı."); } catch (e) { }
+            }
         }
 
         if (profilIsimEl) {
@@ -5294,27 +5188,37 @@ document.addEventListener("DOMContentLoaded", () => {
         }
 
         authOverlay.style.display = "none";
-        kullaniciVerileriniYenile();
+        try { duyuruBandiniGuncelle(); } catch (e) { }
+        try { kullaniciVerileriniYenile(); } catch (e) { }
+        try { oturumKontrol(); } catch (e) { }
     }
 
     formOturumAc.addEventListener("submit", (e) => {
         e.preventDefault();
         mesajTemizle();
-        const kimlik = document.getElementById("loginKimlik").value.trim().toLocaleLowerCase("tr-TR");
+        const kimlik = normMetin(document.getElementById("loginKimlik").value);
         const sifre = document.getElementById("loginSifre").value.trim();
 
-        const guncelListe = JSON.parse(localStorage.getItem(KULLANICILAR_KEY) || "[]");
+        const guncelListe = tumKullanicilariOku();
         const eslesen = guncelListe.find(u =>
-            (u.adSoyad.toLocaleLowerCase("tr-TR") === kimlik || u.kullaniciAdi.toLocaleLowerCase("tr-TR") === kimlik) &&
-            u.sifre === sifre
+            (normMetin(u.adSoyad) === kimlik || normMetin(u.kullaniciAdi) === kimlik) &&
+            String(u.sifre || "").trim() === sifre
         );
 
-        if (eslesen) {
-            oturumuBaslat(eslesen.adSoyad, false);
-        } else {
+        if (!eslesen) {
             hataBox.textContent = "Hatalı kullanıcı adı/isim veya şifre!";
             hataBox.style.display = "block";
+            return;
         }
+
+        if (eslesen.durum === "askida") {
+            try { denetimKaydiEkle(eslesen.adSoyad, "Engellenen Giriş", "Askıya alınmış hesapla giriş denemesi engellendi."); } catch (e) { }
+            hataBox.textContent = "Hesabınız sistem yöneticisi tarafından geçici olarak durdurulmuştur.";
+            hataBox.style.display = "block";
+            return;
+        }
+
+        oturumuBaslat(eslesen.adSoyad, false, true);
     });
 
     formKayitOl.addEventListener("submit", (e) => {
@@ -5325,14 +5229,20 @@ document.addEventListener("DOMContentLoaded", () => {
         const unvan = document.getElementById("regUnvan").value.trim() || "Platform Kullanıcısı";
         const sifre = document.getElementById("regSifre").value.trim();
 
+        if (!hamAdSoyad || !kullaniciAdi) {
+            hataBox.textContent = "Lütfen Ad Soyad ve Kullanıcı Adı alanlarını doldurun.";
+            hataBox.style.display = "block";
+            return;
+        }
+
         if (sifre.length < 4) {
             hataBox.textContent = "Şifre en az 4 karakter olmalıdır.";
             hataBox.style.display = "block";
             return;
         }
 
-        const guncelListe = JSON.parse(localStorage.getItem(KULLANICILAR_KEY) || "[]");
-        if (guncelListe.some(u => u.kullaniciAdi.toLocaleLowerCase("tr-TR") === kullaniciAdi.toLocaleLowerCase("tr-TR"))) {
+        const guncelListe = tumKullanicilariOku();
+        if (guncelListe.some(u => normMetin(u.kullaniciAdi) === normMetin(kullaniciAdi))) {
             hataBox.textContent = "Bu kullanıcı adı zaten kayıtlı. Lütfen farklı bir kullanıcı adı seçin.";
             hataBox.style.display = "block";
             return;
@@ -5341,28 +5251,39 @@ document.addEventListener("DOMContentLoaded", () => {
         const formatliAd = adSoyadFormatla(hamAdSoyad);
         guncelListe.push({
             adSoyad: formatliAd,
-            kullaniciAdi,
-            unvan,
-            sifre,
+            kullaniciAdi: kullaniciAdi,
+            unvan: unvan,
+            sifre: sifre,
             rol: "user",
+            durum: "aktif",
             kayitTarihi: new Date().toLocaleDateString("tr-TR")
         });
+
         localStorage.setItem(KULLANICILAR_KEY, JSON.stringify(guncelListe));
+        try { denetimKaydiEkle(formatliAd, "Yeni Kayıt", `Yeni kullanıcı hesabı oluşturuldu (${unvan}).`); } catch (e) { }
 
         basariBox.textContent = "Hesap oluşturuldu! Platforma yönlendiriliyorsunuz...";
         basariBox.style.display = "block";
 
         setTimeout(() => {
             formKayitOl.reset();
-            oturumuBaslat(formatliAd, false);
-        }, 600);
+            oturumuBaslat(formatliAd, false, false);
+        }, 500);
     });
 
     if (btnCikis) {
         btnCikis.addEventListener("click", () => {
+            const cikan = localStorage.getItem(AKTIF_OTURUM_KEY);
+            if (cikan && !ziyaretModundaMi()) {
+                try { denetimKaydiEkle(cikan, "Oturum Kapatma", "Sistemden çıkış yapıldı."); } catch (e) { }
+            }
+            aktifKullanici = null;
             localStorage.removeItem(AKTIF_OTURUM_KEY);
             sessionStorage.removeItem(ZIYARET_MODU_KEY);
             denetimSeridi.style.display = "none";
+            if (typeof duyuruSeridi !== "undefined" && duyuruSeridi) {
+                duyuruSeridi.style.display = "none";
+            }
             formOturumAc.reset();
             sekmeSec("giris");
             authOverlay.style.display = "block";
@@ -5373,7 +5294,7 @@ document.addEventListener("DOMContentLoaded", () => {
     if (!kayitliOturum) {
         authOverlay.style.display = "block";
     } else {
-        oturumuBaslat(kayitliOturum, ziyaretModundaMi());
+        oturumuBaslat(kayitliOturum, ziyaretModundaMi(), false);
     }
 });
 
