@@ -2,8 +2,9 @@
 
 
 
+
 // ==========================================
-// BULUT VERİTABANI (FIRESTORE) OTOMATİK EŞİTLEME KÖPRÜSÜ
+// BULUT VERİTABANI (FIRESTORE) CANLI EŞİTLEME KÖPRÜSÜ
 // ==========================================
 (function () {
     const ESITLENECEK_ONEKLER = [
@@ -27,10 +28,9 @@
         }
     };
 
-    window.buluttanVerileriCek = async function () {
+    window.buluttanVerileriCek = function () {
         if (!window.biyoDb) return;
-        try {
-            const snapshot = await window.biyoDb.collection("biyoDestekDepo").get();
+        window.biyoDb.collection("biyoDestekDepo").onSnapshot(snapshot => {
             snapshot.forEach(doc => {
                 const data = doc.data();
                 if (data && typeof data.veri === "string") {
@@ -39,9 +39,8 @@
             });
             if (typeof dogumKarneleriniGetir === "function") dogumKarneleriniGetir();
             if (typeof karneGetir === "function") karneGetir();
-        } catch (err) {
-            console.warn("Bulut okuma hatası:", err);
-        }
+            if (typeof adminListesiniCiz === "function") adminListesiniCiz();
+        }, err => console.warn("Bulut canlı okuma hatası:", err));
     };
 
     if (document.readyState === "loading") {
@@ -49,7 +48,8 @@
     } else {
         window.buluttanVerileriCek();
     }
-})();       // ==========================================
+})();
+
 // 1. KULLANICI HESAP & OTURUM YÖNETİMİ (MERKEZİ SİSTEME DEVREDİLDİ)
 // ==========================================
 let aktifKullanici = localStorage.getItem("vetAktifOturum") || null;
