@@ -1007,357 +1007,374 @@
                         <circle cx="12.8" cy="10" r="4" fill="#E30A17" />
                         <polygon points="16.2,10 18.8,10.8 17.2,8.6 17.2,11.4 18.8,9.2" fill="#fff" />
                     </svg>
-                    
-    <section id="sekmeYerliIrklar" class="sekme-icerik" style="display: none;">
-        <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px; margin-bottom:16px;">
-            <div>
-                <h2 style="margin:0; display:flex; align-items:center; gap:8px;">
-                    <svg width="24" height="16" viewBox="0 0 30 20" style="border-radius:3px;">
-                        <rect width="30" height="20" fill="#E30A17" />
-                        <circle cx="11.5" cy="10" r="5" fill="#fff" />
-                        <circle cx="12.8" cy="10" r="4" fill="#E30A17" />
-                        <polygon points="16.2,10 18.8,10.8 17.2,8.6 17.2,11.4 18.8,9.2" fill="#fff" />
-                    </svg>
-                    Türkiye'nin Yerli Hayvan Irkları Ansiklopedisi
-                </h2>
-                <p style="margin:4px 0 0; opacity:0.8; font-size:0.9rem;">Biyolojik değerler, morfolojik yapı, verim özellikleri, tarihsel arka plan ve veteriner saha sağlık notları</p>
-            </div>
-            <input type="text" placeholder="🔍 Irk, şehir, verim veya hastalık ara (Malaklı, Kars, Kelebek, Tiftik)..." oninput="const q=this.value.toLocaleLowerCase('tr-TR'); document.querySelectorAll('#yerliIrkKartGrid .yerli-kart').forEach(k=>{k.style.display=k.textContent.toLocaleLowerCase('tr-TR').includes(q)?'flex':'none';});" style="padding:9px 13px; border:1px solid #cbd5e1; border-radius:8px; min-width:280px;" />
-        </div>
 
-        <div style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:18px;">
-            <button type="button" onclick="document.querySelectorAll('#yerliIrkKartGrid .yerli-kart').forEach(k=>k.style.display='flex');" style="padding:6px 14px; border-radius:8px; border:1px solid #0284c7; background:#0284c7; color:#fff; font-weight:700; cursor:pointer;">Tümü (16)</button>
-            <button type="button" onclick="document.querySelectorAll('#yerliIrkKartGrid .yerli-kart').forEach(k=>k.style.display=k.dataset.kat==='Buyukbas'?'flex':'none');" style="padding:6px 14px; border-radius:8px; border:1px solid #cbd5e1; background:#fff; color:#334155; font-weight:700; cursor:pointer;">🐄 Büyükbaş</button>
-            <button type="button" onclick="document.querySelectorAll('#yerliIrkKartGrid .yerli-kart').forEach(k=>k.style.display=k.dataset.kat==='Kucukbas'?'flex':'none');" style="padding:6px 14px; border-radius:8px; border:1px solid #cbd5e1; background:#fff; color:#334155; font-weight:700; cursor:pointer;">🐑 Küçükbaş</button>
-            <button type="button" onclick="document.querySelectorAll('#yerliIrkKartGrid .yerli-kart').forEach(k=>k.style.display=k.dataset.kat==='Kopek'?'flex':'none');" style="padding:6px 14px; border-radius:8px; border:1px solid #cbd5e1; background:#fff; color:#334155; font-weight:700; cursor:pointer;">🐕 Köpek</button>
-            <button type="button" onclick="document.querySelectorAll('#yerliIrkKartGrid .yerli-kart').forEach(k=>k.style.display=k.dataset.kat==='Kedi'?'flex':'none');" style="padding:6px 14px; border-radius:8px; border:1px solid #cbd5e1; background:#fff; color:#334155; font-weight:700; cursor:pointer;">🐈 Kedi</button>
-            <button type="button" onclick="document.querySelectorAll('#yerliIrkKartGrid .yerli-kart').forEach(k=>k.style.display=k.dataset.kat==='Kanatli'?'flex':'none');" style="padding:6px 14px; border-radius:8px; border:1px solid #cbd5e1; background:#fff; color:#334155; font-weight:700; cursor:pointer;">🐓 Kanatlı</button>
-        </div>
+                    <section id="sekmeYerliIrklar" class="sekme-icerik" style="display: none;">
+                        <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px; margin-bottom:16px;">
+                            <div>
+                                <h2 style="margin:0; display:flex; align-items:center; gap:8px;">
+                                    <svg width="24" height="16" viewBox="0 0 30 20" style="border-radius:3px;">
+                                        <rect width="30" height="20" fill="#E30A17" />
+                                        <circle cx="11.5" cy="10" r="5" fill="#fff" />
+                                        <circle cx="12.8" cy="10" r="4" fill="#E30A17" />
+                                        <polygon points="16.2,10 18.8,10.8 17.2,8.6 17.2,11.4 18.8,9.2" fill="#fff" />
+                                    </svg>
+                                    Türkiye'nin Yerli Hayvan Irkları Ansiklopedisi
+                                </h2>
+                                <p style="margin:4px 0 0; opacity:0.8; font-size:0.9rem;">Biyolojik değerler, morfolojik yapı, verim özellikleri, tarihsel arka plan ve veteriner saha sağlık notları</p>
+                            </div>
+                            <input type="text" placeholder="🔍 Irk, şehir, verim veya hastalık ara (Malaklı, Kars, Kelebek, Tiftik)..." oninput="const q=this.value.toLocaleLowerCase('tr-TR'); document.querySelectorAll('#yerliIrkKartGrid .yerli-kart').forEach(k=>{k.style.display=k.textContent.toLocaleLowerCase('tr-TR').includes(q)?'flex':'none';});" style="padding:9px 13px; border:1px solid #cbd5e1; border-radius:8px; min-width:280px;" />
+                        </div>
 
-        <div id="yerliIrkKartGrid" style="display:grid; grid-template-columns:repeat(auto-fill, minmax(340px, 1fr)); gap:18px;">
+                        <div style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:18px;">
+                            <button type="button" onclick="document.querySelectorAll('#yerliIrkKartGrid .yerli-kart').forEach(k=>k.style.display='flex');" style="padding:6px 14px; border-radius:8px; border:1px solid #0284c7; background:#0284c7; color:#fff; font-weight:700; cursor:pointer;">Tümü (16)</button>
+                            <button type="button" onclick="document.querySelectorAll('#yerliIrkKartGrid .yerli-kart').forEach(k=>k.style.display=k.dataset.kat==='Buyukbas'?'flex':'none');" style="padding:6px 14px; border-radius:8px; border:1px solid #cbd5e1; background:#fff; color:#334155; font-weight:700; cursor:pointer;">🐄 Büyükbaş</button>
+                            <button type="button" onclick="document.querySelectorAll('#yerliIrkKartGrid .yerli-kart').forEach(k=>k.style.display=k.dataset.kat==='Kucukbas'?'flex':'none');" style="padding:6px 14px; border-radius:8px; border:1px solid #cbd5e1; background:#fff; color:#334155; font-weight:700; cursor:pointer;">🐑 Küçükbaş</button>
+                            <button type="button" onclick="document.querySelectorAll('#yerliIrkKartGrid .yerli-kart').forEach(k=>k.style.display=k.dataset.kat==='Kopek'?'flex':'none');" style="padding:6px 14px; border-radius:8px; border:1px solid #cbd5e1; background:#fff; color:#334155; font-weight:700; cursor:pointer;">🐕 Köpek</button>
+                            <button type="button" onclick="document.querySelectorAll('#yerliIrkKartGrid .yerli-kart').forEach(k=>k.style.display=k.dataset.kat==='Kedi'?'flex':'none');" style="padding:6px 14px; border-radius:8px; border:1px solid #cbd5e1; background:#fff; color:#334155; font-weight:700; cursor:pointer;">🐈 Kedi</button>
+                            <button type="button" onclick="document.querySelectorAll('#yerliIrkKartGrid .yerli-kart').forEach(k=>k.style.display=k.dataset.kat==='Kanatli'?'flex':'none');" style="padding:6px 14px; border-radius:8px; border:1px solid #cbd5e1; background:#fff; color:#334155; font-weight:700; cursor:pointer;">🐓 Kanatlı</button>
+                        </div>
 
-            <!-- 1. AKSARAY MALAKLISI -->
-            <div class="yerli-kart" data-kat="Kopek" style="background:#ffffff; color:#0f172a; border:1px solid #e2e8f0; border-top:4px solid #dc2626; border-radius:12px; padding:16px; box-shadow:0 3px 10px rgba(15,23,42,0.05); display:flex; flex-direction:column; gap:10px;">
-                <div style="display:flex; align-items:flex-start; justify-content:space-between; gap:8px;">
-                    <div>
-                        <div style="font-size:1.08rem; font-weight:800;">🐕 Aksaray Malaklısı</div>
-                        <div style="font-size:0.78rem; font-weight:700; color:#0284c7;">Köpek • Dev Sürü Koruma & Bekçi</div>
-                    </div>
-                    <span style="font-size:0.72rem; font-weight:700; padding:3px 9px; border-radius:999px; background:#fef2f2; color:#b91c1c; border:1px solid #fecaca;">📍 Aksaray / İç Anadolu</span>
-                </div>
-                <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:6px; background:#f8fafc; padding:8px; border-radius:8px; font-size:0.76rem; text-align:center;">
-                    <div><div style="color:#64748b;">⚖️ Ağırlık</div><strong>65 – 90 kg</strong></div>
-                    <div><div style="color:#64748b;">⏳ Ömür</div><strong>10 – 12 yıl</strong></div>
-                    <div><div style="color:#64748b;">🤰 Gebelik</div><strong>~60 – 63 gün</strong></div>
-                </div>
-                <div style="font-size:0.82rem; line-height:1.45; color:#1e293b;"><strong>📏 Morfoloji:</strong> Erkeklerde omuz yüksekliği genellikle 75–85 cm civarındadır. İsmini sarkık üst dudaklarından ("malak") alır. İri kemikli kafa yapısı, kısa-sık boz tüyleri, siyah yüz maskesi ve kalın kuyruğu ile Türkiye'nin en iri cüsseli yerli çoban köpeğidir.</div>
-                <div style="font-size:0.82rem; line-height:1.45; color:#1e293b;"><strong>⚡ Görev & Karakter:</strong> Büyük sürülerin ve geniş arazilerin korunmasında üstün caydırıcılığa sahiptir. Sahibine karşı ağırbaşlı, sakin ve sadıktır; bölge ihlalinde yüksek güç ve kararlılık gösterir.</div>
-                <div style="font-size:0.8rem; line-height:1.4; color:#334155; background:#f1f5f9; padding:8px 10px; border-radius:8px;"><strong>🏛️ Köken & Genetik:</strong> Evliya Çelebi'nin Seyahatname'sinde "Anadolu Aslanı" olarak bahsettiği tarihi bekçi köpeklerinin soyundan geldiği kabul edilir; Aksaray yöresinde tescilli yerli gen kaynağıdır.</div>
-                <div style="font-size:0.81rem; line-height:1.45; color:#166534; background:#f0fdf4; padding:8px 10px; border-radius:8px; border-left:3.5px solid #16a34a;"><strong>🩺 Saha Sağlık Notu:</strong> Hızlı büyüyen dev bir ırk olduğu için ilk 12 ayda kalsiyum/fosfor oranı dengeli beslenmeli, aşırı kilo alımı ve kalça-dirsek displazisi riskine karşı eklem sağlığı yakından izlenmelidir.</div>
-            </div>
+                        <div id="yerliIrkKartGrid" style="display:grid; grid-template-columns:repeat(auto-fill, minmax(340px, 1fr)); gap:18px;">
 
-            <!-- 2. SİVAS KANGALI -->
-            <div class="yerli-kart" data-kat="Kopek" style="background:#ffffff; color:#0f172a; border:1px solid #e2e8f0; border-top:4px solid #dc2626; border-radius:12px; padding:16px; box-shadow:0 3px 10px rgba(15,23,42,0.05); display:flex; flex-direction:column; gap:10px;">
-                <div style="display:flex; align-items:flex-start; justify-content:space-between; gap:8px;">
-                    <div>
-                        <div style="font-size:1.08rem; font-weight:800;">🐕‍🦺 Sivas Kangal Çoban Köpeği</div>
-                        <div style="font-size:0.78rem; font-weight:700; color:#0284c7;">Köpek • Sürü Koruma</div>
-                    </div>
-                    <span style="font-size:0.72rem; font-weight:700; padding:3px 9px; border-radius:999px; background:#fef2f2; color:#b91c1c; border:1px solid #fecaca;">📍 Sivas / İç Anadolu</span>
-                </div>
-                <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:6px; background:#f8fafc; padding:8px; border-radius:8px; font-size:0.76rem; text-align:center;">
-                    <div><div style="color:#64748b;">⚖️ Ağırlık</div><strong>45 – 65 kg</strong></div>
-                    <div><div style="color:#64748b;">⏳ Ömür</div><strong>12 – 15 yıl</strong></div>
-                    <div><div style="color:#64748b;">🤰 Gebelik</div><strong>~60 – 63 gün</strong></div>
-                </div>
-                <div style="font-size:0.82rem; line-height:1.45; color:#1e293b;"><strong>📏 Morfoloji:</strong> Omuz yüksekliği 70–82 cm arasındadır. Boz ile kirli sarı tonlarında çift katmanlı yoğun postu, belirgin siyah yüz maskesi, sarkık üçgen kulakları ve uyarıldığında sırtına doğru kıvrılan kuyruğu ayırt edici özelliğidir.</div>
-                <div style="font-size:0.82rem; line-height:1.45; color:#1e293b;"><strong>⚡ Görev & Karakter:</strong> Kurt ve yırtıcılara karşı sürü koruma içgüdüsü dünyaca tescillidir. Yüksek hız ve çevikliğe sahip olup -30 °C'ye varan sert step kışlarında açık arazide görev yapabilir.</div>
-                <div style="font-size:0.8rem; line-height:1.4; color:#334155; background:#f1f5f9; padding:8px 10px; border-radius:8px;"><strong>🏛️ Köken & Genetik:</strong> Orta Asya'dan Anadolu'ya göçlerle gelen antik çoban köpeklerinin saflığını en iyi korumuş temsilcisidir.</div>
-                <div style="font-size:0.81rem; line-height:1.45; color:#166534; background:#f0fdf4; padding:8px 10px; border-radius:8px; border-left:3.5px solid #16a34a;"><strong>🩺 Saha Sağlık Notu:</strong> Genetik olarak oldukça sağlam ve hastalıklara dirençli bir ırktır. Dar kapalı alanlarda hareketsiz bırakılması davranışsal strese ve kas-eklem zayıflığına yol açabilir.</div>
-            </div>
+                            <!-- 1. AKSARAY MALAKLISI -->
+                            <div class="yerli-kart" data-kat="Kopek" style="background:#ffffff; color:#0f172a; border:1px solid #e2e8f0; border-top:4px solid #dc2626; border-radius:12px; padding:16px; box-shadow:0 3px 10px rgba(15,23,42,0.05); display:flex; flex-direction:column; gap:10px;">
+                                <div style="display:flex; align-items:flex-start; justify-content:space-between; gap:8px;">
+                                    <div>
+                                        <div style="font-size:1.08rem; font-weight:800;">🐕 Aksaray Malaklısı</div>
+                                        <div style="font-size:0.78rem; font-weight:700; color:#0284c7;">Köpek • Dev Sürü Koruma & Bekçi</div>
+                                    </div>
+                                    <span style="font-size:0.72rem; font-weight:700; padding:3px 9px; border-radius:999px; background:#fef2f2; color:#b91c1c; border:1px solid #fecaca;">📍 Aksaray / İç Anadolu</span>
+                                </div>
+                                <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:6px; background:#f8fafc; padding:8px; border-radius:8px; font-size:0.76rem; text-align:center;">
+                                    <div><div style="color:#64748b;">⚖️ Ağırlık</div><strong>65 – 90 kg</strong></div>
+                                    <div><div style="color:#64748b;">⏳ Ömür</div><strong>10 – 12 yıl</strong></div>
+                                    <div><div style="color:#64748b;">🤰 Gebelik</div><strong>~60 – 63 gün</strong></div>
+                                </div>
+                                <div style="font-size:0.82rem; line-height:1.45; color:#1e293b;"><strong>📏 Morfoloji:</strong> Erkeklerde omuz yüksekliği genellikle 75–85 cm civarındadır. İsmini sarkık üst dudaklarından ("malak") alır. İri kemikli kafa yapısı, kısa-sık boz tüyleri, siyah yüz maskesi ve kalın kuyruğu ile Türkiye'nin en iri cüsseli yerli çoban köpeğidir.</div>
+                                <div style="font-size:0.82rem; line-height:1.45; color:#1e293b;"><strong>⚡ Görev & Karakter:</strong> Büyük sürülerin ve geniş arazilerin korunmasında üstün caydırıcılığa sahiptir. Sahibine karşı ağırbaşlı, sakin ve sadıktır; bölge ihlalinde yüksek güç ve kararlılık gösterir.</div>
+                                <div style="font-size:0.8rem; line-height:1.4; color:#334155; background:#f1f5f9; padding:8px 10px; border-radius:8px;"><strong>🏛️ Köken & Genetik:</strong> Evliya Çelebi'nin Seyahatname'sinde "Anadolu Aslanı" olarak bahsettiği tarihi bekçi köpeklerinin soyundan geldiği kabul edilir; Aksaray yöresinde tescilli yerli gen kaynağıdır.</div>
+                                <div style="font-size:0.81rem; line-height:1.45; color:#166534; background:#f0fdf4; padding:8px 10px; border-radius:8px; border-left:3.5px solid #16a34a;"><strong>🩺 Saha Sağlık Notu:</strong> Hızlı büyüyen dev bir ırk olduğu için ilk 12 ayda kalsiyum/fosfor oranı dengeli beslenmeli, aşırı kilo alımı ve kalça-dirsek displazisi riskine karşı eklem sağlığı yakından izlenmelidir.</div>
+                            </div>
 
-            <!-- 3. KARS ÇOBAN KÖPEĞİ -->
-            <div class="yerli-kart" data-kat="Kopek" style="background:#ffffff; color:#0f172a; border:1px solid #e2e8f0; border-top:4px solid #dc2626; border-radius:12px; padding:16px; box-shadow:0 3px 10px rgba(15,23,42,0.05); display:flex; flex-direction:column; gap:10px;">
-                <div style="display:flex; align-items:flex-start; justify-content:space-between; gap:8px;">
-                    <div>
-                        <div style="font-size:1.08rem; font-weight:800;">🐺 Kars Çoban Köpeği</div>
-                        <div style="font-size:0.78rem; font-weight:700; color:#0284c7;">Köpek • Dağ & Yayla Koruma</div>
-                    </div>
-                    <span style="font-size:0.72rem; font-weight:700; padding:3px 9px; border-radius:999px; background:#fef2f2; color:#b91c1c; border:1px solid #fecaca;">📍 Kars, Ardahan / Doğu Anadolu</span>
-                </div>
-                <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:6px; background:#f8fafc; padding:8px; border-radius:8px; font-size:0.76rem; text-align:center;">
-                    <div><div style="color:#64748b;">⚖️ Ağırlık</div><strong>45 – 70 kg</strong></div>
-                    <div><div style="color:#64748b;">⏳ Ömür</div><strong>11 – 14 yıl</strong></div>
-                    <div><div style="color:#64748b;">🤰 Gebelik</div><strong>~60 – 63 gün</strong></div>
-                </div>
-                <div style="font-size:0.82rem; line-height:1.45; color:#1e293b;"><strong>📏 Morfoloji:</strong> Uzun ve sık tüylü postu (özellikle boyun çevresinde aslan yelesini andıran kabarık tüyleri), koyu gri, siyah veya kırçıllı renkleriyle dikkat çeker. Omuz yüksekliği 70–80 cm civarındadır.</div>
-                <div style="font-size:0.82rem; line-height:1.45; color:#1e293b;"><strong>⚡ Görev & Karakter:</strong> Doğu Anadolu'nun yüksek rakımlı yaylalarında sert tipi ve dondurucu soğuk altında büyükbaş ve küçükbaş sürülerini korur; cesur ve bağımsız karar verebilen yapıdadır.</div>
-                <div style="font-size:0.8rem; line-height:1.4; color:#334155; background:#f1f5f9; padding:8px 10px; border-radius:8px;"><strong>🏛️ Köken & Genetik:</strong> Doğu Anadolu ve Kafkas geçit bölgesinin zorlu dağ ikliminde doğal seçilimle şekillenmiş tescilli yerli koruma ırkıdır.</div>
-                <div style="font-size:0.81rem; line-height:1.45; color:#166534; background:#f0fdf4; padding:8px 10px; border-radius:8px; border-left:3.5px solid #16a34a;"><strong>🩺 Saha Sağlık Notu:</strong> Yoğun kürk yapısı nedeniyle ilkbahar-yaz geçişlerinde dış parazit (kene, pire) ve sıcak stresine karşı tüy bakımı ve gölgelik alan sağlanmalıdır.</div>
-            </div>
+                            <!-- 2. SİVAS KANGALI -->
+                            <div class="yerli-kart" data-kat="Kopek" style="background:#ffffff; color:#0f172a; border:1px solid #e2e8f0; border-top:4px solid #dc2626; border-radius:12px; padding:16px; box-shadow:0 3px 10px rgba(15,23,42,0.05); display:flex; flex-direction:column; gap:10px;">
+                                <div style="display:flex; align-items:flex-start; justify-content:space-between; gap:8px;">
+                                    <div>
+                                        <div style="font-size:1.08rem; font-weight:800;">🐕‍🦺 Sivas Kangal Çoban Köpeği</div>
+                                        <div style="font-size:0.78rem; font-weight:700; color:#0284c7;">Köpek • Sürü Koruma</div>
+                                    </div>
+                                    <span style="font-size:0.72rem; font-weight:700; padding:3px 9px; border-radius:999px; background:#fef2f2; color:#b91c1c; border:1px solid #fecaca;">📍 Sivas / İç Anadolu</span>
+                                </div>
+                                <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:6px; background:#f8fafc; padding:8px; border-radius:8px; font-size:0.76rem; text-align:center;">
+                                    <div><div style="color:#64748b;">⚖️ Ağırlık</div><strong>45 – 65 kg</strong></div>
+                                    <div><div style="color:#64748b;">⏳ Ömür</div><strong>12 – 15 yıl</strong></div>
+                                    <div><div style="color:#64748b;">🤰 Gebelik</div><strong>~60 – 63 gün</strong></div>
+                                </div>
+                                <div style="font-size:0.82rem; line-height:1.45; color:#1e293b;"><strong>📏 Morfoloji:</strong> Omuz yüksekliği 70–82 cm arasındadır. Boz ile kirli sarı tonlarında çift katmanlı yoğun postu, belirgin siyah yüz maskesi, sarkık üçgen kulakları ve uyarıldığında sırtına doğru kıvrılan kuyruğu ayırt edici özelliğidir.</div>
+                                <div style="font-size:0.82rem; line-height:1.45; color:#1e293b;"><strong>⚡ Görev & Karakter:</strong> Kurt ve yırtıcılara karşı sürü koruma içgüdüsü dünyaca tescillidir. Yüksek hız ve çevikliğe sahip olup -30 °C'ye varan sert step kışlarında açık arazide görev yapabilir.</div>
+                                <div style="font-size:0.8rem; line-height:1.4; color:#334155; background:#f1f5f9; padding:8px 10px; border-radius:8px;"><strong>🏛️ Köken & Genetik:</strong> Orta Asya'dan Anadolu'ya göçlerle gelen antik çoban köpeklerinin saflığını en iyi korumuş temsilcisidir.</div>
+                                <div style="font-size:0.81rem; line-height:1.45; color:#166534; background:#f0fdf4; padding:8px 10px; border-radius:8px; border-left:3.5px solid #16a34a;"><strong>🩺 Saha Sağlık Notu:</strong> Genetik olarak oldukça sağlam ve hastalıklara dirençli bir ırktır. Dar kapalı alanlarda hareketsiz bırakılması davranışsal strese ve kas-eklem zayıflığına yol açabilir.</div>
+                            </div>
 
-            <!-- 4. TARSUS ÇATALBURUN -->
-            <div class="yerli-kart" data-kat="Kopek" style="background:#ffffff; color:#0f172a; border:1px solid #e2e8f0; border-top:4px solid #dc2626; border-radius:12px; padding:16px; box-shadow:0 3px 10px rgba(15,23,42,0.05); display:flex; flex-direction:column; gap:10px;">
-                <div style="display:flex; align-items:flex-start; justify-content:space-between; gap:8px;">
-                    <div>
-                        <div style="font-size:1.08rem; font-weight:800;">🐶 Tarsus Çatalburun</div>
-                        <div style="font-size:0.78rem; font-weight:700; color:#0284c7;">Köpek • Av & İz Sürme</div>
-                    </div>
-                    <span style="font-size:0.72rem; font-weight:700; padding:3px 9px; border-radius:999px; background:#fef2f2; color:#b91c1c; border:1px solid #fecaca;">📍 Mersin (Tarsus) / Akdeniz</span>
-                </div>
-                <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:6px; background:#f8fafc; padding:8px; border-radius:8px; font-size:0.76rem; text-align:center;">
-                    <div><div style="color:#64748b;">⚖️ Ağırlık</div><strong>20 – 28 kg</strong></div>
-                    <div><div style="color:#64748b;">⏳ Ömür</div><strong>12 – 14 yıl</strong></div>
-                    <div><div style="color:#64748b;">🤰 Gebelik</div><strong>~60 – 63 gün</strong></div>
-                </div>
-                <div style="font-size:0.82rem; line-height:1.45; color:#1e293b;"><strong>📏 Morfoloji:</strong> Dünyada çok nadir görülen dikey yarıklı (çift/çatal) burun yapısıyla tanınır. Orta boylu, atletik, kaslı, kısa tüylü ve genellikle kahverengi-beyaz benekli bir görünüme sahiptir.</div>
-                <div style="font-size:0.82rem; line-height:1.45; color:#1e293b;"><strong>⚡ Görev & Karakter:</strong> Olağanüstü koku alma duyusu sayesinde keklik ve bıldırcın avcılığında, günümüzde ise narkotik ve arama-kurtarma köpeği olarak üstün başarı gösterir.</div>
-                <div style="font-size:0.8rem; line-height:1.4; color:#334155; background:#f1f5f9; padding:8px 10px; border-radius:8px;"><strong>🏛️ Köken & Genetik:</strong> Mersin'in Tarsus ilçesinde yüzyıllardır izole biçimde yetiştirilen, Türkiye'nin en sıra dışı genetik mirasa sahip av köpeği ırkıdır.</div>
-                <div style="font-size:0.81rem; line-height:1.45; color:#166534; background:#f0fdf4; padding:8px 10px; border-radius:8px; border-left:3.5px solid #16a34a;"><strong>🩺 Saha Sağlık Notu:</strong> Burun yapısındaki anatomik yarık nedeniyle tozlu ve çalılı arazilerde üst solunum yolu ve burun mukozası tahrişlerine karşı düzenli kontrol edilmelidir.</div>
-            </div>
+                            <!-- 3. KARS ÇOBAN KÖPEĞİ -->
+                            <div class="yerli-kart" data-kat="Kopek" style="background:#ffffff; color:#0f172a; border:1px solid #e2e8f0; border-top:4px solid #dc2626; border-radius:12px; padding:16px; box-shadow:0 3px 10px rgba(15,23,42,0.05); display:flex; flex-direction:column; gap:10px;">
+                                <div style="display:flex; align-items:flex-start; justify-content:space-between; gap:8px;">
+                                    <div>
+                                        <div style="font-size:1.08rem; font-weight:800;">🐺 Kars Çoban Köpeği</div>
+                                        <div style="font-size:0.78rem; font-weight:700; color:#0284c7;">Köpek • Dağ & Yayla Koruma</div>
+                                    </div>
+                                    <span style="font-size:0.72rem; font-weight:700; padding:3px 9px; border-radius:999px; background:#fef2f2; color:#b91c1c; border:1px solid #fecaca;">📍 Kars, Ardahan / Doğu Anadolu</span>
+                                </div>
+                                <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:6px; background:#f8fafc; padding:8px; border-radius:8px; font-size:0.76rem; text-align:center;">
+                                    <div><div style="color:#64748b;">⚖️ Ağırlık</div><strong>45 – 70 kg</strong></div>
+                                    <div><div style="color:#64748b;">⏳ Ömür</div><strong>11 – 14 yıl</strong></div>
+                                    <div><div style="color:#64748b;">🤰 Gebelik</div><strong>~60 – 63 gün</strong></div>
+                                </div>
+                                <div style="font-size:0.82rem; line-height:1.45; color:#1e293b;"><strong>📏 Morfoloji:</strong> Uzun ve sık tüylü postu (özellikle boyun çevresinde aslan yelesini andıran kabarık tüyleri), koyu gri, siyah veya kırçıllı renkleriyle dikkat çeker. Omuz yüksekliği 70–80 cm civarındadır.</div>
+                                <div style="font-size:0.82rem; line-height:1.45; color:#1e293b;"><strong>⚡ Görev & Karakter:</strong> Doğu Anadolu'nun yüksek rakımlı yaylalarında sert tipi ve dondurucu soğuk altında büyükbaş ve küçükbaş sürülerini korur; cesur ve bağımsız karar verebilen yapıdadır.</div>
+                                <div style="font-size:0.8rem; line-height:1.4; color:#334155; background:#f1f5f9; padding:8px 10px; border-radius:8px;"><strong>🏛️ Köken & Genetik:</strong> Doğu Anadolu ve Kafkas geçit bölgesinin zorlu dağ ikliminde doğal seçilimle şekillenmiş tescilli yerli koruma ırkıdır.</div>
+                                <div style="font-size:0.81rem; line-height:1.45; color:#166534; background:#f0fdf4; padding:8px 10px; border-radius:8px; border-left:3.5px solid #16a34a;"><strong>🩺 Saha Sağlık Notu:</strong> Yoğun kürk yapısı nedeniyle ilkbahar-yaz geçişlerinde dış parazit (kene, pire) ve sıcak stresine karşı tüy bakımı ve gölgelik alan sağlanmalıdır.</div>
+                            </div>
 
-            <!-- 5. VAN KEDİSİ -->
-            <div class="yerli-kart" data-kat="Kedi" style="background:#ffffff; color:#0f172a; border:1px solid #e2e8f0; border-top:4px solid #dc2626; border-radius:12px; padding:16px; box-shadow:0 3px 10px rgba(15,23,42,0.05); display:flex; flex-direction:column; gap:10px;">
-                <div style="display:flex; align-items:flex-start; justify-content:space-between; gap:8px;">
-                    <div>
-                        <div style="font-size:1.08rem; font-weight:800;">🐈 Van Kedisi</div>
-                        <div style="font-size:0.78rem; font-weight:700; color:#0284c7;">Kedi • Yerli Gen Kaynağı</div>
-                    </div>
-                    <span style="font-size:0.72rem; font-weight:700; padding:3px 9px; border-radius:999px; background:#fef2f2; color:#b91c1c; border:1px solid #fecaca;">📍 Van Gölü Havzası</span>
-                </div>
-                <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:6px; background:#f8fafc; padding:8px; border-radius:8px; font-size:0.76rem; text-align:center;">
-                    <div><div style="color:#64748b;">⚖️ Ağırlık</div><strong>3.5 – 6 kg</strong></div>
-                    <div><div style="color:#64748b;">⏳ Ömür</div><strong>13 – 17 yıl</strong></div>
-                    <div><div style="color:#64748b;">🤰 Gebelik</div><strong>~63 – 67 gün</strong></div>
-                </div>
-                <div style="font-size:0.82rem; line-height:1.45; color:#1e293b;"><strong>📏 Morfoloji:</strong> İpeksi beyaz kürkü, tilki kuyruğunu andıran kabarık uzun kuyruğu ve göz renkleriyle (her iki göz mavi, her iki göz kehribar veya biri mavi biri kehribar "tek göz") dünyaca tanınır.</div>
-                <div style="font-size:0.82rem; line-height:1.45; color:#1e293b;"><strong>⚡ Görev & Karakter:</strong> Suyu ve yüzmeyi seven nadir kedi ırklarındandır. Oldukça zeki, hareketli, oyuncu ve sahibine bağlı bir ev arkadaşıdır.</div>
-                <div style="font-size:0.8rem; line-height:1.4; color:#334155; background:#f1f5f9; padding:8px 10px; border-radius:8px;"><strong>🏛️ Köken & Genetik:</strong> Van Gölü çevresinde doğal olarak gelişmiş, koruma altında tutulan ve yurt dışına çıkışı özel izne tabi milli değerlerimizdendir.</div>
-                <div style="font-size:0.81rem; line-height:1.45; color:#166534; background:#f0fdf4; padding:8px 10px; border-radius:8px; border-left:3.5px solid #16a34a;"><strong>🩺 Saha Sağlık Notu:</strong> Beyaz kürk ve mavi göz genetiğine bağlı olarak tek veya çift taraflı konjenital işitme hassasiyeti görülebilir; yavrulukta işitme muayenesi önerilir.</div>
-            </div>
+                            <!-- 4. TARSUS ÇATALBURUN -->
+                            <div class="yerli-kart" data-kat="Kopek" style="background:#ffffff; color:#0f172a; border:1px solid #e2e8f0; border-top:4px solid #dc2626; border-radius:12px; padding:16px; box-shadow:0 3px 10px rgba(15,23,42,0.05); display:flex; flex-direction:column; gap:10px;">
+                                <div style="display:flex; align-items:flex-start; justify-content:space-between; gap:8px;">
+                                    <div>
+                                        <div style="font-size:1.08rem; font-weight:800;">🐶 Tarsus Çatalburun</div>
+                                        <div style="font-size:0.78rem; font-weight:700; color:#0284c7;">Köpek • Av & İz Sürme</div>
+                                    </div>
+                                    <span style="font-size:0.72rem; font-weight:700; padding:3px 9px; border-radius:999px; background:#fef2f2; color:#b91c1c; border:1px solid #fecaca;">📍 Mersin (Tarsus) / Akdeniz</span>
+                                </div>
+                                <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:6px; background:#f8fafc; padding:8px; border-radius:8px; font-size:0.76rem; text-align:center;">
+                                    <div><div style="color:#64748b;">⚖️ Ağırlık</div><strong>20 – 28 kg</strong></div>
+                                    <div><div style="color:#64748b;">⏳ Ömür</div><strong>12 – 14 yıl</strong></div>
+                                    <div><div style="color:#64748b;">🤰 Gebelik</div><strong>~60 – 63 gün</strong></div>
+                                </div>
+                                <div style="font-size:0.82rem; line-height:1.45; color:#1e293b;"><strong>📏 Morfoloji:</strong> Dünyada çok nadir görülen dikey yarıklı (çift/çatal) burun yapısıyla tanınır. Orta boylu, atletik, kaslı, kısa tüylü ve genellikle kahverengi-beyaz benekli bir görünüme sahiptir.</div>
+                                <div style="font-size:0.82rem; line-height:1.45; color:#1e293b;"><strong>⚡ Görev & Karakter:</strong> Olağanüstü koku alma duyusu sayesinde keklik ve bıldırcın avcılığında, günümüzde ise narkotik ve arama-kurtarma köpeği olarak üstün başarı gösterir.</div>
+                                <div style="font-size:0.8rem; line-height:1.4; color:#334155; background:#f1f5f9; padding:8px 10px; border-radius:8px;"><strong>🏛️ Köken & Genetik:</strong> Mersin'in Tarsus ilçesinde yüzyıllardır izole biçimde yetiştirilen, Türkiye'nin en sıra dışı genetik mirasa sahip av köpeği ırkıdır.</div>
+                                <div style="font-size:0.81rem; line-height:1.45; color:#166534; background:#f0fdf4; padding:8px 10px; border-radius:8px; border-left:3.5px solid #16a34a;"><strong>🩺 Saha Sağlık Notu:</strong> Burun yapısındaki anatomik yarık nedeniyle tozlu ve çalılı arazilerde üst solunum yolu ve burun mukozası tahrişlerine karşı düzenli kontrol edilmelidir.</div>
+                            </div>
 
-            <!-- 6. ANKARA KEDİSİ -->
-            <div class="yerli-kart" data-kat="Kedi" style="background:#ffffff; color:#0f172a; border:1px solid #e2e8f0; border-top:4px solid #dc2626; border-radius:12px; padding:16px; box-shadow:0 3px 10px rgba(15,23,42,0.05); display:flex; flex-direction:column; gap:10px;">
-                <div style="display:flex; align-items:flex-start; justify-content:space-between; gap:8px;">
-                    <div>
-                        <div style="font-size:1.08rem; font-weight:800;">🐈‍⬛ Ankara Kedisi (Turkish Angora)</div>
-                        <div style="font-size:0.78rem; font-weight:700; color:#0284c7;">Kedi • Uzun Tüylü Yerli Irk</div>
-                    </div>
-                    <span style="font-size:0.72rem; font-weight:700; padding:3px 9px; border-radius:999px; background:#fef2f2; color:#b91c1c; border:1px solid #fecaca;">📍 Ankara / İç Anadolu</span>
-                </div>
-                <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:6px; background:#f8fafc; padding:8px; border-radius:8px; font-size:0.76rem; text-align:center;">
-                    <div><div style="color:#64748b;">⚖️ Ağırlık</div><strong>3 – 5 kg</strong></div>
-                    <div><div style="color:#64748b;">⏳ Ömür</div><strong>14 – 18 yıl</strong></div>
-                    <div><div style="color:#64748b;">🤰 Gebelik</div><strong>~63 – 67 gün</strong></div>
-                </div>
-                <div style="font-size:0.82rem; line-height:1.45; color:#1e293b;"><strong>📏 Morfoloji:</strong> Zarif, ince kemikli vücut yapısına, badem şeklindeki hafif çekik gözlere, büyük sivri kulaklara ve alt kürkü (astarı) olmayan tek katmanlı, ipeksi uzun tüylere sahiptir.</div>
-                <div style="font-size:0.82rem; line-height:1.45; color:#1e293b;"><strong>⚡ Görev & Karakter:</strong> Tarih boyunca saraylarda en gözde salon kedisi olarak beslenmiştir; çevik, meraklı, enerjik ve yüksek yerlere tırmanmayı seven bir karakteri vardır.</div>
-                <div style="font-size:0.8rem; line-height:1.4; color:#334155; background:#f1f5f9; padding:8px 10px; border-radius:8px;"><strong>🏛️ Köken & Genetik:</strong> Dünyadaki uzun tüylü evcil kedi ırklarının çoğunun atası kabul edilen köklü bir Anadolu ırkıdır.</div>
-                <div style="font-size:0.81rem; line-height:1.45; color:#166534; background:#f0fdf4; padding:8px 10px; border-radius:8px; border-left:3.5px solid #16a34a;"><strong>🩺 Saha Sağlık Notu:</strong> Uzun tüylerin yutulmasına bağlı tüy yumağı (trikobezoar) tıkanıklıklarını önlemek için düzenli tarama ve malt macunu kullanımı önemlidir.</div>
-            </div>
+                            <!-- 5. VAN KEDİSİ -->
+                            <div class="yerli-kart" data-kat="Kedi" style="background:#ffffff; color:#0f172a; border:1px solid #e2e8f0; border-top:4px solid #dc2626; border-radius:12px; padding:16px; box-shadow:0 3px 10px rgba(15,23,42,0.05); display:flex; flex-direction:column; gap:10px;">
+                                <div style="display:flex; align-items:flex-start; justify-content:space-between; gap:8px;">
+                                    <div>
+                                        <div style="font-size:1.08rem; font-weight:800;">🐈 Van Kedisi</div>
+                                        <div style="font-size:0.78rem; font-weight:700; color:#0284c7;">Kedi • Yerli Gen Kaynağı</div>
+                                    </div>
+                                    <span style="font-size:0.72rem; font-weight:700; padding:3px 9px; border-radius:999px; background:#fef2f2; color:#b91c1c; border:1px solid #fecaca;">📍 Van Gölü Havzası</span>
+                                </div>
+                                <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:6px; background:#f8fafc; padding:8px; border-radius:8px; font-size:0.76rem; text-align:center;">
+                                    <div><div style="color:#64748b;">⚖️ Ağırlık</div><strong>3.5 – 6 kg</strong></div>
+                                    <div><div style="color:#64748b;">⏳ Ömür</div><strong>13 – 17 yıl</strong></div>
+                                    <div><div style="color:#64748b;">🤰 Gebelik</div><strong>~63 – 67 gün</strong></div>
+                                </div>
+                                <div style="font-size:0.82rem; line-height:1.45; color:#1e293b;"><strong>📏 Morfoloji:</strong> İpeksi beyaz kürkü, tilki kuyruğunu andıran kabarık uzun kuyruğu ve göz renkleriyle (her iki göz mavi, her iki göz kehribar veya biri mavi biri kehribar "tek göz") dünyaca tanınır.</div>
+                                <div style="font-size:0.82rem; line-height:1.45; color:#1e293b;"><strong>⚡ Görev & Karakter:</strong> Suyu ve yüzmeyi seven nadir kedi ırklarındandır. Oldukça zeki, hareketli, oyuncu ve sahibine bağlı bir ev arkadaşıdır.</div>
+                                <div style="font-size:0.8rem; line-height:1.4; color:#334155; background:#f1f5f9; padding:8px 10px; border-radius:8px;"><strong>🏛️ Köken & Genetik:</strong> Van Gölü çevresinde doğal olarak gelişmiş, koruma altında tutulan ve yurt dışına çıkışı özel izne tabi milli değerlerimizdendir.</div>
+                                <div style="font-size:0.81rem; line-height:1.45; color:#166534; background:#f0fdf4; padding:8px 10px; border-radius:8px; border-left:3.5px solid #16a34a;"><strong>🩺 Saha Sağlık Notu:</strong> Beyaz kürk ve mavi göz genetiğine bağlı olarak tek veya çift taraflı konjenital işitme hassasiyeti görülebilir; yavrulukta işitme muayenesi önerilir.</div>
+                            </div>
 
-            <!-- 7. ZAVOT SIĞIRI -->
-            <div class="yerli-kart" data-kat="Buyukbas" style="background:#ffffff; color:#0f172a; border:1px solid #e2e8f0; border-top:4px solid #dc2626; border-radius:12px; padding:16px; box-shadow:0 3px 10px rgba(15,23,42,0.05); display:flex; flex-direction:column; gap:10px;">
-                <div style="display:flex; align-items:flex-start; justify-content:space-between; gap:8px;">
-                    <div>
-                        <div style="font-size:1.08rem; font-weight:800;">🐄 Zavot Sığırı</div>
-                        <div style="font-size:0.78rem; font-weight:700; color:#0284c7;">Sığır • Kombine (Süt & Et)</div>
-                    </div>
-                    <span style="font-size:0.72rem; font-weight:700; padding:3px 9px; border-radius:999px; background:#fef2f2; color:#b91c1c; border:1px solid #fecaca;">📍 Kars, Ardahan / Doğu Anadolu</span>
-                </div>
-                <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:6px; background:#f8fafc; padding:8px; border-radius:8px; font-size:0.76rem; text-align:center;">
-                    <div><div style="color:#64748b;">⚖️ Ağırlık</div><strong>380 – 520 kg</strong></div>
-                    <div><div style="color:#64748b;">⏳ Ömür</div><strong>12 – 15 yıl</strong></div>
-                    <div><div style="color:#64748b;">🤰 Gebelik</div><strong>~280 – 285 gün</strong></div>
-                </div>
-                <div style="font-size:0.82rem; line-height:1.45; color:#1e293b;"><strong>📏 Morfoloji:</strong> Beyaz veya açık krem rengi postu, siyah burun ucu (merme), siyah göz çevresi ve koyu renkli tırnaklarıyla ayırt edilir. Orta cüsseli ve sağlam bacak yapısına sahiptir.</div>
-                <div style="font-size:0.82rem; line-height:1.45; color:#1e293b;"><strong>⚡ Verim & Saha Görevi:</strong> Doğu Anadolu'nun sert kış şartlarında hem süt hem et verimiyle öne çıkar; laktasyon döneminde ortalama 2.500–3.500 kg süt verir.</div>
-                <div style="font-size:0.8rem; line-height:1.4; color:#334155; background:#f1f5f9; padding:8px 10px; border-radius:8px;"><strong>🏛️ Köken & Genetik:</strong> 19. yüzyıl sonlarında Kars bölgesinde yerli ırklar ile Simmental ve İsviçre Esmeri kanlarının kaynaşmasıyla oluşmuş ve soğuk iklime tam uyum sağlamıştır.</div>
-                <div style="font-size:0.81rem; line-height:1.45; color:#166534; background:#f0fdf4; padding:8px 10px; border-radius:8px; border-left:3.5px solid #16a34a;"><strong>🩺 Saha Sağlık Notu:</strong> Kış aylarında uzun süre kapalı ahırlarda kaldığı için D vitamini, mineral takviyesi ve düzenli tırnak bakımı ihmal edilmemelidir.</div>
-            </div>
+                            <!-- 6. ANKARA KEDİSİ -->
+                            <div class="yerli-kart" data-kat="Kedi" style="background:#ffffff; color:#0f172a; border:1px solid #e2e8f0; border-top:4px solid #dc2626; border-radius:12px; padding:16px; box-shadow:0 3px 10px rgba(15,23,42,0.05); display:flex; flex-direction:column; gap:10px;">
+                                <div style="display:flex; align-items:flex-start; justify-content:space-between; gap:8px;">
+                                    <div>
+                                        <div style="font-size:1.08rem; font-weight:800;">🐈‍⬛ Ankara Kedisi (Turkish Angora)</div>
+                                        <div style="font-size:0.78rem; font-weight:700; color:#0284c7;">Kedi • Uzun Tüylü Yerli Irk</div>
+                                    </div>
+                                    <span style="font-size:0.72rem; font-weight:700; padding:3px 9px; border-radius:999px; background:#fef2f2; color:#b91c1c; border:1px solid #fecaca;">📍 Ankara / İç Anadolu</span>
+                                </div>
+                                <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:6px; background:#f8fafc; padding:8px; border-radius:8px; font-size:0.76rem; text-align:center;">
+                                    <div><div style="color:#64748b;">⚖️ Ağırlık</div><strong>3 – 5 kg</strong></div>
+                                    <div><div style="color:#64748b;">⏳ Ömür</div><strong>14 – 18 yıl</strong></div>
+                                    <div><div style="color:#64748b;">🤰 Gebelik</div><strong>~63 – 67 gün</strong></div>
+                                </div>
+                                <div style="font-size:0.82rem; line-height:1.45; color:#1e293b;"><strong>📏 Morfoloji:</strong> Zarif, ince kemikli vücut yapısına, badem şeklindeki hafif çekik gözlere, büyük sivri kulaklara ve alt kürkü (astarı) olmayan tek katmanlı, ipeksi uzun tüylere sahiptir.</div>
+                                <div style="font-size:0.82rem; line-height:1.45; color:#1e293b;"><strong>⚡ Görev & Karakter:</strong> Tarih boyunca saraylarda en gözde salon kedisi olarak beslenmiştir; çevik, meraklı, enerjik ve yüksek yerlere tırmanmayı seven bir karakteri vardır.</div>
+                                <div style="font-size:0.8rem; line-height:1.4; color:#334155; background:#f1f5f9; padding:8px 10px; border-radius:8px;"><strong>🏛️ Köken & Genetik:</strong> Dünyadaki uzun tüylü evcil kedi ırklarının çoğunun atası kabul edilen köklü bir Anadolu ırkıdır.</div>
+                                <div style="font-size:0.81rem; line-height:1.45; color:#166534; background:#f0fdf4; padding:8px 10px; border-radius:8px; border-left:3.5px solid #16a34a;"><strong>🩺 Saha Sağlık Notu:</strong> Uzun tüylerin yutulmasına bağlı tüy yumağı (trikobezoar) tıkanıklıklarını önlemek için düzenli tarama ve malt macunu kullanımı önemlidir.</div>
+                            </div>
 
-            <!-- 8. YERLİ KARA SIĞIRI -->
-            <div class="yerli-kart" data-kat="Buyukbas" style="background:#ffffff; color:#0f172a; border:1px solid #e2e8f0; border-top:4px solid #dc2626; border-radius:12px; padding:16px; box-shadow:0 3px 10px rgba(15,23,42,0.05); display:flex; flex-direction:column; gap:10px;">
-                <div style="display:flex; align-items:flex-start; justify-content:space-between; gap:8px;">
-                    <div>
-                        <div style="font-size:1.08rem; font-weight:800;">🐂 Yerli Kara Sığırı</div>
-                        <div style="font-size:0.78rem; font-weight:700; color:#0284c7;">Sığır • Gen Kaynağı & Dayanıklı</div>
-                    </div>
-                    <span style="font-size:0.72rem; font-weight:700; padding:3px 9px; border-radius:999px; background:#fef2f2; color:#b91c1c; border:1px solid #fecaca;">📍 İç Anadolu</span>
-                </div>
-                <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:6px; background:#f8fafc; padding:8px; border-radius:8px; font-size:0.76rem; text-align:center;">
-                    <div><div style="color:#64748b;">⚖️ Ağırlık</div><strong>220 – 320 kg</strong></div>
-                    <div><div style="color:#64748b;">⏳ Ömür</div><strong>14 – 18 yıl</strong></div>
-                    <div><div style="color:#64748b;">🤰 Gebelik</div><strong>~280 – 283 gün</strong></div>
-                </div>
-                <div style="font-size:0.82rem; line-height:1.45; color:#1e293b;"><strong>📏 Morfoloji:</strong> Tamamen parlak veya mat siyah renkli, küçük yapılı (cidago yüksekliği ~105–115 cm), ince kemikli ve kısa boynuzlu yerli sığır ırkıdır.</div>
-                <div style="font-size:0.82rem; line-height:1.45; color:#1e293b;"><strong>⚡ Verim & Saha Görevi:</strong> En fakir meralarda dahi yaşayıp üreyebilir. Süt verimi düşük (~900–1.200 kg) olmasına karşın süt yağı oranı (%4–5) oldukça zengindir.</div>
-                <div style="font-size:0.8rem; line-height:1.4; color:#334155; background:#f1f5f9; padding:8px 10px; border-radius:8px;"><strong>🏛️ Köken & Genetik:</strong> Anadolu'nun binlerce yıllık en eski yerli sığır ırkıdır; tarımsal biyolojik çeşitlilik kapsamında devlet koruması altındadır.</div>
-                <div style="font-size:0.81rem; line-height:1.45; color:#166534; background:#f0fdf4; padding:8px 10px; border-radius:8px; border-left:3.5px solid #16a34a;"><strong>🩺 Saha Sağlık Notu:</strong> Kene ile bulaşan kan parazitlerine (Theileriosis ve Babesiosis) ve açlığa karşı kültür ırklarına kıyasla olağanüstü doğal dirence sahiptir.</div>
-            </div>
+                            <!-- 7. ZAVOT SIĞIRI -->
+                            <div class="yerli-kart" data-kat="Buyukbas" style="background:#ffffff; color:#0f172a; border:1px solid #e2e8f0; border-top:4px solid #dc2626; border-radius:12px; padding:16px; box-shadow:0 3px 10px rgba(15,23,42,0.05); display:flex; flex-direction:column; gap:10px;">
+                                <div style="display:flex; align-items:flex-start; justify-content:space-between; gap:8px;">
+                                    <div>
+                                        <div style="font-size:1.08rem; font-weight:800;">🐄 Zavot Sığırı</div>
+                                        <div style="font-size:0.78rem; font-weight:700; color:#0284c7;">Sığır • Kombine (Süt & Et)</div>
+                                    </div>
+                                    <span style="font-size:0.72rem; font-weight:700; padding:3px 9px; border-radius:999px; background:#fef2f2; color:#b91c1c; border:1px solid #fecaca;">📍 Kars, Ardahan / Doğu Anadolu</span>
+                                </div>
+                                <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:6px; background:#f8fafc; padding:8px; border-radius:8px; font-size:0.76rem; text-align:center;">
+                                    <div><div style="color:#64748b;">⚖️ Ağırlık</div><strong>380 – 520 kg</strong></div>
+                                    <div><div style="color:#64748b;">⏳ Ömür</div><strong>12 – 15 yıl</strong></div>
+                                    <div><div style="color:#64748b;">🤰 Gebelik</div><strong>~280 – 285 gün</strong></div>
+                                </div>
+                                <div style="font-size:0.82rem; line-height:1.45; color:#1e293b;"><strong>📏 Morfoloji:</strong> Beyaz veya açık krem rengi postu, siyah burun ucu (merme), siyah göz çevresi ve koyu renkli tırnaklarıyla ayırt edilir. Orta cüsseli ve sağlam bacak yapısına sahiptir.</div>
+                                <div style="font-size:0.82rem; line-height:1.45; color:#1e293b;"><strong>⚡ Verim & Saha Görevi:</strong> Doğu Anadolu'nun sert kış şartlarında hem süt hem et verimiyle öne çıkar; laktasyon döneminde ortalama 2.500–3.500 kg süt verir.</div>
+                                <div style="font-size:0.8rem; line-height:1.4; color:#334155; background:#f1f5f9; padding:8px 10px; border-radius:8px;"><strong>🏛️ Köken & Genetik:</strong> 19. yüzyıl sonlarında Kars bölgesinde yerli ırklar ile Simmental ve İsviçre Esmeri kanlarının kaynaşmasıyla oluşmuş ve soğuk iklime tam uyum sağlamıştır.</div>
+                                <div style="font-size:0.81rem; line-height:1.45; color:#166534; background:#f0fdf4; padding:8px 10px; border-radius:8px; border-left:3.5px solid #16a34a;"><strong>🩺 Saha Sağlık Notu:</strong> Kış aylarında uzun süre kapalı ahırlarda kaldığı için D vitamini, mineral takviyesi ve düzenli tırnak bakımı ihmal edilmemelidir.</div>
+                            </div>
 
-            <!-- 9. BOZ IRK (PLEVNE) -->
-            <div class="yerli-kart" data-kat="Buyukbas" style="background:#ffffff; color:#0f172a; border:1px solid #e2e8f0; border-top:4px solid #dc2626; border-radius:12px; padding:16px; box-shadow:0 3px 10px rgba(15,23,42,0.05); display:flex; flex-direction:column; gap:10px;">
-                <div style="display:flex; align-items:flex-start; justify-content:space-between; gap:8px;">
-                    <div>
-                        <div style="font-size:1.08rem; font-weight:800;">🐃 Boz Irk (Plevne Sığırı)</div>
-                        <div style="font-size:0.78rem; font-weight:700; color:#0284c7;">Sığır • Mera & İş Dayanıklılığı</div>
-                    </div>
-                    <span style="font-size:0.72rem; font-weight:700; padding:3px 9px; border-radius:999px; background:#fef2f2; color:#b91c1c; border:1px solid #fecaca;">📍 Trakya ve Marmara</span>
-                </div>
-                <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:6px; background:#f8fafc; padding:8px; border-radius:8px; font-size:0.76rem; text-align:center;">
-                    <div><div style="color:#64748b;">⚖️ Ağırlık</div><strong>380 – 550 kg</strong></div>
-                    <div><div style="color:#64748b;">⏳ Ömür</div><strong>14 – 17 yıl</strong></div>
-                    <div><div style="color:#64748b;">🤰 Gebelik</div><strong>~282 – 285 gün</strong></div>
-                </div>
-                <div style="font-size:0.82rem; line-height:1.45; color:#1e293b;"><strong>📏 Morfoloji:</strong> Gümüşi griden koyu kül rengine kadar değişen post rengine, hilal şeklinde yukarı uzanan güçlü boynuzlara ve kaslı boyun yapısına sahiptir. Buzağıları kızıl-sarı doğup sonradan bozlaşır.</div>
-                <div style="font-size:0.82rem; line-height:1.45; color:#1e293b;"><strong>⚡ Verim & Saha Görevi:</strong> Geçmişte tarımda iş gücünde kullanılmış, günümüzde ise engebeli ve çalılık meralarda düşük maliyetli et üretimi için değerlendirilmektedir.</div>
-                <div style="font-size:0.8rem; line-height:1.4; color:#334155; background:#f1f5f9; padding:8px 10px; border-radius:8px;"><strong>🏛️ Köken & Genetik:</strong> Balkanlar ve Trakya coğrafyasının tarihi Step Sığırı grubuna ait en dayanıklı yerli gen kaynaklarından biridir.</div>
-                <div style="font-size:0.81rem; line-height:1.45; color:#166534; background:#f0fdf4; padding:8px 10px; border-radius:8px; border-left:3.5px solid #16a34a;"><strong>🩺 Saha Sağlık Notu:</strong> Annelik içgüdüsü çok kuvvetlidir; merada doğum yapan ineklere yaklaşırken hayvanın korumacı davranışına dikkat edilmelidir.</div>
-            </div>
+                            <!-- 8. YERLİ KARA SIĞIRI -->
+                            <div class="yerli-kart" data-kat="Buyukbas" style="background:#ffffff; color:#0f172a; border:1px solid #e2e8f0; border-top:4px solid #dc2626; border-radius:12px; padding:16px; box-shadow:0 3px 10px rgba(15,23,42,0.05); display:flex; flex-direction:column; gap:10px;">
+                                <div style="display:flex; align-items:flex-start; justify-content:space-between; gap:8px;">
+                                    <div>
+                                        <div style="font-size:1.08rem; font-weight:800;">🐂 Yerli Kara Sığırı</div>
+                                        <div style="font-size:0.78rem; font-weight:700; color:#0284c7;">Sığır • Gen Kaynağı & Dayanıklı</div>
+                                    </div>
+                                    <span style="font-size:0.72rem; font-weight:700; padding:3px 9px; border-radius:999px; background:#fef2f2; color:#b91c1c; border:1px solid #fecaca;">📍 İç Anadolu</span>
+                                </div>
+                                <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:6px; background:#f8fafc; padding:8px; border-radius:8px; font-size:0.76rem; text-align:center;">
+                                    <div><div style="color:#64748b;">⚖️ Ağırlık</div><strong>220 – 320 kg</strong></div>
+                                    <div><div style="color:#64748b;">⏳ Ömür</div><strong>14 – 18 yıl</strong></div>
+                                    <div><div style="color:#64748b;">🤰 Gebelik</div><strong>~280 – 283 gün</strong></div>
+                                </div>
+                                <div style="font-size:0.82rem; line-height:1.45; color:#1e293b;"><strong>📏 Morfoloji:</strong> Tamamen parlak veya mat siyah renkli, küçük yapılı (cidago yüksekliği ~105–115 cm), ince kemikli ve kısa boynuzlu yerli sığır ırkıdır.</div>
+                                <div style="font-size:0.82rem; line-height:1.45; color:#1e293b;"><strong>⚡ Verim & Saha Görevi:</strong> En fakir meralarda dahi yaşayıp üreyebilir. Süt verimi düşük (~900–1.200 kg) olmasına karşın süt yağı oranı (%4–5) oldukça zengindir.</div>
+                                <div style="font-size:0.8rem; line-height:1.4; color:#334155; background:#f1f5f9; padding:8px 10px; border-radius:8px;"><strong>🏛️ Köken & Genetik:</strong> Anadolu'nun binlerce yıllık en eski yerli sığır ırkıdır; tarımsal biyolojik çeşitlilik kapsamında devlet koruması altındadır.</div>
+                                <div style="font-size:0.81rem; line-height:1.45; color:#166534; background:#f0fdf4; padding:8px 10px; border-radius:8px; border-left:3.5px solid #16a34a;"><strong>🩺 Saha Sağlık Notu:</strong> Kene ile bulaşan kan parazitlerine (Theileriosis ve Babesiosis) ve açlığa karşı kültür ırklarına kıyasla olağanüstü doğal dirence sahiptir.</div>
+                            </div>
 
-            <!-- 10. DOĞU ANADOLU KIRMIZISI -->
-            <div class="yerli-kart" data-kat="Buyukbas" style="background:#ffffff; color:#0f172a; border:1px solid #e2e8f0; border-top:4px solid #dc2626; border-radius:12px; padding:16px; box-shadow:0 3px 10px rgba(15,23,42,0.05); display:flex; flex-direction:column; gap:10px;">
-                <div style="display:flex; align-items:flex-start; justify-content:space-between; gap:8px;">
-                    <div>
-                        <div style="font-size:1.08rem; font-weight:800;">🐄 Doğu Anadolu Kırmızısı (DAK)</div>
-                        <div style="font-size:0.78rem; font-weight:700; color:#0284c7;">Sığır • Kombine & Dağ Merası</div>
-                    </div>
-                    <span style="font-size:0.72rem; font-weight:700; padding:3px 9px; border-radius:999px; background:#fef2f2; color:#b91c1c; border:1px solid #fecaca;">📍 Erzurum, Kars / Doğu Anadolu</span>
-                </div>
-                <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:6px; background:#f8fafc; padding:8px; border-radius:8px; font-size:0.76rem; text-align:center;">
-                    <div><div style="color:#64748b;">⚖️ Ağırlık</div><strong>300 – 420 kg</strong></div>
-                    <div><div style="color:#64748b;">⏳ Ömür</div><strong>13 – 16 yıl</strong></div>
-                    <div><div style="color:#64748b;">🤰 Gebelik</div><strong>~280 – 284 gün</strong></div>
-                </div>
-                <div style="font-size:0.82rem; line-height:1.45; color:#1e293b;"><strong>📏 Morfoloji:</strong> Açık sarıdan koyu kestane kırmızısına kadar değişen post rengine, sağlam tırnaklara ve dik yamaçlara tırmanmaya elverişli kompakt vücut yapısına sahiptir.</div>
-                <div style="font-size:0.82rem; line-height:1.45; color:#1e293b;"><strong>⚡ Verim & Saha Görevi:</strong> 2.000 metre üzerindeki dik ve taşlık yaylalarda rahatlıkla otlayabilir; yılda ortalama 1.500–2.200 kg yağlı süt verir.</div>
-                <div style="font-size:0.8rem; line-height:1.4; color:#334155; background:#f1f5f9; padding:8px 10px; border-radius:8px;"><strong>🏛️ Köken & Genetik:</strong> Doğu Anadolu'nun sert topoğrafyasına uyum sağlamış en yaygın yerli sığır ırkımızdır.</div>
-                <div style="font-size:0.81rem; line-height:1.45; color:#166534; background:#f0fdf4; padding:8px 10px; border-radius:8px; border-left:3.5px solid #16a34a;"><strong>🩺 Saha Sağlık Notu:</strong> Yüksek rakımlı meralarda otladığı için ilkbahar çıkışında klostridiyal hastalıklara (yanıkara/enterotoksemi) karşı aşılama kritik önem taşır.</div>
-            </div>
+                            <!-- 9. BOZ IRK (PLEVNE) -->
+                            <div class="yerli-kart" data-kat="Buyukbas" style="background:#ffffff; color:#0f172a; border:1px solid #e2e8f0; border-top:4px solid #dc2626; border-radius:12px; padding:16px; box-shadow:0 3px 10px rgba(15,23,42,0.05); display:flex; flex-direction:column; gap:10px;">
+                                <div style="display:flex; align-items:flex-start; justify-content:space-between; gap:8px;">
+                                    <div>
+                                        <div style="font-size:1.08rem; font-weight:800;">🐃 Boz Irk (Plevne Sığırı)</div>
+                                        <div style="font-size:0.78rem; font-weight:700; color:#0284c7;">Sığır • Mera & İş Dayanıklılığı</div>
+                                    </div>
+                                    <span style="font-size:0.72rem; font-weight:700; padding:3px 9px; border-radius:999px; background:#fef2f2; color:#b91c1c; border:1px solid #fecaca;">📍 Trakya ve Marmara</span>
+                                </div>
+                                <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:6px; background:#f8fafc; padding:8px; border-radius:8px; font-size:0.76rem; text-align:center;">
+                                    <div><div style="color:#64748b;">⚖️ Ağırlık</div><strong>380 – 550 kg</strong></div>
+                                    <div><div style="color:#64748b;">⏳ Ömür</div><strong>14 – 17 yıl</strong></div>
+                                    <div><div style="color:#64748b;">🤰 Gebelik</div><strong>~282 – 285 gün</strong></div>
+                                </div>
+                                <div style="font-size:0.82rem; line-height:1.45; color:#1e293b;"><strong>📏 Morfoloji:</strong> Gümüşi griden koyu kül rengine kadar değişen post rengine, hilal şeklinde yukarı uzanan güçlü boynuzlara ve kaslı boyun yapısına sahiptir. Buzağıları kızıl-sarı doğup sonradan bozlaşır.</div>
+                                <div style="font-size:0.82rem; line-height:1.45; color:#1e293b;"><strong>⚡ Verim & Saha Görevi:</strong> Geçmişte tarımda iş gücünde kullanılmış, günümüzde ise engebeli ve çalılık meralarda düşük maliyetli et üretimi için değerlendirilmektedir.</div>
+                                <div style="font-size:0.8rem; line-height:1.4; color:#334155; background:#f1f5f9; padding:8px 10px; border-radius:8px;"><strong>🏛️ Köken & Genetik:</strong> Balkanlar ve Trakya coğrafyasının tarihi Step Sığırı grubuna ait en dayanıklı yerli gen kaynaklarından biridir.</div>
+                                <div style="font-size:0.81rem; line-height:1.45; color:#166534; background:#f0fdf4; padding:8px 10px; border-radius:8px; border-left:3.5px solid #16a34a;"><strong>🩺 Saha Sağlık Notu:</strong> Annelik içgüdüsü çok kuvvetlidir; merada doğum yapan ineklere yaklaşırken hayvanın korumacı davranışına dikkat edilmelidir.</div>
+                            </div>
 
-            <!-- 11. ANKARA KEÇİSİ -->
-            <div class="yerli-kart" data-kat="Kucukbas" style="background:#ffffff; color:#0f172a; border:1px solid #e2e8f0; border-top:4px solid #dc2626; border-radius:12px; padding:16px; box-shadow:0 3px 10px rgba(15,23,42,0.05); display:flex; flex-direction:column; gap:10px;">
-                <div style="display:flex; align-items:flex-start; justify-content:space-between; gap:8px;">
-                    <div>
-                        <div style="font-size:1.08rem; font-weight:800;">🐐 Ankara (Tiftik) Keçisi</div>
-                        <div style="font-size:0.78rem; font-weight:700; color:#0284c7;">Keçi • Lif / Tiftik Üretimi</div>
-                    </div>
-                    <span style="font-size:0.72rem; font-weight:700; padding:3px 9px; border-radius:999px; background:#fef2f2; color:#b91c1c; border:1px solid #fecaca;">📍 Ankara / İç Anadolu</span>
-                </div>
-                <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:6px; background:#f8fafc; padding:8px; border-radius:8px; font-size:0.76rem; text-align:center;">
-                    <div><div style="color:#64748b;">⚖️ Ağırlık</div><strong>32 – 50 kg</strong></div>
-                    <div><div style="color:#64748b;">⏳ Ömür</div><strong>10 – 13 yıl</strong></div>
-                    <div><div style="color:#64748b;">🤰 Gebelik</div><strong>~148 – 152 gün</strong></div>
-                </div>
-                <div style="font-size:0.82rem; line-height:1.45; color:#1e293b;"><strong>📏 Morfoloji:</strong> Vücudu baştan aşağı parlak, beyaz, uzun ve bukleli tiftik ("mohair") lifleriyle örtülüdür. Erkeklerde geriye kıvrık güçlü boynuzlar bulunur.</div>
-                <div style="font-size:0.82rem; line-height:1.45; color:#1e293b;"><strong>⚡ Verim & Saha Görevi:</strong> Dünyanın en kaliteli doğal tekstil liflerinden olan tiftiğin kaynağıdır. Yılda hayvan başına ortalama 2.5–4 kg kaliteli tiftik elde edilir.</div>
-                <div style="font-size:0.8rem; line-height:1.4; color:#334155; background:#f1f5f9; padding:8px 10px; border-radius:8px;"><strong>🏛️ Köken & Genetik:</strong> 13. yüzyılda Türklerle Anadolu'ya gelen ve Ankara iklimiyle özdeşleşerek dünyaya "Angora" adıyla yayılan tescilli yerli ırktır.</div>
-                <div style="font-size:0.81rem; line-height:1.45; color:#166534; background:#f0fdf4; padding:8px 10px; border-radius:8px; border-left:3.5px solid #16a34a;"><strong>🩺 Saha Sağlık Notu:</strong> Kırkım sonrasında soğuk ve yağışa karşı çok hassastır; dış parazit (bit, uyuz, kene) mücadelesi tiftik kalitesini korumak için düzenli yapılmalıdır.</div>
-            </div>
+                            <!-- 10. DOĞU ANADOLU KIRMIZISI -->
+                            <div class="yerli-kart" data-kat="Buyukbas" style="background:#ffffff; color:#0f172a; border:1px solid #e2e8f0; border-top:4px solid #dc2626; border-radius:12px; padding:16px; box-shadow:0 3px 10px rgba(15,23,42,0.05); display:flex; flex-direction:column; gap:10px;">
+                                <div style="display:flex; align-items:flex-start; justify-content:space-between; gap:8px;">
+                                    <div>
+                                        <div style="font-size:1.08rem; font-weight:800;">🐄 Doğu Anadolu Kırmızısı (DAK)</div>
+                                        <div style="font-size:0.78rem; font-weight:700; color:#0284c7;">Sığır • Kombine & Dağ Merası</div>
+                                    </div>
+                                    <span style="font-size:0.72rem; font-weight:700; padding:3px 9px; border-radius:999px; background:#fef2f2; color:#b91c1c; border:1px solid #fecaca;">📍 Erzurum, Kars / Doğu Anadolu</span>
+                                </div>
+                                <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:6px; background:#f8fafc; padding:8px; border-radius:8px; font-size:0.76rem; text-align:center;">
+                                    <div><div style="color:#64748b;">⚖️ Ağırlık</div><strong>300 – 420 kg</strong></div>
+                                    <div><div style="color:#64748b;">⏳ Ömür</div><strong>13 – 16 yıl</strong></div>
+                                    <div><div style="color:#64748b;">🤰 Gebelik</div><strong>~280 – 284 gün</strong></div>
+                                </div>
+                                <div style="font-size:0.82rem; line-height:1.45; color:#1e293b;"><strong>📏 Morfoloji:</strong> Açık sarıdan koyu kestane kırmızısına kadar değişen post rengine, sağlam tırnaklara ve dik yamaçlara tırmanmaya elverişli kompakt vücut yapısına sahiptir.</div>
+                                <div style="font-size:0.82rem; line-height:1.45; color:#1e293b;"><strong>⚡ Verim & Saha Görevi:</strong> 2.000 metre üzerindeki dik ve taşlık yaylalarda rahatlıkla otlayabilir; yılda ortalama 1.500–2.200 kg yağlı süt verir.</div>
+                                <div style="font-size:0.8rem; line-height:1.4; color:#334155; background:#f1f5f9; padding:8px 10px; border-radius:8px;"><strong>🏛️ Köken & Genetik:</strong> Doğu Anadolu'nun sert topoğrafyasına uyum sağlamış en yaygın yerli sığır ırkımızdır.</div>
+                                <div style="font-size:0.81rem; line-height:1.45; color:#166534; background:#f0fdf4; padding:8px 10px; border-radius:8px; border-left:3.5px solid #16a34a;"><strong>🩺 Saha Sağlık Notu:</strong> Yüksek rakımlı meralarda otladığı için ilkbahar çıkışında klostridiyal hastalıklara (yanıkara/enterotoksemi) karşı aşılama kritik önem taşır.</div>
+                            </div>
 
-            <!-- 12. KİLİS KEÇİSİ -->
-            <div class="yerli-kart" data-kat="Kucukbas" style="background:#ffffff; color:#0f172a; border:1px solid #e2e8f0; border-top:4px solid #dc2626; border-radius:12px; padding:16px; box-shadow:0 3px 10px rgba(15,23,42,0.05); display:flex; flex-direction:column; gap:10px;">
-                <div style="display:flex; align-items:flex-start; justify-content:space-between; gap:8px;">
-                    <div>
-                        <div style="font-size:1.08rem; font-weight:800;">🐐 Kilis Keçisi</div>
-                        <div style="font-size:0.78rem; font-weight:700; color:#0284c7;">Keçi • Yüksek Süt Verimi</div>
-                    </div>
-                    <span style="font-size:0.72rem; font-weight:700; padding:3px 9px; border-radius:999px; background:#fef2f2; color:#b91c1c; border:1px solid #fecaca;">📍 Kilis, Gaziantep / Güneydoğu</span>
-                </div>
-                <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:6px; background:#f8fafc; padding:8px; border-radius:8px; font-size:0.76rem; text-align:center;">
-                    <div><div style="color:#64748b;">⚖️ Ağırlık</div><strong>40 – 60 kg</strong></div>
-                    <div><div style="color:#64748b;">⏳ Ömür</div><strong>10 – 13 yıl</strong></div>
-                    <div><div style="color:#64748b;">🤰 Gebelik</div><strong>~149 – 153 gün</strong></div>
-                </div>
-                <div style="font-size:0.82rem; line-height:1.45; color:#1e293b;"><strong>📏 Morfoloji:</strong> Çoğunlukla siyah renkli, uzun ve geniş sarkık kulaklı, yüksek bacaklı ve sıcak iklime son derece dayanıklı bir keçi ırkıdır.</div>
-                <div style="font-size:0.82rem; line-height:1.45; color:#1e293b;"><strong>⚡ Verim & Saha Görevi:</strong> Yerli keçi ırklarımız arasında süt verimi en yüksek olanıdır; laktasyonda ortalama 250–350 kg süt verir ve sütünden geleneksel peynir üretiminde yararlanılır.</div>
-                <div style="font-size:0.8rem; line-height:1.4; color:#334155; background:#f1f5f9; padding:8px 10px; border-radius:8px;"><strong>🏛️ Köken & Genetik:</strong> Halep keçisi ile yerli Kıl keçisinin Güneydoğu Anadolu'da kaynaşmasıyla oluşmuş yüksek verimli yerli ırktır.</div>
-                <div style="font-size:0.81rem; line-height:1.45; color:#166534; background:#f0fdf4; padding:8px 10px; border-radius:8px; border-left:3.5px solid #16a34a;"><strong>🩺 Saha Sağlık Notu:</strong> Süt verimi yüksek olduğu için laktasyon başında enerji açığı (gebelik toksemisi/ketozis) ve meme sağlığı (mastitis) yönünden izlenmelidir.</div>
-            </div>
+                            <!-- 11. ANKARA KEÇİSİ -->
+                            <div class="yerli-kart" data-kat="Kucukbas" style="background:#ffffff; color:#0f172a; border:1px solid #e2e8f0; border-top:4px solid #dc2626; border-radius:12px; padding:16px; box-shadow:0 3px 10px rgba(15,23,42,0.05); display:flex; flex-direction:column; gap:10px;">
+                                <div style="display:flex; align-items:flex-start; justify-content:space-between; gap:8px;">
+                                    <div>
+                                        <div style="font-size:1.08rem; font-weight:800;">🐐 Ankara (Tiftik) Keçisi</div>
+                                        <div style="font-size:0.78rem; font-weight:700; color:#0284c7;">Keçi • Lif / Tiftik Üretimi</div>
+                                    </div>
+                                    <span style="font-size:0.72rem; font-weight:700; padding:3px 9px; border-radius:999px; background:#fef2f2; color:#b91c1c; border:1px solid #fecaca;">📍 Ankara / İç Anadolu</span>
+                                </div>
+                                <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:6px; background:#f8fafc; padding:8px; border-radius:8px; font-size:0.76rem; text-align:center;">
+                                    <div><div style="color:#64748b;">⚖️ Ağırlık</div><strong>32 – 50 kg</strong></div>
+                                    <div><div style="color:#64748b;">⏳ Ömür</div><strong>10 – 13 yıl</strong></div>
+                                    <div><div style="color:#64748b;">🤰 Gebelik</div><strong>~148 – 152 gün</strong></div>
+                                </div>
+                                <div style="font-size:0.82rem; line-height:1.45; color:#1e293b;"><strong>📏 Morfoloji:</strong> Vücudu baştan aşağı parlak, beyaz, uzun ve bukleli tiftik ("mohair") lifleriyle örtülüdür. Erkeklerde geriye kıvrık güçlü boynuzlar bulunur.</div>
+                                <div style="font-size:0.82rem; line-height:1.45; color:#1e293b;"><strong>⚡ Verim & Saha Görevi:</strong> Dünyanın en kaliteli doğal tekstil liflerinden olan tiftiğin kaynağıdır. Yılda hayvan başına ortalama 2.5–4 kg kaliteli tiftik elde edilir.</div>
+                                <div style="font-size:0.8rem; line-height:1.4; color:#334155; background:#f1f5f9; padding:8px 10px; border-radius:8px;"><strong>🏛️ Köken & Genetik:</strong> 13. yüzyılda Türklerle Anadolu'ya gelen ve Ankara iklimiyle özdeşleşerek dünyaya "Angora" adıyla yayılan tescilli yerli ırktır.</div>
+                                <div style="font-size:0.81rem; line-height:1.45; color:#166534; background:#f0fdf4; padding:8px 10px; border-radius:8px; border-left:3.5px solid #16a34a;"><strong>🩺 Saha Sağlık Notu:</strong> Kırkım sonrasında soğuk ve yağışa karşı çok hassastır; dış parazit (bit, uyuz, kene) mücadelesi tiftik kalitesini korumak için düzenli yapılmalıdır.</div>
+                            </div>
 
-            <!-- 13. KARAYAKA KOYUNU -->
-            <div class="yerli-kart" data-kat="Kucukbas" style="background:#ffffff; color:#0f172a; border:1px solid #e2e8f0; border-top:4px solid #dc2626; border-radius:12px; padding:16px; box-shadow:0 3px 10px rgba(15,23,42,0.05); display:flex; flex-direction:column; gap:10px;">
-                <div style="display:flex; align-items:flex-start; justify-content:space-between; gap:8px;">
-                    <div>
-                        <div style="font-size:1.08rem; font-weight:800;">🐑 Karayaka Koyunu</div>
-                        <div style="font-size:0.78rem; font-weight:700; color:#0284c7;">Koyun • Et Kalitesi & Yapağı</div>
-                    </div>
-                    <span style="font-size:0.72rem; font-weight:700; padding:3px 9px; border-radius:999px; background:#fef2f2; color:#b91c1c; border:1px solid #fecaca;">📍 Samsun, Ordu, Tokat / Karadeniz</span>
-                </div>
-                <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:6px; background:#f8fafc; padding:8px; border-radius:8px; font-size:0.76rem; text-align:center;">
-                    <div><div style="color:#64748b;">⚖️ Ağırlık</div><strong>40 – 55 kg</strong></div>
-                    <div><div style="color:#64748b;">⏳ Ömür</div><strong>9 – 12 yıl</strong></div>
-                    <div><div style="color:#64748b;">🤰 Gebelik</div><strong>~147 – 151 gün</strong></div>
-                </div>
-                <div style="font-size:0.82rem; line-height:1.45; color:#1e293b;"><strong>📏 Morfoloji:</strong> Beyaz gövdeli, başı, kulakları ve bacakları siyah ("Karagöz") veya kahverengi ("Çakır") olan, uzun ince kuyruklu ve engebeli araziye uyumlu bir ırktır.</div>
-                <div style="font-size:0.82rem; line-height:1.45; color:#1e293b;"><strong>⚡ Verim & Saha Görevi:</strong> Et dokusu ve lezzeti bakımından Türkiye'nin en seçkin koyun ırklarındandır; kaba yapağısı yatak ve halı dokumacılığında değerlidir.</div>
-                <div style="font-size:0.8rem; line-height:1.4; color:#334155; background:#f1f5f9; padding:8px 10px; border-radius:8px;"><strong>🏛️ Köken & Genetik:</strong> Karadeniz kıyı şeridi ve Canik Dağları'nın nemli iklimine uyum sağlamış tek yerli koyun ırkımızdır.</div>
-                <div style="font-size:0.81rem; line-height:1.45; color:#166534; background:#f0fdf4; padding:8px 10px; border-radius:8px; border-left:3.5px solid #16a34a;"><strong>🩺 Saha Sağlık Notu:</strong> Nemli ve yağışlı meralarda otladığı için karaciğer kelebeği (Fasciola hepatica) ve tırnak çürüğüne (piyeten) karşı koruyucu program uygulanmalıdır.</div>
-            </div>
+                            <!-- 12. KİLİS KEÇİSİ -->
+                            <div class="yerli-kart" data-kat="Kucukbas" style="background:#ffffff; color:#0f172a; border:1px solid #e2e8f0; border-top:4px solid #dc2626; border-radius:12px; padding:16px; box-shadow:0 3px 10px rgba(15,23,42,0.05); display:flex; flex-direction:column; gap:10px;">
+                                <div style="display:flex; align-items:flex-start; justify-content:space-between; gap:8px;">
+                                    <div>
+                                        <div style="font-size:1.08rem; font-weight:800;">🐐 Kilis Keçisi</div>
+                                        <div style="font-size:0.78rem; font-weight:700; color:#0284c7;">Keçi • Yüksek Süt Verimi</div>
+                                    </div>
+                                    <span style="font-size:0.72rem; font-weight:700; padding:3px 9px; border-radius:999px; background:#fef2f2; color:#b91c1c; border:1px solid #fecaca;">📍 Kilis, Gaziantep / Güneydoğu</span>
+                                </div>
+                                <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:6px; background:#f8fafc; padding:8px; border-radius:8px; font-size:0.76rem; text-align:center;">
+                                    <div><div style="color:#64748b;">⚖️ Ağırlık</div><strong>40 – 60 kg</strong></div>
+                                    <div><div style="color:#64748b;">⏳ Ömür</div><strong>10 – 13 yıl</strong></div>
+                                    <div><div style="color:#64748b;">🤰 Gebelik</div><strong>~149 – 153 gün</strong></div>
+                                </div>
+                                <div style="font-size:0.82rem; line-height:1.45; color:#1e293b;"><strong>📏 Morfoloji:</strong> Çoğunlukla siyah renkli, uzun ve geniş sarkık kulaklı, yüksek bacaklı ve sıcak iklime son derece dayanıklı bir keçi ırkıdır.</div>
+                                <div style="font-size:0.82rem; line-height:1.45; color:#1e293b;"><strong>⚡ Verim & Saha Görevi:</strong> Yerli keçi ırklarımız arasında süt verimi en yüksek olanıdır; laktasyonda ortalama 250–350 kg süt verir ve sütünden geleneksel peynir üretiminde yararlanılır.</div>
+                                <div style="font-size:0.8rem; line-height:1.4; color:#334155; background:#f1f5f9; padding:8px 10px; border-radius:8px;"><strong>🏛️ Köken & Genetik:</strong> Halep keçisi ile yerli Kıl keçisinin Güneydoğu Anadolu'da kaynaşmasıyla oluşmuş yüksek verimli yerli ırktır.</div>
+                                <div style="font-size:0.81rem; line-height:1.45; color:#166534; background:#f0fdf4; padding:8px 10px; border-radius:8px; border-left:3.5px solid #16a34a;"><strong>🩺 Saha Sağlık Notu:</strong> Süt verimi yüksek olduğu için laktasyon başında enerji açığı (gebelik toksemisi/ketozis) ve meme sağlığı (mastitis) yönünden izlenmelidir.</div>
+                            </div>
 
-            <!-- 14. AKKARAMAN KOYUNU -->
-            <div class="yerli-kart" data-kat="Kucukbas" style="background:#ffffff; color:#0f172a; border:1px solid #e2e8f0; border-top:4px solid #dc2626; border-radius:12px; padding:16px; box-shadow:0 3px 10px rgba(15,23,42,0.05); display:flex; flex-direction:column; gap:10px;">
-                <div style="display:flex; align-items:flex-start; justify-content:space-between; gap:8px;">
-                    <div>
-                        <div style="font-size:1.08rem; font-weight:800;">🐏 Akkaraman Koyunu</div>
-                        <div style="font-size:0.78rem; font-weight:700; color:#0284c7;">Koyun • Yağlı Kuyruklu Step</div>
-                    </div>
-                    <span style="font-size:0.72rem; font-weight:700; padding:3px 9px; border-radius:999px; background:#fef2f2; color:#b91c1c; border:1px solid #fecaca;">📍 İç Anadolu</span>
-                </div>
-                <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:6px; background:#f8fafc; padding:8px; border-radius:8px; font-size:0.76rem; text-align:center;">
-                    <div><div style="color:#64748b;">⚖️ Ağırlık</div><strong>45 – 65 kg</strong></div>
-                    <div><div style="color:#64748b;">⏳ Ömür</div><strong>10 – 12 yıl</strong></div>
-                    <div><div style="color:#64748b;">🤰 Gebelik</div><strong>~148 – 152 gün</strong></div>
-                </div>
-                <div style="font-size:0.82rem; line-height:1.45; color:#1e293b;"><strong>📏 Morfoloji:</strong> Beyaz gövdeli, burun ucu ve göz çevresi siyah benekli, "S" harfi şeklinde kıvrımlı büyük yağlı kuyruğa sahip dayanıklı bir step koyunudur.</div>
-                <div style="font-size:0.82rem; line-height:1.45; color:#1e293b;"><strong>⚡ Verim & Saha Görevi:</strong> Türkiye koyun varlığının en büyük bölümünü oluşturur. Kuyruğunda depoladığı yağ sayesinde kurak yaz ve sert kış şartlarında yaşama gücü yüksektir.</div>
-                <div style="font-size:0.8rem; line-height:1.4; color:#334155; background:#f1f5f9; padding:8px 10px; border-radius:8px;"><strong>🏛️ Köken & Genetik:</strong> Anadolu bozkır hayvancılığının temel taşı olan köklü yerli koyun ırkıdır.</div>
-                <div style="font-size:0.81rem; line-height:1.45; color:#166534; background:#f0fdf4; padding:8px 10px; border-radius:8px; border-left:3.5px solid #16a34a;"><strong>🩺 Saha Sağlık Notu:</strong> Koç katımı öncesinde kuyruk yağının tohumlamayı engellememesi için sürü yönetimi yapılmalı, enterotoksemi (çelerme) aşıları aksatılmamalıdır.</div>
-            </div>
+                            <!-- 13. KARAYAKA KOYUNU -->
+                            <div class="yerli-kart" data-kat="Kucukbas" style="background:#ffffff; color:#0f172a; border:1px solid #e2e8f0; border-top:4px solid #dc2626; border-radius:12px; padding:16px; box-shadow:0 3px 10px rgba(15,23,42,0.05); display:flex; flex-direction:column; gap:10px;">
+                                <div style="display:flex; align-items:flex-start; justify-content:space-between; gap:8px;">
+                                    <div>
+                                        <div style="font-size:1.08rem; font-weight:800;">🐑 Karayaka Koyunu</div>
+                                        <div style="font-size:0.78rem; font-weight:700; color:#0284c7;">Koyun • Et Kalitesi & Yapağı</div>
+                                    </div>
+                                    <span style="font-size:0.72rem; font-weight:700; padding:3px 9px; border-radius:999px; background:#fef2f2; color:#b91c1c; border:1px solid #fecaca;">📍 Samsun, Ordu, Tokat / Karadeniz</span>
+                                </div>
+                                <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:6px; background:#f8fafc; padding:8px; border-radius:8px; font-size:0.76rem; text-align:center;">
+                                    <div><div style="color:#64748b;">⚖️ Ağırlık</div><strong>40 – 55 kg</strong></div>
+                                    <div><div style="color:#64748b;">⏳ Ömür</div><strong>9 – 12 yıl</strong></div>
+                                    <div><div style="color:#64748b;">🤰 Gebelik</div><strong>~147 – 151 gün</strong></div>
+                                </div>
+                                <div style="font-size:0.82rem; line-height:1.45; color:#1e293b;"><strong>📏 Morfoloji:</strong> Beyaz gövdeli, başı, kulakları ve bacakları siyah ("Karagöz") veya kahverengi ("Çakır") olan, uzun ince kuyruklu ve engebeli araziye uyumlu bir ırktır.</div>
+                                <div style="font-size:0.82rem; line-height:1.45; color:#1e293b;"><strong>⚡ Verim & Saha Görevi:</strong> Et dokusu ve lezzeti bakımından Türkiye'nin en seçkin koyun ırklarındandır; kaba yapağısı yatak ve halı dokumacılığında değerlidir.</div>
+                                <div style="font-size:0.8rem; line-height:1.4; color:#334155; background:#f1f5f9; padding:8px 10px; border-radius:8px;"><strong>🏛️ Köken & Genetik:</strong> Karadeniz kıyı şeridi ve Canik Dağları'nın nemli iklimine uyum sağlamış tek yerli koyun ırkımızdır.</div>
+                                <div style="font-size:0.81rem; line-height:1.45; color:#166534; background:#f0fdf4; padding:8px 10px; border-radius:8px; border-left:3.5px solid #16a34a;"><strong>🩺 Saha Sağlık Notu:</strong> Nemli ve yağışlı meralarda otladığı için karaciğer kelebeği (Fasciola hepatica) ve tırnak çürüğüne (piyeten) karşı koruyucu program uygulanmalıdır.</div>
+                            </div>
 
-            <!-- 15. DENİZLİ HOROZU -->
-            <div class="yerli-kart" data-kat="Kanatli" style="background:#ffffff; color:#0f172a; border:1px solid #e2e8f0; border-top:4px solid #dc2626; border-radius:12px; padding:16px; box-shadow:0 3px 10px rgba(15,23,42,0.05); display:flex; flex-direction:column; gap:10px;">
-                <div style="display:flex; align-items:flex-start; justify-content:space-between; gap:8px;">
-                    <div>
-                        <div style="font-size:1.08rem; font-weight:800;">🐓 Denizli Horozu</div>
-                        <div style="font-size:0.78rem; font-weight:700; color:#0284c7;">Kanatlı • Uzun Ötücü Yerli Irk</div>
-                    </div>
-                    <span style="font-size:0.72rem; font-weight:700; padding:3px 9px; border-radius:999px; background:#fef2f2; color:#b91c1c; border:1px solid #fecaca;">📍 Denizli / Ege Bölgesi</span>
-                </div>
-                <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:6px; background:#f8fafc; padding:8px; border-radius:8px; font-size:0.76rem; text-align:center;">
-                    <div><div style="color:#64748b;">⚖️ Ağırlık</div><strong>3.0 – 3.8 kg</strong></div>
-                    <div><div style="color:#64748b;">⏳ Ömür</div><strong>7 – 10 yıl</strong></div>
-                    <div><div style="color:#64748b;">🥚 Kuluçka</div><strong>21 gün</strong></div>
-                </div>
-                <div style="font-size:0.82rem; line-height:1.45; color:#1e293b;"><strong>📏 Morfoloji:</strong> Siyah gözlü (sürmeli), koyu gri-arduvaz bacaklı, dik duruşlu ve uzun kuyrukludur. Renk ve ibik yapısına göre Pamukkır, Demirkır, Pekmez Kefi gibi tiplere ayrılır.</div>
-                <div style="font-size:0.82rem; line-height:1.45; color:#1e293b;"><strong>⚡ Verim & Saha Görevi:</strong> Kesintisiz, ahenkli ve bas tonlu ötüşüyle (20–25 saniyeye kadar sürebilen) dünyaca ünlü yerli kanatlı gen kaynağıdır.</div>
-                <div style="font-size:0.8rem; line-height:1.4; color:#334155; background:#f1f5f9; padding:8px 10px; border-radius:8px;"><strong>🏛️ Köken & Genetik:</strong> Osmanlı döneminden bu yana Denizli yöresinde özenle seçilerek yetiştirilen tescilli yerli kanatlı ırkımızdır.</div>
-                <div style="font-size:0.81rem; line-height:1.45; color:#166534; background:#f0fdf4; padding:8px 10px; border-radius:8px; border-left:3.5px solid #16a34a;"><strong>🩺 Saha Sağlık Notu:</strong> Üst solunum yolu enfeksiyonları (CRD, Newcastle, IB) ses tellerini ve ötüş süresini doğrudan bozduğu için kümes havalandırması ve aşı takvimi çok önemlidir.</div>
-            </div>
+                            <!-- 14. AKKARAMAN KOYUNU -->
+                            <div class="yerli-kart" data-kat="Kucukbas" style="background:#ffffff; color:#0f172a; border:1px solid #e2e8f0; border-top:4px solid #dc2626; border-radius:12px; padding:16px; box-shadow:0 3px 10px rgba(15,23,42,0.05); display:flex; flex-direction:column; gap:10px;">
+                                <div style="display:flex; align-items:flex-start; justify-content:space-between; gap:8px;">
+                                    <div>
+                                        <div style="font-size:1.08rem; font-weight:800;">🐏 Akkaraman Koyunu</div>
+                                        <div style="font-size:0.78rem; font-weight:700; color:#0284c7;">Koyun • Yağlı Kuyruklu Step</div>
+                                    </div>
+                                    <span style="font-size:0.72rem; font-weight:700; padding:3px 9px; border-radius:999px; background:#fef2f2; color:#b91c1c; border:1px solid #fecaca;">📍 İç Anadolu</span>
+                                </div>
+                                <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:6px; background:#f8fafc; padding:8px; border-radius:8px; font-size:0.76rem; text-align:center;">
+                                    <div><div style="color:#64748b;">⚖️ Ağırlık</div><strong>45 – 65 kg</strong></div>
+                                    <div><div style="color:#64748b;">⏳ Ömür</div><strong>10 – 12 yıl</strong></div>
+                                    <div><div style="color:#64748b;">🤰 Gebelik</div><strong>~148 – 152 gün</strong></div>
+                                </div>
+                                <div style="font-size:0.82rem; line-height:1.45; color:#1e293b;"><strong>📏 Morfoloji:</strong> Beyaz gövdeli, burun ucu ve göz çevresi siyah benekli, "S" harfi şeklinde kıvrımlı büyük yağlı kuyruğa sahip dayanıklı bir step koyunudur.</div>
+                                <div style="font-size:0.82rem; line-height:1.45; color:#1e293b;"><strong>⚡ Verim & Saha Görevi:</strong> Türkiye koyun varlığının en büyük bölümünü oluşturur. Kuyruğunda depoladığı yağ sayesinde kurak yaz ve sert kış şartlarında yaşama gücü yüksektir.</div>
+                                <div style="font-size:0.8rem; line-height:1.4; color:#334155; background:#f1f5f9; padding:8px 10px; border-radius:8px;"><strong>🏛️ Köken & Genetik:</strong> Anadolu bozkır hayvancılığının temel taşı olan köklü yerli koyun ırkıdır.</div>
+                                <div style="font-size:0.81rem; line-height:1.45; color:#166534; background:#f0fdf4; padding:8px 10px; border-radius:8px; border-left:3.5px solid #16a34a;"><strong>🩺 Saha Sağlık Notu:</strong> Koç katımı öncesinde kuyruk yağının tohumlamayı engellememesi için sürü yönetimi yapılmalı, enterotoksemi (çelerme) aşıları aksatılmamalıdır.</div>
+                            </div>
 
-            <!-- 16. GERZE (HACIKADI) TAVUĞU -->
-            <div class="yerli-kart" data-kat="Kanatli" style="background:#ffffff; color:#0f172a; border:1px solid #e2e8f0; border-top:4px solid #dc2626; border-radius:12px; padding:16px; box-shadow:0 3px 10px rgba(15,23,42,0.05); display:flex; flex-direction:column; gap:10px;">
-                <div style="display:flex; align-items:flex-start; justify-content:space-between; gap:8px;">
-                    <div>
-                        <div style="font-size:1.08rem; font-weight:800;">🐔 Gerze (Hacıkadı) Tavuğu</div>
-                        <div style="font-size:0.78rem; font-weight:700; color:#0284c7;">Kanatlı • Yerli Yumurta & Görünüm</div>
-                    </div>
-                    <span style="font-size:0.72rem; font-weight:700; padding:3px 9px; border-radius:999px; background:#fef2f2; color:#b91c1c; border:1px solid #fecaca;">📍 Sinop (Gerze) / Karadeniz</span>
-                </div>
-                <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:6px; background:#f8fafc; padding:8px; border-radius:8px; font-size:0.76rem; text-align:center;">
-                    <div><div style="color:#64748b;">⚖️ Ağırlık</div><strong>2.2 – 3.0 kg</strong></div>
-                    <div><div style="color:#64748b;">⏳ Ömür</div><strong>7 – 9 yıl</strong></div>
-                    <div><div style="color:#64748b;">🥚 Kuluçka</div><strong>21 gün</strong></div>
-                </div>
-                <div style="font-size:0.82rem; line-height:1.45; color:#1e293b;"><strong>📏 Morfoloji:</strong> Tamamen parlak siyah tüylü, beyaz kulak loplu, koyu gri bacaklı ve en ayırt edici özelliği olarak kafasında boynuzu andıran çatal (V şeklinde) ibiğe sahip bir ırktır.</div>
-                <div style="font-size:0.82rem; line-height:1.45; color:#1e293b;"><strong>⚡ Verim & Saha Görevi:</strong> Serbest gezen köy tavukçuluğuna çok uygundur; yılda ortalama 120–150 adet beyaz kabuklu yumurta verir ve soğuk Karadeniz iklimine dayanıklıdır.</div>
-                <div style="font-size:0.8rem; line-height:1.4; color:#334155; background:#f1f5f9; padding:8px 10px; border-radius:8px;"><strong>🏛️ Köken & Genetik:</strong> Sinop'un Gerze ilçesinde yüzyıllardır yetiştirilen, çatal ibik yapısıyla nadir görülen yerli kanatlı gen kaynaklarımızdandır.</div>
-                <div style="font-size:0.81rem; line-height:1.45; color:#166534; background:#f0fdf4; padding:8px 10px; border-radius:8px; border-left:3.5px solid #16a34a;"><strong>🩺 Saha Sağlık Notu:</strong> Serbest gezinen bir ırk olduğu için dış parazit (kırmızı tavuk biti) ve koksidiyoz kontrolü düzenli yapılmalıdır.</div>
-            </div>
+                            <!-- 15. DENİZLİ HOROZU -->
+                            <div class="yerli-kart" data-kat="Kanatli" style="background:#ffffff; color:#0f172a; border:1px solid #e2e8f0; border-top:4px solid #dc2626; border-radius:12px; padding:16px; box-shadow:0 3px 10px rgba(15,23,42,0.05); display:flex; flex-direction:column; gap:10px;">
+                                <div style="display:flex; align-items:flex-start; justify-content:space-between; gap:8px;">
+                                    <div>
+                                        <div style="font-size:1.08rem; font-weight:800;">🐓 Denizli Horozu</div>
+                                        <div style="font-size:0.78rem; font-weight:700; color:#0284c7;">Kanatlı • Uzun Ötücü Yerli Irk</div>
+                                    </div>
+                                    <span style="font-size:0.72rem; font-weight:700; padding:3px 9px; border-radius:999px; background:#fef2f2; color:#b91c1c; border:1px solid #fecaca;">📍 Denizli / Ege Bölgesi</span>
+                                </div>
+                                <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:6px; background:#f8fafc; padding:8px; border-radius:8px; font-size:0.76rem; text-align:center;">
+                                    <div><div style="color:#64748b;">⚖️ Ağırlık</div><strong>3.0 – 3.8 kg</strong></div>
+                                    <div><div style="color:#64748b;">⏳ Ömür</div><strong>7 – 10 yıl</strong></div>
+                                    <div><div style="color:#64748b;">🥚 Kuluçka</div><strong>21 gün</strong></div>
+                                </div>
+                                <div style="font-size:0.82rem; line-height:1.45; color:#1e293b;"><strong>📏 Morfoloji:</strong> Siyah gözlü (sürmeli), koyu gri-arduvaz bacaklı, dik duruşlu ve uzun kuyrukludur. Renk ve ibik yapısına göre Pamukkır, Demirkır, Pekmez Kefi gibi tiplere ayrılır.</div>
+                                <div style="font-size:0.82rem; line-height:1.45; color:#1e293b;"><strong>⚡ Verim & Saha Görevi:</strong> Kesintisiz, ahenkli ve bas tonlu ötüşüyle (20–25 saniyeye kadar sürebilen) dünyaca ünlü yerli kanatlı gen kaynağıdır.</div>
+                                <div style="font-size:0.8rem; line-height:1.4; color:#334155; background:#f1f5f9; padding:8px 10px; border-radius:8px;"><strong>🏛️ Köken & Genetik:</strong> Osmanlı döneminden bu yana Denizli yöresinde özenle seçilerek yetiştirilen tescilli yerli kanatlı ırkımızdır.</div>
+                                <div style="font-size:0.81rem; line-height:1.45; color:#166534; background:#f0fdf4; padding:8px 10px; border-radius:8px; border-left:3.5px solid #16a34a;"><strong>🩺 Saha Sağlık Notu:</strong> Üst solunum yolu enfeksiyonları (CRD, Newcastle, IB) ses tellerini ve ötüş süresini doğrudan bozduğu için kümes havalandırması ve aşı takvimi çok önemlidir.</div>
+                            </div>
 
-        </div>
-    </section>
+                            <!-- 16. GERZE (HACIKADI) TAVUĞU -->
+                            <div class="yerli-kart" data-kat="Kanatli" style="background:#ffffff; color:#0f172a; border:1px solid #e2e8f0; border-top:4px solid #dc2626; border-radius:12px; padding:16px; box-shadow:0 3px 10px rgba(15,23,42,0.05); display:flex; flex-direction:column; gap:10px;">
+                                <div style="display:flex; align-items:flex-start; justify-content:space-between; gap:8px;">
+                                    <div>
+                                        <div style="font-size:1.08rem; font-weight:800;">🐔 Gerze (Hacıkadı) Tavuğu</div>
+                                        <div style="font-size:0.78rem; font-weight:700; color:#0284c7;">Kanatlı • Yerli Yumurta & Görünüm</div>
+                                    </div>
+                                    <span style="font-size:0.72rem; font-weight:700; padding:3px 9px; border-radius:999px; background:#fef2f2; color:#b91c1c; border:1px solid #fecaca;">📍 Sinop (Gerze) / Karadeniz</span>
+                                </div>
+                                <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:6px; background:#f8fafc; padding:8px; border-radius:8px; font-size:0.76rem; text-align:center;">
+                                    <div><div style="color:#64748b;">⚖️ Ağırlık</div><strong>2.2 – 3.0 kg</strong></div>
+                                    <div><div style="color:#64748b;">⏳ Ömür</div><strong>7 – 9 yıl</strong></div>
+                                    <div><div style="color:#64748b;">🥚 Kuluçka</div><strong>21 gün</strong></div>
+                                </div>
+                                <div style="font-size:0.82rem; line-height:1.45; color:#1e293b;"><strong>📏 Morfoloji:</strong> Tamamen parlak siyah tüylü, beyaz kulak loplu, koyu gri bacaklı ve en ayırt edici özelliği olarak kafasında boynuzu andıran çatal (V şeklinde) ibiğe sahip bir ırktır.</div>
+                                <div style="font-size:0.82rem; line-height:1.45; color:#1e293b;"><strong>⚡ Verim & Saha Görevi:</strong> Serbest gezen köy tavukçuluğuna çok uygundur; yılda ortalama 120–150 adet beyaz kabuklu yumurta verir ve soğuk Karadeniz iklimine dayanıklıdır.</div>
+                                <div style="font-size:0.8rem; line-height:1.4; color:#334155; background:#f1f5f9; padding:8px 10px; border-radius:8px;"><strong>🏛️ Köken & Genetik:</strong> Sinop'un Gerze ilçesinde yüzyıllardır yetiştirilen, çatal ibik yapısıyla nadir görülen yerli kanatlı gen kaynaklarımızdandır.</div>
+                                <div style="font-size:0.81rem; line-height:1.45; color:#166534; background:#f0fdf4; padding:8px 10px; border-radius:8px; border-left:3.5px solid #16a34a;"><strong>🩺 Saha Sağlık Notu:</strong> Serbest gezinen bir ırk olduğu için dış parazit (kırmızı tavuk biti) ve koksidiyoz kontrolü düzenli yapılmalıdır.</div>
+                            </div>
+
+                        </div>
+                    </section>
 </body>
 </html>
 
+<!-- Firebase SDK (Bulut Senkronizasyonu) -->
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script>
+      const firebaseConfig = {
+        apiKey: "AIzaSyCdS-pxtj_eQgcSLn_5wOPBWBPgfBv60PY",
+        authDomain: "biyodestek-4b0a8.firebaseapp.com",
+        projectId: "biyodestek-4b0a8",
+        storageBucket: "biyodestek-4b0a8.firebasestorage.app",
+        messagingSenderId: "955786435886",
+        appId: "1:955786435886:web:0f95488eec1a99a819eebf",
+        measurementId: "G-8WX5QVX74E"
+      };
+
+      firebase.initializeApp(firebaseConfig);
+      window.biyoDb = firebase.firestore();
+</script>

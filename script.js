@@ -1,4 +1,55 @@
+
+
+
+
 // ==========================================
+// BULUT VERİTABANI (FIRESTORE) OTOMATİK EŞİTLEME KÖPRÜSÜ
+// ==========================================
+(function () {
+    const ESITLENECEK_ONEKLER = [
+        "biyoDestekKullanicilar",
+        "biyoDestekDogum_",
+        "biyoDestekSaglik_"
+    ];
+
+    function esitlenecekAnahtarMi(key) {
+        return ESITLENECEK_ONEKLER.some(onek => key === onek || key.startsWith(onek));
+    }
+
+    const orijinalSetItem = localStorage.setItem.bind(localStorage);
+    localStorage.setItem = function (key, value) {
+        orijinalSetItem(key, value);
+        if (window.biyoDb && esitlenecekAnahtarMi(key)) {
+            window.biyoDb.collection("biyoDestekDepo").doc(key).set({
+                veri: value,
+                guncelleme: Date.now()
+            }).catch(err => console.warn("Bulut yazma hatası:", err));
+        }
+    };
+
+    window.buluttanVerileriCek = async function () {
+        if (!window.biyoDb) return;
+        try {
+            const snapshot = await window.biyoDb.collection("biyoDestekDepo").get();
+            snapshot.forEach(doc => {
+                const data = doc.data();
+                if (data && typeof data.veri === "string") {
+                    orijinalSetItem(doc.id, data.veri);
+                }
+            });
+            if (typeof dogumKarneleriniGetir === "function") dogumKarneleriniGetir();
+            if (typeof karneGetir === "function") karneGetir();
+        } catch (err) {
+            console.warn("Bulut okuma hatası:", err);
+        }
+    };
+
+    if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", window.buluttanVerileriCek);
+    } else {
+        window.buluttanVerileriCek();
+    }
+})();       // ==========================================
 // 1. KULLANICI HESAP & OTURUM YÖNETİMİ (MERKEZİ SİSTEME DEVREDİLDİ)
 // ==========================================
 let aktifKullanici = localStorage.getItem("vetAktifOturum") || null;
